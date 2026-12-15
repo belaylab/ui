@@ -204,3 +204,8 @@ function reachScrollers() {
 reachScrollers();
 document.fonts.ready.then(reachScrollers);
 addEventListener("resize", reachScrollers);
+
+// The page text holds a fallback; VERSION is the one source of the number.
+fetch("VERSION").then((r) => (r.ok ? r.text() : null)).then((v) => {
+  if (v) document.querySelectorAll("[data-version]").forEach((el) => { el.textContent = v.trim(); });
+}).catch(() => {});
