@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Layout for demo/phone.html only. Tokens only. */
+
+.phone-stage {
+  background: var(--bl-surface-sunken);
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--bl-space-8);
+}
+
+/* 390 x 844 CSS px is a current mid-size phone; px because it stands for a
+   device, not text that should scale. */
+.phone-frame {
+  background: var(--bl-surface-base);
+  border: var(--bl-border-w) solid var(--bl-edge);
+  border-radius: var(--bl-radius-panel);
+  flex: none;
+  height: min(844px, 100%);
+  width: 390px;
+}
+
+/* On a real phone, the frame is the screen. */
+@media (max-width: 30rem) {
+  .phone-stage { padding: 0; }
+  .phone-frame { border: 0; border-radius: 0; height: 100%; width: 100%; }
+}

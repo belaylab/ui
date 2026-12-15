@@ -67,14 +67,21 @@
      ---------------------------------------------------------------------- */
   --bl-hue-periwinkle:       light-dark(#075478, #45bdf0);
   --bl-hue-periwinkle-hover: light-dark(#05405c, #7dd1f5);
-  --bl-hue-amber:            light-dark(#6a4400, #f2b134);
-  --bl-hue-amber-hover:      light-dark(#553600, #f6c55f);
-  --bl-hue-amber-fill:       light-dark(#b87a00, #f2b134);  /* fills only; text uses -amber */
+  --bl-hue-yellow:           light-dark(#5c5000, #f5d60a);
+  --bl-hue-yellow-hover:     light-dark(#463d00, #f8e25c);
+  --bl-hue-yellow-fill:      light-dark(#8f7d00, #f5d60a);  /* fills only; text uses -yellow */
   --bl-hue-red:              light-dark(#8c1d18, #ff7b7f);
   --bl-hue-red-hover:        light-dark(#701712, #ff9a9d);
   --bl-hue-green:            light-dark(#11643b, #5ccf8f);
   --bl-hue-green-hover:      light-dark(#0c5130, #7ad9a5);
   --bl-hue-blue:             light-dark(#075478, #45bdf0);
+  --bl-hue-royal:            light-dark(#1d4ed8, #7ea2ff);  /* bluer than periwinkle, so override never reads as selection */
+  --bl-hue-purple:           light-dark(#6d28b8, #c59bff);
+  --bl-hue-teal:             light-dark(#0f766e, #2dd4bf);
+  /* Old names, kept so an application that reads them still resolves. Remove in 2.0. */
+  --bl-hue-amber:            var(--bl-hue-yellow);
+  --bl-hue-amber-hover:      var(--bl-hue-yellow-hover);
+  --bl-hue-amber-fill:       var(--bl-hue-yellow-fill);
   --bl-hue-magenta:          light-dark(#b02a78, #d0559b);
   --bl-hue-orange:           light-dark(#c2410c, #e8673c);
   --bl-hue-grey:             light-dark(#454b54, #a9b0ba);
@@ -93,31 +100,38 @@
   --bl-accent-subtab:    color-mix(in srgb, var(--bl-accent) 7%, transparent);
 
   --bl-danger-hover:     var(--bl-hue-red-hover);
-  --bl-commit:           var(--bl-hue-amber);        /* unsaved work, amber · 9.31:1 dk · 5.00:1 lt */
-  --bl-commit-hover:     var(--bl-hue-amber-hover);  /* 9.33:1 dk · 9.19:1 lt */
-  --bl-protect:          var(--bl-hue-magenta);      /* write-protected / locked — magenta */
+  --bl-commit:           var(--bl-hue-yellow);  /* unsaved work, shares warn yellow · 10.35:1 dk · 6.76:1 lt */
+  --bl-commit-hover:     var(--bl-hue-yellow-hover);  /* 11.43:1 dk · 9.12:1 lt */
+  --bl-protect:          var(--bl-hue-teal);          /* write-protected / locked; off the status hues */
+  /* A positive action or confirmed result: bl-btn--ok, a valid field, the
+     current routing source. Status ok is grey (dark cockpit), so this keeps
+     the green. */
+  --bl-confirm:          var(--bl-hue-green);  /* 7.69:1 dk · 6.04:1 lt */
+  --bl-confirm-hover:    var(--bl-hue-green-hover);
+  --bl-status-ok-hover:  var(--bl-confirm-hover);  /* old name; remove in 2.0 */
   --bl-brand:            #45bdf0;       /* top-level navigation chrome only   */
   /* Routing state on a control surface. view = the destination being looked
-     at or staged for change; the current source takes status-ok. The idle
+     at or staged for change; the current source takes confirm. The idle
      tints are those colours mixed into the control surface, so an untouched
      cell keeps its colour code without competing with a live one. */
   --bl-view:             var(--bl-hue-orange);
   --bl-view-idle:        color-mix(in oklab, var(--bl-view) 26%, var(--bl-surface-control));
-  --bl-current-idle:     color-mix(in oklab, var(--bl-status-ok) 26%, var(--bl-surface-control));
+  --bl-current-idle:     color-mix(in oklab, var(--bl-confirm) 26%, var(--bl-surface-control));
 
 
   /* ----------------------------------------------------------------------
-     STATUS — five states, never colour alone.
+     STATUS — six states, never colour alone. Dark cockpit: a healthy
+     system is grey, so only states that need the operator draw the eye.
      ---------------------------------------------------------------------- */
-  --bl-status-ok:        var(--bl-hue-green);  /* 7.69:1 dk · 6.04:1 lt */
-  --bl-status-ok-hover:  var(--bl-hue-green-hover);  /* bl-btn--ok hover fill */
-  --bl-status-warn:      var(--bl-hue-amber);  /* 7.93:1 dk · 7.21:1 lt */
-  --bl-status-error:     var(--bl-hue-red);  /* 5.99:1 dk · 7.63:1 lt */
+  --bl-status-ok:        var(--bl-hue-grey);  /* good · 6.85:1 dk · 7.36:1 lt */
+  --bl-status-warn:      var(--bl-hue-yellow);  /* 10.35:1 dk · 6.76:1 lt */
+  --bl-status-error:     var(--bl-hue-red);  /* fault · 5.99:1 dk · 7.63:1 lt */
   --bl-status-info:      var(--bl-hue-blue);  /* 6.99:1 dk · 6.90:1 lt */
-  --bl-status-idle:      var(--bl-hue-grey);  /* 6.85:1 dk · 7.36:1 lt */
+  --bl-status-override:  var(--bl-hue-royal);  /* operator override in force · 6.06:1 dk · 5.61:1 lt */
+  --bl-status-idle:      var(--bl-hue-purple);  /* no data · 6.78:1 dk · 6.65:1 lt */
   /* Warn as a fill (progress, dots). Brighter than the text-safe warn in
      light mode; still ≥3:1 against the white track. */
-  --bl-status-warn-fill: var(--bl-hue-amber-fill);
+  --bl-status-warn-fill: var(--bl-hue-yellow-fill);
 
 
   /* ----------------------------------------------------------------------
