@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Settings &middot; Belay Lab UI</title>
+  <script src="../js/prefs.js"></script>
+  <link href="../fonts/belay.css" rel="stylesheet">
+  <link href="../css/bl.tokens.css" rel="stylesheet">
+  <link href="../css/bl.css" rel="stylesheet">
+  <link href="apps.css" rel="stylesheet">
+</head>
+<body data-icon-base="../">
+  <div class="app" id="app">
+    <header class="bl-toolbar">
+      <a class="bl-btn bl-btn--ghost bl-btn--sm" href="../index.html">&larr; Belay Lab UI</a>
+      <div class="bl-toolbar__sep"></div>
+      <span class="bl-toolbar__title" role="heading" aria-level="1">Settings</span>
+      <span class="bl-toolbar__spacer"></span>
+      <span class="bl-conn bl-conn--ok"><span class="bl-dot bl-dot--ok" aria-hidden="true"></span>Connected</span>
+      <span data-bl-prefs></span>
+    </header>
+
+    <div role="main" class="app-scroll">
+      <div class="app-settings">
+        <nav aria-label="Sections">
+          <ol>
+            <li><a href="#router">Router</a></li>
+            <li><a href="#levels">Levels</a></li>
+            <li><a href="#appearance">Appearance</a></li>
+            <li><a href="#security">Security</a></li>
+          </ol>
+        </nav>
+
+        <form class="app-sections" id="form" novalidate>
+          <section class="bl-section" id="router">
+            <h2 class="bl-section__title">Router</h2>
+            <div class="bl-fields">
+              <div class="bl-field" id="f-addr">
+                <label for="addr">Address</label>
+                <input id="addr" class="bl-input" value="10.0.0.20:8910" aria-describedby="addr-hint" data-dirty>
+                <span class="bl-hint" id="addr-hint">host:port of the SW-P-08 router.</span>
+              </div>
+              <div class="bl-field">
+                <label for="matrix">Matrix</label>
+                <span class="bl-number-wrap"><input id="matrix" type="number" class="bl-input" value="0" min="0" max="255" data-dirty></span>
+                <span class="bl-hint">0&ndash;255</span>
+              </div>
+            </div>
+            <label class="bl-check"><input type="checkbox" class="bl-check__input" id="use-backup" data-dirty><span class="bl-check__label">Use a backup router</span></label>
+            <div class="bl-fields">
+              <div class="bl-field">
+                <label for="backup">Backup address</label>
+                <input id="backup" class="bl-input" placeholder="host:port" disabled data-dirty>
+                <span class="bl-hint">Tick the box above to enable.</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="bl-section" id="levels">
+            <h2 class="bl-section__title">Levels</h2>
+            <div class="bl-fields">
+              <div class="bl-field">
+                <label for="levels">Levels</label>
+                <span class="bl-number-wrap"><input id="levels" type="number" class="bl-input" value="16" min="1" max="256" data-dirty></span>
+              </div>
+              <div class="bl-field">
+                <label for="numbering">Numbering</label>
+                <span class="bl-select-wrap"><select id="numbering" class="bl-select" data-dirty><option>1&hellip;N</option><option>0&hellip;N&minus;1</option><option>V, A1&hellip;</option></select></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="bl-section" id="appearance">
+            <h2 class="bl-section__title">Appearance</h2>
+            <div class="bl-fields">
+              <div class="bl-field">
+                <span class="bl-field__label" id="theme-label">Theme</span>
+                <div class="bl-btn-group" role="group" aria-labelledby="theme-label">
+                  <input type="radio" name="theme" class="bl-btn-check" id="theme-auto" value="auto" data-pref="theme"><label class="bl-btn" for="theme-auto">System</label>
+                  <input type="radio" name="theme" class="bl-btn-check" id="theme-dark" value="dark" data-pref="theme"><label class="bl-btn" for="theme-dark">Dark</label>
+                  <input type="radio" name="theme" class="bl-btn-check" id="theme-light" value="light" data-pref="theme"><label class="bl-btn" for="theme-light">Light</label>
+                </div>
+                <span class="bl-hint">Applies to this device immediately; it needs no Save.</span>
+              </div>
+              <div class="bl-field">
+                <span class="bl-field__label" id="density-label">Density</span>
+                <div class="bl-btn-group" role="group" aria-labelledby="density-label">
+                  <input type="radio" name="density" class="bl-btn-check" id="density-1" value="1" data-pref="density"><label class="bl-btn" for="density-1">1 Compact</label>
+                  <input type="radio" name="density" class="bl-btn-check" id="density-2" value="2" data-pref="density"><label class="bl-btn" for="density-2">2 Default</label>
+                  <input type="radio" name="density" class="bl-btn-check" id="density-3" value="3" data-pref="density"><label class="bl-btn" for="density-3">3 Roomy</label>
+                </div>
+              </div>
+              <div class="bl-field">
+                <span class="bl-field__label" id="scale-label">Interface size</span>
+                <div class="bl-btn-group" role="group" aria-labelledby="scale-label">
+                  <input type="radio" name="scale" class="bl-btn-check" id="scale-100" value="100" data-pref="scale"><label class="bl-btn" for="scale-100">100%</label>
+                  <input type="radio" name="scale" class="bl-btn-check" id="scale-115" value="115" data-pref="scale"><label class="bl-btn" for="scale-115">115%</label>
+                  <input type="radio" name="scale" class="bl-btn-check" id="scale-130" value="130" data-pref="scale"><label class="bl-btn" for="scale-130">130%</label>
+                  <input type="radio" name="scale" class="bl-btn-check" id="scale-150" value="150" data-pref="scale"><label class="bl-btn" for="scale-150">150%</label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bl-section" id="security">
+            <h2 class="bl-section__title">Security</h2>
+            <div class="bl-fields">
+              <div class="bl-field">
+                <label for="pin">Settings PIN</label>
+                <input id="pin" class="bl-input" type="password" autocomplete="off" aria-describedby="pin-hint">
+                <span class="bl-hint" id="pin-hint">Required to unlock changes to router settings.</span>
+              </div>
+            </div>
+            <div class="bl-row">
+              <button type="button" class="bl-btn bl-btn--ok" id="unlock">Unlock</button>
+              <span class="bl-hint" id="unlock-text">Locked.</span>
+            </div>
+          </section>
+
+          <div class="bl-savebar">
+            <div class="bl-savebar__row">
+              <span class="bl-hint" id="save-text" role="status">No unsaved changes.</span>
+              <span class="bl-row">
+                <button type="button" class="bl-btn bl-btn--outline" id="revert" disabled>Revert</button>
+                <button type="submit" class="bl-btn" id="save" disabled>Save</button>
+              </span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="bl-toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="demo.js"></script>
+  <script>
+    (() => {
+    const $ = (id) => document.getElementById(id);
+    const form = $("form");
+    const root = document.documentElement;
+    const initial = new Map([...form.querySelectorAll("[data-dirty]")].map((el) => [el, el.type === "checkbox" ? el.checked : el.value]));
+
+    const validAddr = (v) => /^[\w.-]+:\d{1,5}$/.test(v.trim());
+
+    function validate() {
+      const field = $("f-addr"), v = $("addr").value;
+      const ok = validAddr(v);
+      field.classList.toggle("bl-field--error", !ok);
+      $("addr").setAttribute("aria-invalid", String(!ok));
+      $("addr-hint").textContent = ok ? "host:port of the SW-P-08 router." : "Enter host:port, for example 10.0.0.20:8910.";
+      return ok;
+    }
+
+    function refresh() {
+      const dirty = [...initial].some(([el, v]) => (el.type === "checkbox" ? el.checked : el.value) !== v);
+      const ok = validate();
+      $("backup").disabled = !$("use-backup").checked;
+      $("save").disabled = !dirty || !ok;
+      $("save").classList.toggle("bl-btn--commit", dirty && ok);
+      $("revert").disabled = !dirty;
+      $("app").classList.toggle("bl-state-commit", dirty);
+      $("save-text").textContent = !dirty ? "No unsaved changes." : ok ? "Unsaved changes." : "Fix the address before saving.";
+    }
+
+    form.addEventListener("input", refresh);
+    form.addEventListener("change", refresh);
+
+    $("revert").addEventListener("click", () => {
+      initial.forEach((v, el) => { if (el.type === "checkbox") el.checked = v; else el.value = v; });
+      refresh();
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if ($("save").disabled) return;
+      $("save").classList.add("bl-btn--loading");
+      $("save").setAttribute("aria-busy", "true");
+      setTimeout(() => {
+        initial.forEach((_, el) => initial.set(el, el.type === "checkbox" ? el.checked : el.value));
+        $("save").classList.remove("bl-btn--loading");
+        $("save").removeAttribute("aria-busy");
+        refresh();
+        window.dispatchEvent(new CustomEvent("demo-toast", { detail: { kind: "ok", title: "Settings saved", msg: "The router connection was restarted with the new address." } }));
+      }, 1200);
+    });
+
+    $("unlock").addEventListener("click", () => {
+      const b = $("unlock");
+      b.classList.add("bl-btn--loading");
+      b.setAttribute("aria-busy", "true");
+      setTimeout(() => {
+        b.classList.remove("bl-btn--loading");
+        b.removeAttribute("aria-busy");
+        $("unlock-text").textContent = "Unlocked until you leave Settings.";
+      }, 1000);
+    });
+
+    // Appearance applies at once, so it is not part of the dirty check.
+    const prefs = window.blPrefs.get();
+    document.querySelectorAll("[data-pref]").forEach((el) => {
+      el.checked = prefs[el.dataset.pref] === el.value;
+      el.addEventListener("change", () => window.blPrefs.set(el.dataset.pref, el.value));
+    });
+
+    refresh();
+    })();
+  </script>
+</body>
+</html>

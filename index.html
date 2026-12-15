@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Belay Lab UI</title>
+  <script src="js/prefs.js"></script>
+  <link href="fonts/belay.css" rel="stylesheet">
+  <link href="css/bl.tokens.css" rel="stylesheet">
+  <link href="css/bl.css" rel="stylesheet">
+  <link href="demo/demo.css" rel="stylesheet">
+</head>
+<body data-icon-base="">
+  <header class="bl-toolbar demo-top">
+    <span class="bl-toolbar__title"><img src="../brand/belay-lab-logo-dark-bg.svg" alt="Belay Lab">UI</span>
+    <div class="bl-toolbar__sep"></div>
+    <nav class="bl-toolbar__group" aria-label="Demo apps">
+      <a class="bl-btn bl-btn--ghost bl-btn--sm" href="demo/router.html">Router</a>
+      <a class="bl-btn bl-btn--ghost bl-btn--sm" href="demo/settings.html">Settings</a>
+      <a class="bl-btn bl-btn--ghost bl-btn--sm" href="demo/log.html">Log</a>
+      <a class="bl-btn bl-btn--ghost bl-btn--sm" href="demo/phone.html">Phone</a>
+    </nav>
+    <span class="bl-toolbar__spacer"></span>
+    <span data-bl-prefs></span>
+  </header>
+
+  <div class="demo-shell">
+    <nav class="demo-toc" aria-label="Contents">
+      <p class="demo-toc__group">Foundations</p>
+      <ol>
+        <li><a href="#colour">Colour</a></li>
+        <li><a href="#type">Type &amp; space</a></li>
+        <li><a href="#scaling">Density &amp; scale</a></li>
+      </ol>
+      <p class="demo-toc__group">Layout</p>
+      <ol>
+        <li><a href="#layout">Page &amp; panels</a></li>
+        <li><a href="#toolbar">Toolbar</a></li>
+        <li><a href="#tabs">Tabs</a></li>
+      </ol>
+      <p class="demo-toc__group">Controls</p>
+      <ol>
+        <li><a href="#buttons">Buttons</a></li>
+        <li><a href="#chips">Chips</a></li>
+        <li><a href="#inputs">Inputs</a></li>
+        <li><a href="#checks">Check, radio, switch</a></li>
+        <li><a href="#form">Form rows</a></li>
+        <li><a href="#fields">Fields &amp; sections</a></li>
+        <li><a href="#field-states">Field states</a></li>
+        <li><a href="#savebar">Save bar</a></li>
+      </ol>
+      <p class="demo-toc__group">Overlays &amp; feedback</p>
+      <ol>
+        <li><a href="#menus">Menus</a></li>
+        <li><a href="#modals">Modals</a></li>
+        <li><a href="#drawers">Drawers</a></li>
+        <li><a href="#tooltips">Tooltips</a></li>
+        <li><a href="#toasts">Toasts</a></li>
+        <li><a href="#banners">Banners &amp; alerts</a></li>
+      </ol>
+      <p class="demo-toc__group">Data</p>
+      <ol>
+        <li><a href="#tables">Tables</a></li>
+        <li><a href="#status">Status</a></li>
+        <li><a href="#progress">Progress &amp; spinners</a></li>
+        <li><a href="#empty">Empty &amp; skeleton</a></li>
+        <li><a href="#kv">Key/value</a></li>
+        <li><a href="#paging">Breadcrumbs &amp; pages</a></li>
+      </ol>
+      <p class="demo-toc__group">Device</p>
+      <ol>
+        <li><a href="#routing">Routing</a></li>
+        <li><a href="#summary">Summary bar</a></li>
+        <li><a href="#states">Window states</a></li>
+        <li><a href="#rolebars">Role bars</a></li>
+        <li><a href="#guards">Guarded controls</a></li>
+      </ol>
+      <p class="demo-toc__group">Reference</p>
+      <ol>
+        <li><a href="#icons">Icons</a></li>
+        <li><a href="#utilities">Utilities</a></li>
+        <li><a href="#variants">More variants</a></li>
+      </ol>
+    </nav>
+
+    <main class="demo-main">
+      <div class="demo-toc-select">
+        <label class="bl-label" for="toc-select">Jump to</label>
+        <span class="bl-select-wrap"><select id="toc-select" class="bl-select bl-w-lg">
+          <option value="#intro">Introduction</option>
+          <option value="#colour">Colour</option><option value="#type">Type &amp; space</option>
+          <option value="#scaling">Density &amp; scale</option><option value="#layout">Page &amp; panels</option>
+          <option value="#toolbar">Toolbar</option><option value="#tabs">Tabs</option>
+          <option value="#buttons">Buttons</option><option value="#chips">Chips</option>
+          <option value="#inputs">Inputs</option><option value="#checks">Check, radio, switch</option>
+          <option value="#form">Form rows</option><option value="#fields">Fields &amp; sections</option>
+          <option value="#field-states">Field states</option><option value="#savebar">Save bar</option>
+          <option value="#menus">Menus</option><option value="#modals">Modals</option>
+          <option value="#drawers">Drawers</option><option value="#tooltips">Tooltips</option>
+          <option value="#toasts">Toasts</option><option value="#banners">Banners &amp; alerts</option>
+          <option value="#tables">Tables</option><option value="#status">Status</option>
+          <option value="#progress">Progress &amp; spinners</option><option value="#empty">Empty &amp; skeleton</option>
+          <option value="#kv">Key/value</option><option value="#paging">Breadcrumbs &amp; pages</option>
+          <option value="#routing">Routing</option><option value="#summary">Summary bar</option>
+          <option value="#states">Window states</option><option value="#rolebars">Role bars</option><option value="#guards">Guarded controls</option>
+          <option value="#icons">Icons</option><option value="#utilities">Utilities</option><option value="#variants">More variants</option>
+        </select></span>
+      </div>
+
+      <section class="demo-sec" id="intro" style="gap: var(--bl-space-4)">
+        <h1 style="margin:0; font-size: var(--bl-text-xl); color: var(--bl-text-strong)">Belay Lab UI <span class="bl-badge bl-badge--info">0.1</span></h1>
+        <p>A CSS system for signal-routing and device-control UIs, in the Belay Lab style. Every example below is live, with its markup under it.</p>
+        <p id="reduced-note" class="bl-note bl-note--warn" hidden>Reduced motion is on: pulses are still, spinners keep turning.</p>
+        <dl class="demo-rules">
+          <dt>One accent</dt><dd>Blue marks selection and focus. Nothing else.</dd>
+          <dt>Five states</dt><dd>ok, warn, error, info, idle &mdash; always with text or an icon, never colour alone.</dd>
+          <dt>Amber is unsaved</dt><dd><code>bl-btn--commit</code> and <code>bl-state-commit</code>. Green <code>bl-btn--ok</code> finishes a job.</dd>
+          <dt>Tokens only</dt><dd>No raw colours, sizes or radii in components. Page CSS is layout.</dd>
+        </dl>
+      </section>
+
+      <!-- ================================================================ FOUNDATIONS -->
+
+      <section class="demo-sec" id="colour">
+        <h2>Colour</h2>
+        <p>Every colour token is a <code>light-dark()</code> pair, so the theme follows the OS unless <code>&lt;html data-theme&gt;</code> forces one. Hues are defined once as <code>--bl-hue-*</code> primitives; components only read the semantic tokens.</p>
+
+        <h3>Surfaces</h3>
+        <div class="demo-ex"><div class="demo-ex__view demo-grid">
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-surface-sunken)"></div><div class="demo-swatch__name">surface-sunken</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-surface-base)"></div><div class="demo-swatch__name">surface-base</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-surface-raised)"></div><div class="demo-swatch__name">surface-raised</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-surface-overlay)"></div><div class="demo-swatch__name">surface-overlay</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-surface-high)"></div><div class="demo-swatch__name">surface-high</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-surface-control)"></div><div class="demo-swatch__name">surface-control</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-surface-hover)"></div><div class="demo-swatch__name">surface-hover</div></div>
+        </div></div>
+
+        <h3>Accent, commit and status</h3>
+        <div class="demo-ex"><div class="demo-ex__view demo-grid">
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-accent)"></div><div class="demo-swatch__name">accent</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-commit)"></div><div class="demo-swatch__name">commit</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-protect)"></div><div class="demo-swatch__name">protect</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-brand)"></div><div class="demo-swatch__name">brand</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-view)"></div><div class="demo-swatch__name">view</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-view-idle)"></div><div class="demo-swatch__name">view-idle</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-current-idle)"></div><div class="demo-swatch__name">current-idle</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-status-ok)"></div><div class="demo-swatch__name">status-ok</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-status-warn)"></div><div class="demo-swatch__name">status-warn</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-status-error)"></div><div class="demo-swatch__name">status-error</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-status-info)"></div><div class="demo-swatch__name">status-info</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-status-idle)"></div><div class="demo-swatch__name">status-idle</div></div>
+        </div></div>
+
+        <h3>Routing roles and signal levels</h3>
+        <div class="demo-ex"><div class="demo-ex__view demo-stack">
+          <div class="demo-grid">
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-source)"></div><div class="demo-swatch__name">source</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-dest)"></div><div class="demo-swatch__name">dest</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-tieline)"></div><div class="demo-swatch__name">tieline</div></div>
+          </div>
+          <div class="demo-ramp" role="img" aria-label="Signal level colours: video and levels 1 to 16">
+            <span class="bl-level bl-level--video"></span><span class="bl-level bl-level--01"></span><span class="bl-level bl-level--02"></span><span class="bl-level bl-level--03"></span><span class="bl-level bl-level--04"></span><span class="bl-level bl-level--05"></span><span class="bl-level bl-level--06"></span><span class="bl-level bl-level--07"></span><span class="bl-level bl-level--08"></span><span class="bl-level bl-level--09"></span><span class="bl-level bl-level--10"></span><span class="bl-level bl-level--11"></span><span class="bl-level bl-level--12"></span><span class="bl-level bl-level--13"></span><span class="bl-level bl-level--14"></span><span class="bl-level bl-level--15"></span><span class="bl-level bl-level--16"></span>
+          </div>
+        </div></div>
+
+        <h3>Contrast</h3>
+        <p>Both themes are audited against WCAG 2.2 AA. Lowest ratios over the audited backgrounds, from <code>node tools/contrast.mjs --worst</code>:</p>
+        <div class="demo-ex"><div class="demo-ex__view demo-ex__view--flush">
+          <table class="bl-table bl-table--compact">
+            <thead><tr><th>Token</th><th class="bl-num">Dark</th><th class="bl-num">Light</th><th class="bl-num">Minimum</th></tr></thead>
+            <tbody>
+              <tr><td>text</td><td class="bl-num">5.98:1</td><td class="bl-num">9.91:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>text-muted</td><td class="bl-num">5.72:1</td><td class="bl-num">6.39:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-ok</td><td class="bl-num">7.69:1</td><td class="bl-num">6.04:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-warn / commit</td><td class="bl-num">7.93:1</td><td class="bl-num">7.21:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-error</td><td class="bl-num">5.99:1</td><td class="bl-num">7.63:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>accent</td><td class="bl-num">5.83:1</td><td class="bl-num">5.99:1</td><td class="bl-num">3:1 (focus ring)</td></tr>
+              <tr><td>edge (control outline)</td><td class="bl-num">3.08:1</td><td class="bl-num">4.07:1</td><td class="bl-num">3:1</td></tr>
+            </tbody>
+          </table>
+        </div></div>
+      </section>
+
+      <section class="demo-sec" id="type">
+        <h2>Type &amp; space</h2>
+        <p>Atkinson Hyperlegible Next for the interface and Inter 800 for headings. Numbers an operator compares use <code>--bl-font-num</code> (AH Mono unless you set it to <code>var(--bl-font)</code>). The base size is <code>--bl-text-sm</code>: 13px at density 1, 14px at 2 and 16px at 3, at a 16px root.</p>
+        <div class="demo-ex"><div class="demo-ex__view demo-stack">
+          <div class="demo-type-row"><span class="bl-label">text-2xs</span><span style="font-size: var(--bl-text-2xs)">Route MON 2 to CAM 2</span></div>
+          <div class="demo-type-row"><span class="bl-label">text-xs</span><span style="font-size: var(--bl-text-xs)">Route MON 2 to CAM 2</span></div>
+          <div class="demo-type-row"><span class="bl-label">text-sm</span><span style="font-size: var(--bl-text-sm)">Route MON 2 to CAM 2</span></div>
+          <div class="demo-type-row"><span class="bl-label">text-md</span><span style="font-size: var(--bl-text-md)">Route MON 2 to CAM 2</span></div>
+          <div class="demo-type-row"><span class="bl-label">text-lg</span><span style="font-size: var(--bl-text-lg)">Route MON 2 to CAM 2</span></div>
+          <div class="demo-type-row"><span class="bl-label">text-xl</span><span style="font-size: var(--bl-text-xl)">Route MON 2 to CAM 2</span></div>
+          <div class="demo-type-row"><span class="bl-label">num</span><span class="bl-num">1080p59.94 &nbsp; 0123456789</span></div>
+        </div></div>
+        <div class="demo-ex"><div class="demo-ex__view demo-stack">
+          <div class="demo-space-row"><span class="bl-label">space-1</span><span class="bl-num">2px</span><span class="demo-bar" style="width: var(--bl-space-1)"></span></div>
+          <div class="demo-space-row"><span class="bl-label">space-2</span><span class="bl-num">4px</span><span class="demo-bar" style="width: var(--bl-space-2)"></span></div>
+          <div class="demo-space-row"><span class="bl-label">space-3</span><span class="bl-num">6px</span><span class="demo-bar" style="width: var(--bl-space-3)"></span></div>
+          <div class="demo-space-row"><span class="bl-label">space-4</span><span class="bl-num">8px</span><span class="demo-bar" style="width: var(--bl-space-4)"></span></div>
+          <div class="demo-space-row"><span class="bl-label">space-5</span><span class="bl-num">12px</span><span class="demo-bar" style="width: var(--bl-space-5)"></span></div>
+          <div class="demo-space-row"><span class="bl-label">space-6</span><span class="bl-num">14px</span><span class="demo-bar" style="width: var(--bl-space-6)"></span></div>
+          <div class="demo-space-row"><span class="bl-label">space-7</span><span class="bl-num">16px</span><span class="demo-bar" style="width: var(--bl-space-7)"></span></div>
+          <div class="demo-space-row"><span class="bl-label">space-8</span><span class="bl-num">20px</span><span class="demo-bar" style="width: var(--bl-space-8)"></span></div>
+          <div class="demo-space-row"><span class="bl-label">space-9</span><span class="bl-num">24px</span><span class="demo-bar" style="width: var(--bl-space-9)"></span></div>
+          <div class="demo-space-row"><span class="bl-label">space-10</span><span class="bl-num">32px</span><span class="demo-bar" style="width: var(--bl-space-10)"></span></div>
+        </div></div>
+      </section>
+
+      <section class="demo-sec" id="scaling">
+        <h2>Density &amp; scale</h2>
+        <p><strong>Density</strong> sets how much fits: <code>data-density="1|2|3"</code> on <code>&lt;html&gt;</code> or any region. 2 is the default, 1 suits routing grids and logs, 3 is the Belay Lab site's reading scale. Only text, space and control sizes change.</p>
+        <div class="demo-ex"><div class="demo-ex__view bl-row bl-row--wrap" style="align-items: flex-start">
+          <div class="bl-col" data-density="1"><span class="bl-text-muted">data-density="1"</span><div class="bl-row"><button class="bl-btn">Take</button><input class="bl-input bl-w-sm" aria-label="Source name, density 1" value="CAM 2"></div></div>
+          <div class="bl-col" data-density="2"><span class="bl-text-muted">data-density="2"</span><div class="bl-row"><button class="bl-btn">Take</button><input class="bl-input bl-w-sm" aria-label="Source name, density 2" value="CAM 2"></div></div>
+          <div class="bl-col" data-density="3"><span class="bl-text-muted">data-density="3"</span><div class="bl-row"><button class="bl-btn">Take</button><input class="bl-input bl-w-sm" aria-label="Source name, density 3" value="CAM 2"></div></div>
+        </div></div>
+        <p><strong>Scale</strong> enlarges everything for a screen read from a distance. Sizes are <code>rem</code>, so the interface follows the root font size: 100, 115, 130 or 150%. The toolbar sets both and <code>js/prefs.js</code> saves them per viewer.</p>
+        <div class="demo-ex"><div class="demo-ex__view">
+<pre><code>html { font-size: 125%; }  /* a control room read from across the room */</code></pre>
+        </div></div>
+        <p class="bl-note bl-note--warn">Do not use <code>zoom</code>, and never combine it with a root font size: it scales twice. <code>@media</code> breakpoints in rem follow the browser's initial font size, not <code>html</code>'s.</p>
+      </section>
+
+      <!-- ================================================================== LAYOUT -->
+
+      <section class="demo-sec" id="layout">
+        <h2>Page &amp; panels</h2>
+        <p><code>bl-page</code> fills the window; <code>bl-split</code> divides it into <code>bl-pane</code>s (drag behaviour is yours). A <code>bl-panel</code> is a titled box. Below <code>--bl-page-min-w</code> the page scrolls sideways instead of reflowing; <code>data-bl-layout="phone"</code> opts out.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--sunken">
+            <div class="bl-panel">
+              <div class="bl-header">Sources <span class="bl-header__actions"><button class="bl-btn bl-btn--ghost bl-btn--icon bl-btn--sm" aria-label="Refresh"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#refresh-cw"/></svg></button></span></div>
+              <div class="bl-body">A panel body. Panels use <code>--bl-surface-raised</code> and a hard 1px rim.</div>
+            </div>
+            <div class="bl-divider" style="margin: var(--bl-space-5) 0"></div>
+            <div class="bl-split" style="height: 8rem">
+              <div class="bl-pane bl-pane--divided"><div class="bl-body">Left pane</div></div>
+              <div class="bl-split-handle" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+              <div class="bl-pane"><div class="bl-body">Right pane</div></div>
+            </div>
+          </div>
+        </div>
+        <h3>Scrollbars</h3>
+        <p><code>bl-scroll</code> (and every <code>bl-pane</code>, <code>bl-grid-body</code> and textarea) gets a 10px bar that stays shown in Chrome and Safari, with a least thumb length of <code>--bl-scroll-thumb-min</code> so a long list still has a thumb to grab. Add <code>bl-scroll--lg</code> for a large bar on a visible track, for touch screens or a screen read from across a room; it is rem, so it grows with the UI. <code>&lt;html class="bl-scroll"&gt;</code> styles the page's own bar. Don't set <code>scrollbar-color</code> or <code>scrollbar-width</code> on an ancestor: Chrome and Safari then drop these rules.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--sunken" style="display: flex; gap: var(--bl-space-7); flex-wrap: wrap">
+            <div class="bl-scroll bl-panel" style="height: 6rem; width: 14rem; overflow: auto" tabindex="0" role="region" aria-label="bl-scroll example"><div class="bl-body" style="flex: none; width: 22rem; height: 40rem">A <code>bl-scroll</code> box. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sources 1 to 2,500 scroll here, both ways, so the corner shows. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</div></div>
+            <div class="bl-scroll bl-scroll--lg bl-panel" style="height: 6rem; width: 14rem; overflow: auto" tabindex="0" role="region" aria-label="bl-scroll--lg example"><div class="bl-body" style="flex: none; width: 22rem; height: 40rem">A <code>bl-scroll bl-scroll--lg</code> box. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="toolbar">
+        <h2>Toolbar</h2>
+        <p>A single row of title, groups and ghost buttons; <code>bl-toolbar__spacer</code> pushes what follows to the right. This page's own toolbar is one.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--flush">
+            <div class="bl-toolbar" role="toolbar" aria-label="Example">
+              <span class="bl-toolbar__title">Matrix 1</span>
+              <div class="bl-toolbar__sep"></div>
+              <div class="bl-toolbar__group">
+                <button class="bl-btn bl-btn--ghost bl-btn--sm">File</button>
+                <button class="bl-btn bl-btn--ghost bl-btn--sm">Edit</button>
+              </div>
+              <span class="bl-toolbar__spacer"></span>
+              <span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden="true"></span> Connected</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="tabs">
+        <h2>Tabs</h2>
+        <p><code>role=tablist</code>, tabs with <code>aria-selected</code> and <code>aria-controls</code>, panels with <code>role=tabpanel</code>. Arrow keys and focus are app JS; this page's script shows one way.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--flush">
+            <div class="bl-tabs" role="tablist" aria-label="Sections">
+              <button class="bl-tab" role="tab" id="t-routing" aria-selected="true" aria-controls="p-routing">Routing</button>
+              <button class="bl-tab" role="tab" id="t-config" aria-selected="false" aria-controls="p-config" tabindex="-1">Config</button>
+              <button class="bl-tab" role="tab" aria-selected="false" disabled>Disabled</button>
+            </div>
+            <div class="bl-tabpanel active bl-body" role="tabpanel" id="p-routing" aria-labelledby="t-routing">Routing panel</div>
+            <div class="bl-tabpanel bl-body" role="tabpanel" id="p-config" aria-labelledby="t-config">Config panel</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ CONTROLS -->
+
+      <section class="demo-sec" id="buttons">
+        <h2>Buttons</h2>
+        <p>Lifted grey blocks. <strong>Commit</strong> (amber) applies unsaved edits; <strong>ok</strong> (green) is a positive finish &mdash; Done, Unlock; <strong>danger</strong> is irreversible only. <strong>Loading</strong> keeps the width, hides the label and shows a spinner; set <code>aria-busy</code>.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-row bl-row--wrap">
+            <button class="bl-btn">Default</button>
+            <button class="bl-btn" aria-pressed="true">Selected</button>
+            <button class="bl-btn bl-btn--outline">Cancel</button>
+            <button class="bl-btn bl-btn--commit">Apply</button>
+            <button class="bl-btn bl-btn--ok">Done</button>
+            <button class="bl-btn bl-btn--danger">Delete</button>
+            <button class="bl-btn" disabled>Disabled</button>
+            <button class="bl-btn bl-btn--ghost">Ghost</button>
+            <button class="bl-btn bl-btn--sm">Small</button>
+            <button class="bl-btn bl-btn--lg">Large</button>
+            <button class="bl-btn bl-btn--icon" aria-label="Play"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#play"/></svg></button>
+            <button class="bl-btn bl-btn--ok bl-btn--loading" aria-busy="true">Unlock</button>
+            <button class="bl-btn bl-btn--commit" data-loading data-demo-attr>Apply (click me)</button>
+          </div>
+        </div>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-row bl-row--wrap">
+            <div class="bl-btn-group" role="group" aria-label="Mode">
+              <button class="bl-btn" aria-pressed="true">A</button>
+              <button class="bl-btn" aria-pressed="false">B</button>
+              <button class="bl-btn" aria-pressed="false">C</button>
+            </div>
+            <div class="bl-btn-group" role="group" aria-label="Latching">
+              <input type="radio" name="lat" class="bl-btn-check" id="lat1" checked><label class="bl-btn" for="lat1">Video</label>
+              <input type="radio" name="lat" class="bl-btn-check" id="lat2"><label class="bl-btn" for="lat2">Audio</label>
+              <input type="radio" name="lat" class="bl-btn-check" id="lat3"><label class="bl-btn" for="lat3">Data</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="chips">
+        <h2>Chips</h2>
+        <p>Token-like buttons for filters and tags. <code>bl-chip-input</code> is a contenteditable well that holds chips.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-col">
+            <div class="bl-row bl-row--wrap">
+              <button class="bl-chip">Chip</button>
+              <button class="bl-chip bl-chip--selected">Selected</button>
+              <span class="bl-chip bl-chip--static">Static</span>
+              <span class="bl-chip">CAM 1 <button class="bl-chip__remove" aria-label="Remove CAM 1">&times;</button></span>
+            </div>
+            <div class="bl-chip-input" contenteditable="true" role="textbox" aria-label="Filter" data-placeholder="Type to filter"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="inputs">
+        <h2>Inputs</h2>
+        <p>Inputs are wells: black in dark, white in light. Selects and number fields need their wrapper for the glyphs.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-row bl-row--wrap" style="align-items: flex-start">
+            <input class="bl-input bl-w-md" placeholder="Source name" aria-label="Source name">
+            <input class="bl-input bl-w-md bl-input--invalid" value="bad value" aria-label="Invalid example">
+            <input class="bl-input bl-w-md" value="Disabled" disabled aria-label="Disabled example">
+            <span class="bl-select-wrap bl-w-md"><select class="bl-select" aria-label="Format"><option>1080p59.94</option><option>2160p59.94</option></select></span>
+            <span class="bl-number-wrap bl-w-sm"><input type="number" class="bl-input" value="16" min="0" aria-label="Levels"></span>
+            <div class="bl-input-group bl-w-lg"><input class="bl-input" value="10.0.0.20" aria-label="Address"><span class="bl-input-group__addon">:9990</span></div>
+            <input type="range" class="bl-range bl-w-md" aria-label="Gain">
+            <textarea class="bl-textarea bl-w-xl" rows="2" aria-label="Notes">Textarea</textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="checks">
+        <h2>Check, radio, switch</h2>
+        <p>A switch has an <em>instant</em> effect. If a change needs Apply, use a checkbox.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-row bl-row--wrap">
+            <label class="bl-check"><input type="checkbox" class="bl-check__input" checked><span class="bl-check__label">Enabled</span></label>
+            <label class="bl-check"><input type="checkbox" class="bl-check__input"><span class="bl-check__label">Off</span></label>
+            <label class="bl-check"><input type="radio" name="r1" class="bl-check__input" checked><span class="bl-check__label">A</span></label>
+            <label class="bl-check"><input type="radio" name="r1" class="bl-check__input"><span class="bl-check__label">B</span></label>
+            <label class="bl-check"><input type="checkbox" role="switch" class="bl-switch__input" checked><span class="bl-check__label">Live</span></label>
+            <label class="bl-check"><input type="checkbox" class="bl-check__input" disabled><span class="bl-check__label">Disabled</span></label>
+            <label class="bl-check"><input type="checkbox" role="switch" class="bl-switch__input" disabled><span class="bl-check__label">Disabled switch</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="form">
+        <h2>Form rows</h2>
+        <p>The workhorse: a right-aligned label beside its control on one line, for scanning a long form. A label dims when its control is disabled.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view">
+            <div class="bl-form">
+              <label class="bl-form__label" for="fr-name">Name</label>
+              <div class="bl-form__field"><input id="fr-name" class="bl-input bl-w-md" value="Studio A"></div>
+              <label class="bl-form__label" for="fr-fmt">Format</label>
+              <div class="bl-form__field"><span class="bl-select-wrap bl-w-md"><select id="fr-fmt" class="bl-select"><option>1080p59.94</option></select></span></div>
+              <label class="bl-form__label" for="fr-ref">Reference</label>
+              <div class="bl-form__field"><input id="fr-ref" class="bl-input bl-w-md" value="Locked" disabled></div>
+              <div class="bl-form__full bl-note">Notes and helper text look like this.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="fields">
+        <h2>Fields &amp; sections</h2>
+        <p>The stacked alternative for settings pages and narrow panes: caption above the control, wrapping into as many columns as fit (<code>--bl-field-min-w</code>). <code>bl-section</code> puts a rule across the column with its name under it.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view">
+            <section class="bl-section">
+              <h3 class="bl-section__title">Router</h3>
+              <div class="bl-fields">
+                <div class="bl-field"><label for="fs-addr">Address</label><input id="fs-addr" class="bl-input" value="10.0.0.20:8910"><span class="bl-hint">host:port of the SW-P-08 router</span></div>
+                <div class="bl-field"><label for="fs-matrix">Matrix</label><span class="bl-number-wrap"><input id="fs-matrix" type="number" class="bl-input" value="0"></span></div>
+                <div class="bl-field"><label for="fs-lev">Levels</label><span class="bl-number-wrap"><input id="fs-lev" type="number" class="bl-input" value="16"></span></div>
+                <div class="bl-field"><label for="fs-poll">Name refresh</label><input id="fs-poll" class="bl-input" value="60" disabled><span class="bl-hint">seconds; set by an administrator</span></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="field-states">
+        <h2>Field states</h2>
+        <p>Wrap a control and its hint in <code>bl-field--error</code> or <code>--ok</code> so the rim and hint change together. The hint's words carry the meaning.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view">
+            <div class="bl-fields">
+              <div class="bl-field bl-field--error"><label for="fe-1">Address</label><input id="fe-1" class="bl-input" value="10.0.0" aria-invalid="true" aria-describedby="fe-1h"><span class="bl-hint" id="fe-1h">Enter host:port, for example 10.0.0.20:8910.</span></div>
+              <div class="bl-field bl-field--ok"><span class="bl-field__label" id="fe-2l">Address</span><input id="fe-2" class="bl-input" value="10.0.0.20:8910" aria-labelledby="fe-2l" aria-describedby="fe-2h"><span class="bl-hint" id="fe-2h">Reachable.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="savebar">
+        <h2>Save bar</h2>
+        <p>Sticks to the bottom of a long page. Tick the box to make the page dirty: amber means unsaved, and Apply goes amber with it.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--base" id="dirty-stage">
+            <label class="bl-check"><input type="checkbox" class="bl-check__input" id="dirty-box"><span class="bl-check__label">Edit a setting</span></label>
+            <div class="bl-savebar" style="position: static; margin-top: var(--bl-space-5)">
+              <div class="bl-savebar__row">
+                <span class="bl-hint" id="dirty-text">No unsaved changes.</span>
+                <span class="bl-row"><button class="bl-btn bl-btn--outline">Revert</button><button class="bl-btn" id="dirty-apply" disabled>Apply</button></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================== OVERLAYS -->
+
+      <section class="demo-sec" id="menus">
+        <h2>Menus</h2>
+        <p><code>role=menu</code>, items <code>role=menuitem</code>, list items <code>role=none</code>. Keyboard handling is app JS.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--sunken">
+            <ul class="bl-menu" role="menu" aria-label="Crosspoint" style="list-style: none; display: inline-block; position: static">
+              <li role="none"><button class="bl-menu__item" role="menuitem">Route <span class="bl-menu__hint">R</span></button></li>
+              <li role="none"><button class="bl-menu__item active" role="menuitem" aria-current="true">Lock <span class="bl-menu__hint">L</span></button></li>
+              <li role="separator"><div class="bl-menu__divider"></div></li>
+              <li role="none"><button class="bl-menu__item" role="menuitem" disabled>Protect</button></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="modals">
+        <h2>Modals</h2>
+        <p>Cancel on the left, confirm on the right. The header carries the severity: <code>--info</code>, <code>--warn</code>, <code>--error</code>, <code>--ok</code>. The page behind a real modal gets <code>bl-modal-backdrop</code>.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--sunken">
+            <div class="bl-modal-demo" style="gap: var(--bl-space-9); flex-wrap: wrap; align-items: flex-start">
+              <div class="bl-modal bl-modal--sm" role="dialog" aria-labelledby="dm-1">
+                <div class="bl-modal__header bl-modal__header--warn"><span class="bl-modal__title" id="dm-1">Confirm</span></div>
+                <div class="bl-modal__body">Overwrite the current salvo?</div>
+                <div class="bl-modal__footer"><button class="bl-btn bl-btn--outline">Cancel</button><button class="bl-btn bl-btn--commit">Overwrite</button></div>
+              </div>
+              <div class="bl-modal bl-modal--sm" role="dialog" aria-labelledby="dm-2">
+                <div class="bl-modal__header bl-modal__header--error"><span class="bl-modal__title" id="dm-2">Delete salvo</span></div>
+                <div class="bl-modal__body">This cannot be undone.</div>
+                <div class="bl-modal__footer"><button class="bl-btn bl-btn--outline">Cancel</button><button class="bl-btn bl-btn--danger">Delete</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="drawers">
+        <h2>Drawers</h2>
+        <p>A panel that slides in from an edge of its positioned parent. Add <code>bl-drawer--open</code>; <code>--right</code> and <code>--wide</code> change side and width.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--flush demo-ex__view--stage demo-stage">
+            <div class="bl-toolbar" role="toolbar" aria-label="Drawer demo"><button class="bl-btn bl-btn--sm" data-toggle="#drawer-demo" data-class="bl-drawer--open" aria-expanded="false" aria-controls="drawer-demo" data-demo-attr>Details</button></div>
+            <aside class="bl-drawer bl-drawer--right" id="drawer-demo" aria-label="Details">
+              <div class="bl-drawer__body bl-body">
+                <dl class="bl-kv"><div class="bl-kv__item"><dt class="bl-kv__key">Destination</dt><dd class="bl-kv__val">MON 2</dd></div><div class="bl-kv__item"><dt class="bl-kv__key">Source</dt><dd class="bl-kv__val">CAM 2</dd></div></dl>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="tooltips">
+        <h2>Tooltips</h2>
+        <p><code>data-bl-tip</code> on a button or wrapper, shown on hover <em>and</em> keyboard focus. The text is decoration: give the trigger its own name, or <code>aria-describedby</code>. <code>bl-tip--top|start|end</code> move it. <code>bl-tip</code> is a script-placed tip for truncated text.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-row bl-row--wrap" style="overflow-x: clip; padding: var(--bl-space-10)">
+            <button class="bl-btn" data-bl-tip="Take the selected route" aria-describedby="tip-take">Take</button>
+            <span id="tip-take" class="bl-sr-only">Take the selected route</span>
+            <button class="bl-btn bl-tip--top" data-bl-tip="Appears above">Above</button>
+            <button class="bl-btn bl-tip--start" data-bl-tip="Aligned to the start edge">Start</button>
+            <button class="bl-btn bl-tip--end" data-bl-tip="Aligned to the end edge">End</button>
+            <button class="bl-btn bl-btn--icon" aria-label="Lock" data-bl-tip="Lock"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#lock"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="toasts">
+        <h2>Toasts</h2>
+        <p>Transient feedback, bottom right. The stack is <code>aria-live="polite"</code>; an error toast is <code>role="alert"</code> and stays until dismissed. New toasts slide in with <code>--bl-motion-enter</code>, which is zero under reduced motion.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-stage" style="min-height: 22rem">
+            <div class="bl-row bl-row--wrap" data-demo-only>
+              <button class="bl-btn" data-toast="ok">OK toast</button>
+              <button class="bl-btn" data-toast="warn">Warn toast</button>
+              <button class="bl-btn" data-toast="error">Error toast</button>
+              <button class="bl-btn" data-toast="info">Info toast</button>
+            </div>
+            <div class="bl-toast-stack" id="toast-stack" aria-live="polite">
+              <div class="bl-toast bl-toast--ok" role="status">
+                <svg class="bl-icon bl-toast__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#circle-check"/></svg>
+                <div class="bl-toast__body"><div class="bl-toast__title">Route taken</div><div class="bl-toast__msg">MON 2 now follows CAM 2 on all levels.</div></div>
+                <button class="bl-btn bl-btn--ghost bl-btn--icon bl-btn--sm bl-toast__close" aria-label="Dismiss"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#x"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="banners">
+        <h2>Banners &amp; alerts</h2>
+        <p><code>bl-alert</code> is a box inside content. <code>bl-banner</code> is a full-width strip at the top of the page. <code>bl-conn</code> is the compact link chip for a corner.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--flush demo-stack" style="gap: 0">
+            <div class="bl-banner bl-banner--error" role="alert" style="position: static"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#wifi-off"/></svg>Router link lost. Routes shown may be out of date; reconnecting&hellip;</div>
+            <div class="bl-banner bl-banner--warn" role="status" style="position: static"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#triangle-alert"/></svg>Running on the standby router.</div>
+            <div class="bl-banner bl-banner--ok" role="status" style="position: static"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#circle-check"/></svg>All 2048 crosspoints match the router.</div>
+            <div class="bl-banner bl-banner--info" role="status" style="position: static"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#info"/></svg>Names are refreshed every 60 seconds.</div>
+          </div>
+        </div>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-col">
+            <div class="bl-alert bl-alert--warn" role="status"><div><div class="bl-alert__title">Unsaved changes</div>Press Apply to commit to the device.</div></div>
+            <div class="bl-alert bl-alert--error" role="alert"><div><div class="bl-alert__title">Router refused</div>Destination is protected.</div></div>
+            <div class="bl-row bl-row--wrap">
+              <span class="bl-conn bl-conn--ok"><span class="bl-dot bl-dot--ok" aria-hidden="true"></span>Connected</span>
+              <span class="bl-conn bl-conn--warn"><span class="bl-dot bl-dot--warn" aria-hidden="true"></span>Degraded</span>
+              <span class="bl-conn bl-conn--error"><span class="bl-dot bl-dot--error bl-dot--pulse" aria-hidden="true"></span>Disconnected</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== DATA -->
+
+      <section class="demo-sec" id="tables">
+        <h2>Tables</h2>
+        <p>Selected rows use <code>aria-selected="true"</code>; sortable headers use <code>aria-sort</code>. <code>bl-grid</code> gives a fixed-height scroll area with a sticky header. Number cells take <code>bl-num</code> (right-aligned, <code>--bl-font-num</code>); <code>bl-table--numeric</code> does that to every cell.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--flush">
+            <table class="bl-table">
+              <thead><tr><th aria-sort="ascending">Destination</th><th>Source</th><th class="bl-num">Latency</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>MON 1</td><td>CAM 1</td><td class="bl-num">12 ms</td><td><span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden="true"></span> OK</span></td></tr>
+                <tr aria-selected="true"><td>MON 2</td><td>CAM 2</td><td class="bl-num">14 ms</td><td><span class="bl-status"><span class="bl-dot bl-dot--warn" aria-hidden="true"></span> Warn</span></td></tr>
+                <tr><td>REC A</td><td>PGM</td><td class="bl-num">9 ms</td><td><span class="bl-status"><span class="bl-dot bl-dot--error" aria-hidden="true"></span> Error</span></td></tr>
+                <tr><td>REC B</td><td>&mdash;</td><td class="bl-num">&mdash;</td><td><span class="bl-status"><span class="bl-dot bl-dot--idle" aria-hidden="true"></span> Idle</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p><code>bl-grid</code> wraps a table in a fixed-height scroll area; its header stays put.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--flush">
+            <div class="bl-grid" style="height: 9rem; border: 0">
+              <div class="bl-grid-body" tabindex="0" role="region" aria-label="Sources">
+                <table class="bl-table bl-table--compact">
+                  <thead><tr><th>Source</th><th>Name</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>CAM 1</td></tr><tr><td>2</td><td>CAM 2</td></tr><tr><td>3</td><td>CAM 3</td></tr><tr><td>4</td><td>CAM 4</td></tr>
+                    <tr><td>5</td><td>PGM</td></tr><tr><td>6</td><td>PVW</td></tr><tr><td>7</td><td>BARS</td></tr><tr><td>8</td><td>BLACK</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="status">
+        <h2>Status</h2>
+        <p>Five states only, and always with words. <code>bl-dot--pulse</code> marks an unacknowledged alarm and goes steady under reduced motion.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-col" style="gap: var(--bl-space-6)">
+            <div class="bl-row bl-row--wrap" style="column-gap: var(--bl-space-7)">
+              <span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden="true"></span> OK</span>
+              <span class="bl-status"><span class="bl-dot bl-dot--warn" aria-hidden="true"></span> Warn</span>
+              <span class="bl-status"><span class="bl-dot bl-dot--error bl-dot--pulse" aria-hidden="true"></span> Alarm</span>
+              <span class="bl-status"><span class="bl-dot bl-dot--info" aria-hidden="true"></span> Info</span>
+              <span class="bl-status"><span class="bl-dot bl-dot--idle" aria-hidden="true"></span> Idle</span>
+            </div>
+            <div class="bl-row bl-row--wrap">
+              <span class="bl-badge bl-badge--ok">OK</span><span class="bl-badge bl-badge--warn">Warn</span><span class="bl-badge bl-badge--error">Error</span><span class="bl-badge bl-badge--info">Info</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="progress">
+        <h2>Progress &amp; spinners</h2>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-col">
+            <div class="bl-progress" role="progressbar" aria-label="Upload" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="bl-progress__bar" style="width: 60%"></div></div>
+            <div class="bl-progress" role="progressbar" aria-label="Sync" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><div class="bl-progress__bar bl-progress__bar--warn" style="width: 35%"></div></div>
+            <div class="bl-progress bl-progress--indeterminate" role="progressbar" aria-label="Waiting"><div class="bl-progress__bar"></div></div>
+            <div class="bl-row">
+              <span class="bl-spinner bl-spinner--sm" role="status" aria-label="Loading"></span>
+              <span class="bl-spinner" role="status" aria-label="Loading"></span>
+              <span class="bl-spinner bl-spinner--lg" role="status" aria-label="Loading"></span>
+            </div>
+            <div class="bl-loading"><span class="bl-spinner bl-spinner--lg" role="status" aria-label="Loading"></span>Loading sources&hellip;</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="empty">
+        <h2>Empty &amp; skeleton</h2>
+        <p><code>bl-empty</code> is the answer to "nothing here"; <code>bl-skeleton</code> holds the place while data loads (put <code>aria-busy="true"</code> on the region).</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--sunken demo-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr))">
+            <div class="bl-empty">
+              <svg class="bl-icon bl-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#inbox"/></svg>
+              <div class="bl-empty__title">No history yet</div>
+              <div class="bl-empty__msg">Routes you take will be listed here.</div>
+              <div class="bl-empty__actions"><button class="bl-btn bl-btn--sm">Clear filters</button></div>
+            </div>
+            <div aria-busy="true" style="display: flex; flex-direction: column; gap: var(--bl-space-3); padding: var(--bl-space-5)">
+              <span class="bl-skeleton bl-skeleton--heading"></span>
+              <span class="bl-skeleton bl-skeleton--text"></span>
+              <span class="bl-skeleton bl-skeleton--text"></span>
+              <span class="bl-skeleton bl-skeleton--row"></span>
+              <span class="bl-skeleton bl-skeleton--row"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="kv">
+        <h2>Key/value</h2>
+        <p>Facts about one thing. Stacked by default; <code>bl-kv--inline</code> puts keys in their own column.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr))">
+            <dl class="bl-kv">
+              <div class="bl-kv__item"><dt class="bl-kv__key">Destination</dt><dd class="bl-kv__val">MON 2</dd></div>
+              <div class="bl-kv__item"><dt class="bl-kv__key">Source</dt><dd class="bl-kv__val">CAM 2</dd></div>
+            </dl>
+            <dl class="bl-kv bl-kv--inline">
+              <div class="bl-kv__item"><dt class="bl-kv__key">Wire level</dt><dd class="bl-kv__val bl-num">3</dd></div>
+              <div class="bl-kv__item"><dt class="bl-kv__key">Tries</dt><dd class="bl-kv__val bl-num">1</dd></div>
+              <div class="bl-kv__item"><dt class="bl-kv__key">Result</dt><dd class="bl-kv__val">ACK</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="paging">
+        <h2>Breadcrumbs &amp; pages</h2>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-col" style="gap: var(--bl-space-6)">
+            <nav aria-label="Breadcrumb">
+              <ol class="bl-breadcrumbs">
+                <li><a href="#paging">Matrices</a></li>
+                <li><a href="#paging">Matrix 1</a></li>
+                <li aria-current="page">Destinations</li>
+              </ol>
+            </nav>
+            <nav aria-label="Pages">
+              <ul class="bl-pagination">
+                <li><button class="bl-btn bl-btn--sm" disabled aria-label="Previous page"><svg class="bl-icon bl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#chevron-left"/></svg></button></li>
+                <li><button class="bl-btn bl-btn--sm" aria-current="page">1</button></li>
+                <li><button class="bl-btn bl-btn--sm">2</button></li>
+                <li><button class="bl-btn bl-btn--sm">3</button></li>
+                <li class="bl-pagination__gap" aria-hidden="true">&hellip;</li>
+                <li><button class="bl-btn bl-btn--sm">12</button></li>
+                <li><button class="bl-btn bl-btn--sm" aria-label="Next page"><svg class="bl-icon bl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#chevron-right"/></svg></button></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ DEVICE -->
+
+      <section class="demo-sec" id="routing">
+        <h2>Routing</h2>
+        <p>Crosspoints inherit <code>bl-btn</code> and only restate colour, so a wall of two thousand shares one hover and focus model. Sixteen signal-level colours plus video.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-col">
+            <div class="bl-row bl-row--wrap">
+              <button class="bl-btn bl-xpt bl-xpt--source">SRC 1</button>
+              <button class="bl-btn bl-xpt bl-xpt--dest">DST 1</button>
+              <button class="bl-btn bl-xpt bl-xpt--tieline">TIE 1</button>
+              <button class="bl-btn bl-xpt bl-xpt--source bl-xpt--locked" aria-disabled="true">Locked</button>
+              <button class="bl-btn bl-xpt bl-xpt--dest bl-xpt--protected">Protected</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="summary">
+        <h2>Summary bar</h2>
+        <p>A read-out strip pinned under a grid. It ignores pointer events so it never eats a click; opt a child back in with <code>data-interactive</code>.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--flush">
+            <div class="bl-summary" style="position: static">
+              <span class="bl-summary__item"><span class="bl-summary__key">Sources</span><span class="bl-summary__val">128</span></span>
+              <span class="bl-summary__item"><span class="bl-summary__key">Destinations</span><span class="bl-summary__val">128</span></span>
+              <span class="bl-summary__item"><span class="bl-summary__key">Selected</span><span class="bl-summary__val">CAM 2 &rarr; MON 2</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="states">
+        <h2>Window states</h2>
+        <p>A whole-window border is the loudest signal there is, so only three states use it: unsaved changes (<code>bl-state-commit</code>), a write-protected database (<code>bl-state-protect</code>), and a lost link (<code>bl-state-offline</code>, which pulses). Put it on the outermost element.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-stack">
+            <div class="bl-row bl-row--wrap" data-demo-only>
+              <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-commit" data-target="#state-box">Commit</button>
+              <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-protect" data-target="#state-box">Protect</button>
+              <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-offline" data-target="#state-box">Offline</button>
+            </div>
+            <div id="state-box" class="bl-panel"><div class="bl-body">Toggle a state above and watch this frame.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="rolebars">
+        <h2>Role bars</h2>
+        <p>A bar down the left edge that says what a row is for: <code>bl-rolebar--source</code>, <code>--dest</code>, <code>--tieline</code> or <code>--error</code>.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-col">
+            <div class="bl-rolebar--source bl-body" style="background: var(--bl-surface-base)">Source: CAM 2</div>
+            <div class="bl-rolebar--dest bl-body" style="background: var(--bl-surface-base)">Destination: MON 2</div>
+            <div class="bl-rolebar--tieline bl-body" style="background: var(--bl-surface-base)">Tie-line 4</div>
+            <div class="bl-rolebar--error bl-body" style="background: var(--bl-surface-base)">Take failed on level 3</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="guards">
+        <h2>Guarded controls</h2>
+        <p><code>data-guard="&lt;what it does&gt;"</code> marks an action that needs a person. The cut corner shows the guard at rest. With <code>js/guard.js</code>, the first press arms the control and states what it does, and a second press within 3 seconds fires it. Escape or a press elsewhere disarms. Agents treat the same mark as "ask the person".</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-row bl-row--wrap" style="padding-block: var(--bl-space-10)">
+            <button class="bl-btn" data-guard="Puts CAM 2 on AIR." data-toast="ok">Take to AIR</button>
+            <button class="bl-btn bl-btn--danger" data-guard="Deletes salvo 4 and its 16 routes." data-toast="error">Delete salvo</button>
+            <button class="bl-btn" data-guard="Restarts the router. Outputs freeze for about 20 seconds." data-toast="warn">Restart router</button>
+            <button class="bl-btn" data-guard="Unavailable while offline." disabled>Disabled</button>
+          </div>
+        </div>
+        <p><code>data-agent-secret</code> lets an agent fill a field but never read it; <code>data-agent-hidden</code> hides a region from agents. Neither changes how the page looks.</p>
+      </section>
+
+      <!-- ============================================================= REFERENCE -->
+
+      <section class="demo-sec" id="icons">
+        <h2>Icons</h2>
+        <p>Lucide, from the bundled sprite. Never write path data, and check the id exists in <code>icons/lucide.svg</code> first. <code>viewBox</code> is required. Serve over http: Chrome blocks an external <code>&lt;use&gt;</code> on <code>file://</code>.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-row bl-row--wrap">
+            <svg class="bl-icon bl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#play"/></svg>
+            <svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#lock"/></svg>
+            <svg class="bl-icon bl-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#settings"/></svg>
+            <svg class="bl-icon bl-icon--ok" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#circle-check"/></svg>
+            <svg class="bl-icon bl-icon--warn" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#triangle-alert"/></svg>
+            <svg class="bl-icon bl-icon--error" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#circle-x"/></svg>
+            <svg class="bl-icon bl-icon--info" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#info"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="utilities">
+        <h2>Utilities</h2>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-col">
+            <div class="bl-row bl-row--wrap"><span class="bl-text-strong">Strong</span><span class="bl-text-muted">Muted</span><span class="bl-text-disabled">Disabled</span><span class="bl-text-mono">mono 0123</span><span class="bl-num">num 0123</span><span class="bl-push"><code>bl-push</code> pushes right</span></div>
+            <div class="bl-truncate" style="max-width: 14rem">A long destination name that is cut off with an ellipsis</div>
+            <div class="bl-clamp-2" style="max-width: 14rem">A long note that is allowed two lines and then cut off with an ellipsis so a row never grows without limit.</div>
+            <p style="margin: 0">Inline <code>code</code> and <kbd>Ctrl</kbd> + <kbd>Enter</kbd> key caps.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-sec" id="variants">
+        <h2>More variants</h2>
+        <p>Every remaining modifier, so nothing in <code>bl.css</code> goes undemonstrated.</p>
+
+        <h3>Layout</h3>
+        <div class="demo-ex"><div class="demo-ex__view demo-ex__view--sunken bl-col">
+          <div class="bl-page" style="height: 9rem; border: var(--bl-border-w) solid var(--bl-edge-soft)">
+            <div class="bl-split bl-split--vertical">
+              <div class="bl-pane bl-pane--divided bl-scroll"><div class="bl-body">Top pane (<code>bl-page</code> &gt; <code>bl-split--vertical</code>, <code>bl-scroll</code>)</div></div>
+              <div class="bl-pane"><div class="bl-body">Bottom pane</div></div>
+            </div>
+          </div>
+          <div class="bl-panel bl-panel--flush"><div class="bl-header bl-header--sm">Flush panel</div><div class="bl-body bl-body--flush"><div class="bl-row"><span class="bl-grow">Grows</span><span>Fixed</span></div></div></div>
+          <hr class="bl-divider bl-divider--hard">
+          <div class="bl-row" style="height: 2rem"><span>Left</span><span class="bl-divider bl-divider--vertical" role="separator"></span><span>Right</span></div>
+          <fieldset class="bl-fieldset"><legend>Fieldset</legend>Grouped controls</fieldset>
+        </div></div>
+
+        <h3>Tabs</h3>
+        <div class="demo-ex"><div class="demo-ex__view demo-ex__view--flush bl-col" style="gap: 0">
+          <div class="bl-tabs bl-tabs--sub" role="tablist" aria-label="Sub tabs"><button class="bl-tab" role="tab" aria-selected="true">Inputs</button><button class="bl-tab" role="tab" aria-selected="false">Outputs</button></div>
+          <div class="bl-tabs bl-tabs--vertical" role="tablist" aria-orientation="vertical" aria-label="Vertical tabs"><button class="bl-tab" role="tab" aria-selected="true">General</button><button class="bl-tab" role="tab" aria-selected="false">Network</button></div>
+        </div></div>
+
+        <h3>Buttons and icons</h3>
+        <div class="demo-ex"><div class="demo-ex__view bl-row bl-row--wrap bl-row--tight">
+          <button class="bl-btn bl-btn--selected">Selected</button>
+          <button class="bl-btn bl-btn--icon-lg" aria-label="Settings"><svg class="bl-icon bl-icon--filled" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#settings"/></svg></button>
+          <button class="bl-btn bl-btn--block">Block button</button>
+        </div></div>
+
+        <h3>Form variants</h3>
+        <div class="demo-ex"><div class="demo-ex__view">
+          <div class="bl-form bl-form--label-sm">
+            <label class="bl-form__label" for="v-1">Short</label><div class="bl-form__field"><input id="v-1" class="bl-input bl-input--valid bl-w-xs" value="ok"></div>
+            <div class="bl-form__gap"></div>
+            <label class="bl-form__label bl-form__label--indent" for="v-2">Dependent</label><div class="bl-form__field"><textarea id="v-2" class="bl-textarea bl-textarea--fixed bl-w-lg" rows="1">fixed size</textarea></div>
+            <label class="bl-form__label bl-form__label--after" for="v-3">After</label><div class="bl-form__field"><input id="v-3" class="bl-input bl-w-auto" value="auto width"></div>
+          </div>
+          <div class="bl-form bl-form--label-lg" style="margin-top: var(--bl-space-5)">
+            <label class="bl-form__label" for="v-4">A wider label column</label><div class="bl-form__field"><input id="v-4" class="bl-input bl-w-md"></div>
+          </div>
+        </div></div>
+
+        <h3>Menus</h3>
+        <div class="demo-ex"><div class="demo-ex__view demo-ex__view--sunken" style="align-items: flex-start; display: flex; flex-wrap: wrap; gap: var(--bl-space-9); min-height: 12rem">
+          <ul class="bl-menu bl-menu--scroll" role="menu" aria-label="Long list" style="list-style: none; display: block; width: max-content; position: static; max-height: 7rem">
+            <li role="none"><div class="bl-menu__label"><code>bl-menu--scroll</code></div></li>
+            <li role="none"><button class="bl-menu__item" role="menuitem">VTR 1</button></li>
+            <li role="none"><button class="bl-menu__item" role="menuitem">VTR 2</button></li>
+            <li role="none"><button class="bl-menu__item" role="menuitem">VTR 3</button></li>
+            <li role="none"><button class="bl-menu__item" role="menuitem">VTR 4</button></li>
+            <li role="none"><button class="bl-menu__item" role="menuitem">VTR 5</button></li>
+          </ul>
+          <ul class="bl-menu bl-menu__sub--left" role="menu" aria-label="Left-opening" style="list-style: none; display: inline-block; position: static"><li role="none"><button class="bl-menu__item" role="menuitem">Opens left (<code>--left</code>)</button></li></ul>
+          <ul class="bl-menu" role="menu" aria-label="Output" style="list-style: none; display: inline-block; position: static">
+            <li role="none"><div class="bl-menu__label">Outputs</div></li>
+            <li role="none"><button class="bl-menu__item" role="menuitem">Monitor wall</button></li>
+            <li role="separator"><div class="bl-menu__section"></div></li>
+            <li role="none"><button class="bl-menu__item" role="menuitem">REC A</button></li>
+            <li role="none" style="position: relative"><button class="bl-menu__item" role="menuitem" aria-haspopup="true">More&hellip;</button>
+              <ul class="bl-menu bl-menu__sub" role="menu" aria-label="More" style="list-style: none"><li role="none"><button class="bl-menu__item" role="menuitem">Opens right on hover or Tab</button></li></ul></li>
+          </ul>
+        </div></div>
+
+        <h3>Modals</h3>
+        <div class="demo-ex"><div class="demo-ex__view demo-ex__view--sunken demo-stack">
+          <div class="bl-modal bl-modal--xs" role="dialog" aria-labelledby="vm-1"><div class="bl-modal__header bl-modal__header--info"><span class="bl-modal__title" id="vm-1">Info, xs</span></div><div class="bl-modal__body bl-modal__body--flush"><div class="bl-body">Flush body</div></div><div class="bl-modal__footer bl-modal__footer--end"><button class="bl-btn">OK</button></div></div>
+          <div class="bl-modal bl-modal--md" role="dialog" aria-labelledby="vm-2"><div class="bl-modal__header bl-modal__header--ok"><span class="bl-modal__title" id="vm-2">Saved, md</span></div><div class="bl-modal__body">Footer buttons all sit to the right with <code>--end</code>.</div><div class="bl-modal__footer bl-modal__footer--end"><button class="bl-btn bl-btn--ok">Done</button></div></div>
+          <div class="bl-modal bl-modal--fit bl-modal--resize" role="dialog" aria-labelledby="vm-3"><div class="bl-modal__header"><span class="bl-modal__title" id="vm-3">Fit and resizable</span></div><div class="bl-modal__body">Drag the corner.</div></div>
+          <div class="bl-modal bl-modal--lg" role="dialog" aria-labelledby="vm-4"><div class="bl-modal__header"><span class="bl-modal__title" id="vm-4">Large (<code>bl-modal--lg</code>)</span></div><div class="bl-modal__body">The page behind a live modal gets a <code>bl-modal-backdrop</code> sibling.</div></div>
+          <div class="bl-modal-backdrop" style="position: static; height: 3rem" aria-hidden="true"></div>
+        </div></div>
+
+        <h3>Drawer, table cells and alerts</h3>
+        <div class="demo-ex"><div class="demo-ex__view bl-col">
+          <button class="bl-btn" data-toggle="#drawer-wide" data-class="bl-drawer--open" aria-expanded="false" aria-controls="drawer-wide" data-demo-attr>Toggle wide drawer</button>
+          <div class="demo-stage" style="height: 8rem; border: var(--bl-border-w) solid var(--bl-edge-soft)"><aside class="bl-drawer bl-drawer--wide" id="drawer-wide" aria-label="Wide drawer"><div class="bl-drawer__body bl-body">A wide drawer, opening from the left.</div></aside></div>
+          <table class="bl-table bl-table--compact"><thead><tr><th>Dest</th><th class="bl-num">Level</th></tr></thead><tbody><tr class="bl-selected"><td class="bl-cell-select">MON 1</td><td class="bl-num">3</td></tr><tr><td class="bl-cell-select">MON 2</td><td class="bl-num">4</td></tr></tbody></table>
+          <div class="bl-alert bl-alert--ok" role="status"><div><div class="bl-alert__title">Synced</div>All routes match.</div></div>
+          <div class="bl-progress" role="progressbar" aria-label="Disk" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="bl-progress__bar bl-progress__bar--ok" style="width: 40%"></div></div>
+          <div class="bl-progress" role="progressbar" aria-label="Errors" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><div class="bl-progress__bar bl-progress__bar--error" style="width: 70%"></div></div>
+          <p class="bl-note bl-note--error" style="margin: 0">An error note.</p>
+        </div></div>
+
+        <h3>Toasts and utilities</h3>
+        <div class="demo-ex"><div class="demo-ex__view bl-col">
+          <div class="bl-toast bl-toast--warn bl-enter" role="status" style="animation: none"><svg class="bl-icon bl-toast__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#triangle-alert"/></svg><div class="bl-toast__body"><div class="bl-toast__title">Warn</div><div class="bl-toast__msg">Partial take.</div></div></div>
+          <div class="bl-toast bl-toast--error" role="alert" style="animation: none"><svg class="bl-icon bl-toast__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#circle-x"/></svg><div class="bl-toast__body"><div class="bl-toast__title">Error</div><div class="bl-toast__msg">Take refused.</div></div></div>
+          <div class="bl-toast bl-toast--info" role="status" style="animation: none"><svg class="bl-icon bl-toast__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#info"/></svg><div class="bl-toast__body"><div class="bl-toast__title">Info</div><div class="bl-toast__msg">Names refreshed.</div></div></div>
+          <p class="bl-clamp-3" style="max-width: 14rem; margin: 0">A longer note that may run to three lines before it is cut off with an ellipsis, so a card never grows without limit however much text it is given.</p>
+          <span class="bl-code">bl-code</span>
+          <span class="bl-text-num">0123456789</span>
+          <div class="bl-tip" style="position: static; display: inline-block">bl-tip (script-placed)</div>
+        </div></div>
+      </section>
+
+      <p class="demo-foot">Belay Lab UI <span id="version">0.1</span> &middot; ISC (Lucide)</p>
+    </main>
+  </div>
+
+  <script src="js/guard.js"></script>
+  <script src="demo/demo.js"></script>
+  <script>
+    // The save-bar demo: ticking the box makes the page dirty.
+    const box = document.getElementById("dirty-box");
+    box.addEventListener("change", () => {
+      const apply = document.getElementById("dirty-apply");
+      apply.disabled = !box.checked;
+      apply.classList.toggle("bl-btn--commit", box.checked);
+      document.getElementById("dirty-stage").classList.toggle("bl-state-commit", box.checked);
+      document.getElementById("dirty-text").textContent = box.checked ? "Unsaved changes." : "No unsaved changes.";
+    });
+  </script>
+</body>
+</html>

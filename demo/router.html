@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Router &middot; Belay Lab UI</title>
+  <script src="../js/prefs.js"></script>
+  <link href="../fonts/belay.css" rel="stylesheet">
+  <link href="../css/bl.tokens.css" rel="stylesheet">
+  <link href="../css/bl.css" rel="stylesheet">
+  <link href="apps.css" rel="stylesheet">
+</head>
+<body data-icon-base="../">
+  <div class="app" id="app">
+    <div class="bl-banner bl-banner--error" id="banner" role="alert" hidden>
+      <svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../icons/lucide.svg#wifi-off"/></svg>
+      Router link lost. The matrix shows the last known routes and cannot be changed; reconnecting&hellip;
+    </div>
+
+    <header class="bl-toolbar">
+      <a class="bl-btn bl-btn--ghost bl-btn--sm" href="../index.html">&larr; Belay Lab UI</a>
+      <div class="bl-toolbar__sep"></div>
+      <span class="bl-toolbar__title" role="heading" aria-level="1">Matrix 1</span>
+      <div class="bl-toolbar__sep"></div>
+      <button class="bl-btn bl-btn--outline bl-btn--sm" id="revert" disabled>Revert</button>
+      <button class="bl-btn bl-btn--sm" id="apply" data-guard="Sends the pending routes to the router." disabled>Apply</button>
+      <span class="bl-toolbar__spacer"></span>
+      <button class="bl-btn bl-btn--sm" id="offline" aria-pressed="false">Simulate link loss</button>
+      <span class="bl-conn bl-conn--ok" id="conn"><span class="bl-dot bl-dot--ok" aria-hidden="true" id="conn-dot"></span><span id="conn-text">Connected</span></span>
+      <span data-bl-prefs></span>
+    </header>
+
+    <div role="main" class="bl-grid">
+      <div class="bl-grid-body">
+        <table class="bl-table app-xpt" id="matrix">
+          <caption class="bl-sr-only">Routing matrix: one source selected per destination</caption>
+        </table>
+      </div>
+    </div>
+
+    <div class="bl-summary" role="status" aria-live="polite">
+      <span class="bl-summary__item"><span class="bl-summary__key">Routes</span><span class="bl-summary__val" id="s-routes">0</span></span>
+      <span class="bl-summary__item"><span class="bl-summary__key">Pending</span><span class="bl-summary__val" id="s-pending">0</span></span>
+      <span class="bl-summary__item"><span class="bl-summary__key">Last</span><span class="bl-summary__val" id="s-last">&mdash;</span></span>
+    </div>
+  </div>
+
+  <div class="bl-toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="../js/guard.js"></script>
+  <script src="demo.js"></script>
+  <script>
+    (() => {
+    const sources = ["CAM 1", "CAM 2", "CAM 3", "CAM 4", "PGM", "PVW", "BARS", "BLACK"];
+    const dests = ["MON 1", "MON 2", "MON 3", "MON 4", "REC A", "REC B", "AIR", "MV"];
+    const protectedDst = "AIR";
+    const live = Object.fromEntries(dests.map((d, i) => [d, (i * 3) % sources.length]));
+    let staged = {};
+    const $ = (id) => document.getElementById(id);
+    const table = $("matrix");
+
+    function build() {
+      const head = `<thead><tr><th scope="col">Dest \\ Src</th>${sources.map((s) => `<th scope="col">${s}</th>`).join("")}</tr></thead>`;
+      const rows = dests.map((d) => {
+        const lock = d === protectedDst;
+        const cells = sources.map((s, i) => `<td><button class="bl-btn bl-xpt bl-xpt--source${lock ? " bl-xpt--locked bl-xpt--protected" : ""}" data-dst="${d}" data-src="${i}" aria-pressed="false" aria-label="${d} from ${s}"${lock ? " disabled" : ""}>${i + 1}</button></td>`).join("");
+        const icon = lock ? `<svg class="bl-icon bl-icon--sm app-lock" viewBox="0 0 24 24" role="img" aria-label="Protected"><use href="../icons/lucide.svg#lock"/></svg>` : "";
+        return `<tr><th scope="row">${d}${icon}</th>${cells}</tr>`;
+      }).join("");
+      table.insertAdjacentHTML("beforeend", `${head}<tbody>${rows}</tbody>`);
+    }
+
+    function paint() {
+      table.querySelectorAll("button[data-dst]").forEach((b) => {
+        const d = b.dataset.dst, i = +b.dataset.src;
+        const route = d in staged ? staged[d] : live[d];
+        b.setAttribute("aria-pressed", String(route === i));
+      });
+      const pending = Object.keys(staged).length;
+      $("s-routes").textContent = dests.length;
+      $("s-pending").textContent = pending;
+      $("apply").disabled = $("revert").disabled = pending === 0;
+      $("apply").classList.toggle("bl-btn--commit", pending > 0);
+      $("app").classList.toggle("bl-state-commit", pending > 0);
+    }
+
+    table.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-dst]");
+      if (!b) return;
+      const d = b.dataset.dst, i = +b.dataset.src;
+      if (live[d] === i) delete staged[d]; else staged[d] = i;
+      $("s-last").textContent = `${sources[i]} → ${d}`;
+      paint();
+    });
+
+    $("revert").addEventListener("click", () => { staged = {}; paint(); });
+
+    $("apply").addEventListener("click", () => {
+      const n = Object.keys(staged).length;
+      $("apply").classList.add("bl-btn--loading");
+      $("apply").setAttribute("aria-busy", "true");
+      setTimeout(() => {
+        Object.assign(live, staged);
+        staged = {};
+        $("apply").classList.remove("bl-btn--loading");
+        $("apply").removeAttribute("aria-busy");
+        paint();
+        const kind = n > 1 ? "info" : "ok";
+        window.dispatchEvent(new CustomEvent("demo-toast", { detail: { kind, title: "Routes taken", msg: `${n} crosspoint${n === 1 ? "" : "s"} confirmed by the router.` } }));
+      }, 1200);
+    });
+
+    $("offline").addEventListener("click", () => {
+      const down = $("offline").getAttribute("aria-pressed") !== "true";
+      $("offline").setAttribute("aria-pressed", String(down));
+      $("banner").hidden = !down;
+      $("conn").className = `bl-conn bl-conn--${down ? "error" : "ok"}`;
+      $("conn-dot").className = `bl-dot bl-dot--${down ? "error bl-dot--pulse" : "ok"}`;
+      $("conn-text").textContent = down ? "Disconnected" : "Connected";
+      if (down) { $("app").classList.remove("bl-state-commit"); $("app").classList.add("bl-state-offline"); }
+      else { $("app").classList.remove("bl-state-offline"); paint(); }
+      table.querySelectorAll("button[data-dst]").forEach((b) => { b.disabled = down || b.dataset.dst === protectedDst; });
+    });
+
+    build();
+    paint();
+    })();
+  </script>
+</body>
+</html>

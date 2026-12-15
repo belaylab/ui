@@ -1,0 +1,253 @@
+/* Layout for the demo site only. Tokens only; every component comes from
+   bl.css. Nothing here belongs in the design system. */
+
+html { scroll-padding-top: calc(var(--bl-toolbar-h) + var(--bl-space-5)); }
+body { height: auto; }
+
+.demo-shell {
+  display: grid;
+  gap: var(--bl-space-9);
+  grid-template-columns: 14rem minmax(0, 1fr);
+  margin: 0 auto;
+  max-width: 82rem;
+  padding: var(--bl-space-8) var(--bl-space-8) calc(var(--bl-space-10) * 3);
+}
+
+/* ---- table of contents ------------------------------------------------ */
+
+.demo-toc {
+  align-self: start;
+  max-height: calc(100vh - var(--bl-toolbar-h) - var(--bl-space-9));
+  overflow-y: auto;
+  position: sticky;
+  top: calc(var(--bl-toolbar-h) + var(--bl-space-5));
+}
+
+.demo-toc ol {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.demo-toc__group {
+  color: var(--bl-text-muted);
+  font-size: var(--bl-text-xs);
+  letter-spacing: var(--bl-tracking-label);
+  margin: var(--bl-space-5) 0 var(--bl-space-2);
+  text-transform: uppercase;
+}
+
+.demo-toc a {
+  border-left: var(--bl-accent-bar-w) solid transparent;
+  color: var(--bl-text);
+  display: block;
+  padding: var(--bl-space-1) var(--bl-space-4);
+  text-decoration: none;
+}
+
+.demo-toc a:hover { background: var(--bl-overlay-hover); }
+
+.demo-toc a[aria-current="true"] {
+  background: var(--bl-accent-wash);
+  border-left-color: var(--bl-accent);
+  color: var(--bl-text-strong);
+  font-weight: var(--bl-weight-bold);
+}
+
+.demo-toc-select { display: none; }
+
+@media (max-width: 60rem) {
+  .demo-shell { grid-template-columns: minmax(0, 1fr); }
+  .demo-toc { display: none; }
+  .demo-toc-select { display: block; margin-bottom: var(--bl-space-5); }
+}
+
+/* ---- sections and examples -------------------------------------------- */
+
+.demo-main { display: flex; flex-direction: column; min-width: 0; }
+
+/* Sections split by a hairline, as on the Belay Lab site. */
+.demo-sec {
+  border-bottom: var(--bl-border-w) solid var(--bl-edge-soft);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bl-space-5);
+  padding: var(--bl-space-10) 0;
+}
+.demo-sec:first-child { padding-top: var(--bl-space-5); }
+
+.demo-sec h2 {
+  color: var(--bl-text-strong);
+  font-size: var(--bl-text-xl);
+  font-weight: var(--bl-weight-heading);
+  margin: 0;
+}
+
+.demo-sec h3 {
+  color: var(--bl-text-strong);
+  font-size: var(--bl-text-md);
+  font-weight: var(--bl-weight-bold);
+  margin: var(--bl-space-7) 0 0;
+}
+
+.demo-sec p { margin: 0; }
+.demo-sec > p:not([class]) { color: var(--bl-text-muted); max-width: 62ch; }
+/* A class or token name reads as one word: don't break it at a hyphen.
+   A phone is too narrow for the longest ones, so there they may wrap. */
+@media (min-width: 30rem) {
+  .demo-sec > p code,
+  .demo-sec dd code { white-space: nowrap; }
+}
+
+.demo-rules {
+  display: grid;
+  gap: var(--bl-space-2) var(--bl-space-6);
+  grid-template-columns: max-content 1fr;
+  margin: 0;
+}
+
+.demo-rules dt { color: var(--bl-text-strong); font-weight: var(--bl-weight-bold); }
+.demo-rules dd { margin: 0; }
+
+.demo-ex {
+  border-radius: var(--bl-radius-panel);
+  background: var(--bl-surface-raised);
+  border: var(--bl-border-w) solid var(--bl-edge-soft);
+}
+
+.demo-ex__view { padding: var(--bl-space-8); }
+
+/* .demo-ex can't clip (tooltips and menus overflow it), so its children
+   carry the corners. Flush views clip, and scroll sideways when a table is wider than a phone. */
+.demo-ex > :first-child { border-top-left-radius: calc(var(--bl-radius-panel) - 1px); border-top-right-radius: calc(var(--bl-radius-panel) - 1px); }
+.demo-ex > :last-child { border-bottom-left-radius: calc(var(--bl-radius-panel) - 1px); border-bottom-right-radius: calc(var(--bl-radius-panel) - 1px); }
+.demo-ex > .demo-ex__view--flush { overflow-x: auto; overflow-y: hidden; }
+
+.demo-ex__view--sunken { background: var(--bl-surface-sunken); }
+/* The page colour, for parts that sit on the page itself (the save bar). */
+.demo-ex__view--base { background: var(--bl-surface-base); }
+.demo-ex__view--flush { padding: 0; }
+.demo-ex__view--stage { min-height: 16rem; position: relative; }
+
+.demo-ex__code { border-top: var(--bl-border-w) solid var(--bl-edge-soft); }
+
+.demo-ex__code > summary {
+  align-items: center;
+  color: var(--bl-text-muted);
+  cursor: pointer;
+  display: flex;
+  font-size: var(--bl-text-xs);
+  gap: var(--bl-space-4);
+  letter-spacing: var(--bl-tracking-label);
+  padding: var(--bl-space-3) var(--bl-space-5);
+  text-transform: uppercase;
+}
+
+.demo-ex__code > summary:hover { background: var(--bl-overlay-hover); }
+.demo-ex__code > summary .bl-btn { margin-left: auto; }
+
+.demo-ex__code pre {
+  background: var(--bl-surface-sunken);
+  border-top: var(--bl-border-w) solid var(--bl-edge-soft);
+  margin: 0;
+  max-height: 24rem;
+  overflow: auto;
+  padding: var(--bl-space-5);
+  tab-size: 2;
+}
+
+.demo-ex__code pre code {
+  color: var(--bl-text);
+  font-size: var(--bl-text-xs);
+  line-height: var(--bl-leading-normal);
+  white-space: pre;
+}
+
+.demo-grid {
+  display: grid;
+  gap: var(--bl-space-5);
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+}
+
+.demo-stack { display: flex; flex-direction: column; gap: var(--bl-space-5); }
+
+/* ---- swatches --------------------------------------------------------- */
+
+.demo-swatch {
+  border-radius: var(--bl-radius-panel);
+  overflow: hidden;
+  background: var(--bl-surface-base);
+  border: var(--bl-border-w) solid var(--bl-edge-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-swatch__chip {
+  border-bottom: var(--bl-border-w) solid var(--bl-edge-soft);
+  height: 2.5rem;
+}
+
+.demo-swatch__name {
+  font-family: var(--bl-font-mono);
+  font-size: var(--bl-text-2xs);
+  padding: var(--bl-space-2) var(--bl-space-3);
+  word-break: break-all;
+}
+
+.demo-ramp { display: flex; flex-wrap: wrap; gap: var(--bl-space-1); }
+
+.demo-bar {
+  background: var(--bl-accent);
+  height: var(--bl-space-4);
+  max-width: 100%;
+}
+
+.demo-type-row {
+  align-items: baseline;
+  display: grid;
+  gap: var(--bl-space-5);
+  grid-template-columns: 6rem 1fr;
+}
+
+.demo-space-row {
+  align-items: center;
+  display: grid;
+  gap: var(--bl-space-5);
+  grid-template-columns: 6rem 5rem minmax(0, 1fr);
+}
+
+/* ---- stage for position:absolute / fixed components ------------------- */
+
+.demo-stage { isolation: isolate; overflow: hidden; position: relative; }
+.demo-stage .bl-toast-stack { position: absolute; }
+.demo-stage .bl-drawer { z-index: 1; }
+
+/* ---- footer ----------------------------------------------------------- */
+
+.demo-foot {
+  border-top: var(--bl-border-w) solid var(--bl-edge-soft);
+  color: var(--bl-text-muted);
+  font-size: var(--bl-text-xs);
+  padding-top: var(--bl-space-5);
+}
+
+/* Belay Lab site header: #17191C in both themes. Forcing the dark scheme
+   makes every light-dark() token inside resolve to its dark value. */
+.demo-top {
+  background: #17191c;
+  border-bottom: 0;
+  color-scheme: dark;
+  position: sticky;
+  top: 0;
+  z-index: var(--bl-z-sticky);
+}
+.demo-top .bl-toolbar__title { align-items: center; display: inline-flex; gap: var(--bl-space-5); }
+/* The SVG includes 1X clear space (164 of 204 units are logo), so 60px tall
+   gives the 48px logo minimum from the Belay brand rules. px, not rem: the
+   minimum is fixed. */
+.demo-top { padding-block: 0; }
+.demo-top .bl-toolbar__title { padding-left: 0; }
+.demo-top .bl-toolbar__title img { display: block; height: 60px; width: auto; }
+.demo-top a.bl-btn--ghost { color: var(--bl-brand); font-weight: var(--bl-weight-bold); }

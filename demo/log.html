@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Communication log &middot; Belay Lab UI</title>
+  <script src="../js/prefs.js"></script>
+  <link href="../fonts/belay.css" rel="stylesheet">
+  <link href="../css/bl.tokens.css" rel="stylesheet">
+  <link href="../css/bl.css" rel="stylesheet">
+  <link href="apps.css" rel="stylesheet">
+</head>
+<body data-icon-base="../">
+  <div class="app">
+    <header class="bl-toolbar">
+      <a class="bl-btn bl-btn--ghost bl-btn--sm" href="../index.html">&larr; Belay Lab UI</a>
+      <div class="bl-toolbar__sep"></div>
+      <span class="bl-toolbar__title" role="heading" aria-level="1">Communication log</span>
+      <div class="bl-toolbar__sep"></div>
+      <div class="bl-row bl-row--tight" id="kinds" role="group" aria-label="Kinds">
+        <button class="bl-chip bl-chip--selected" data-kind="all">All</button>
+        <button class="bl-chip" data-kind="take">Take</button>
+        <button class="bl-chip" data-kind="poll">Poll</button>
+        <button class="bl-chip" data-kind="failed">Failed</button>
+      </div>
+      <div class="bl-input-group bl-w-lg"><input class="bl-input" id="q" type="search" placeholder="Filter by text" aria-label="Filter by text"></div>
+      <span class="bl-toolbar__spacer"></span>
+      <button class="bl-btn bl-btn--sm" id="reload"><svg class="bl-icon bl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="../icons/lucide.svg#refresh-cw"/></svg>Reload</button>
+      <span data-bl-prefs></span>
+    </header>
+
+    <div role="main" class="app-log" id="log">
+      <div class="app-log__main">
+        <div class="bl-grid" aria-busy="true" id="grid">
+          <div class="bl-grid-body">
+            <table class="bl-table bl-table--compact" id="tbl">
+              <thead><tr><th class="bl-num">#</th><th class="bl-num">Time</th><th>Kind</th><th>Message</th><th class="bl-num">Tries</th><th>Result</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <div id="empty" class="bl-empty" hidden>
+              <svg class="bl-icon bl-icon--lg" viewBox="0 0 24 24" aria-hidden="true"><use href="../icons/lucide.svg#inbox"/></svg>
+              <div class="bl-empty__title">Nothing matches</div>
+              <div class="bl-empty__msg">No message in the log matches these filters.</div>
+              <div class="bl-empty__actions"><button class="bl-btn bl-btn--sm" id="clear">Clear filters</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="app-log__foot">
+          <span class="bl-hint" id="count" role="status"></span>
+          <nav aria-label="Pages"><ul class="bl-pagination" id="pager"></ul></nav>
+        </div>
+      </div>
+
+      <aside class="bl-drawer bl-drawer--right" id="detail" aria-label="Message details">
+        <div class="bl-header"><span id="d-title">Message</span><span class="bl-header__actions"><button class="bl-btn bl-btn--ghost bl-btn--icon bl-btn--sm" id="d-close" aria-label="Close details"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../icons/lucide.svg#x"/></svg></button></span></div>
+        <div class="bl-drawer__body bl-body">
+          <dl class="bl-kv bl-kv--inline" id="d-kv"></dl>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="demo.js"></script>
+  <script>
+    (() => {
+    const $ = (id) => document.getElementById(id);
+    const kinds = ["take", "poll", "failed"];
+    const msgs = {
+      take: (i) => `Route MON ${1 + (i % 4)} ← CAM ${1 + (i % 4)} (levels 1–16)`,
+      poll: (i) => `Interrogate dst ${i % 128}, level ${1 + (i % 16)}`,
+      failed: (i) => `Take MON ${1 + (i % 4)} refused: destination protected`,
+    };
+    const all = Array.from({ length: 87 }, (_, i) => {
+      const kind = kinds[(i * 7 + (i % 5)) % 3];
+      const sec = 3600 * 9 + i * 41;
+      const t = [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60].map((n) => String(n).padStart(2, "0")).join(":");
+      return { n: i + 1, t, kind, msg: msgs[kind](i), tries: kind === "failed" ? 3 : 1, res: kind === "failed" ? "NAK" : "ACK" };
+    }).reverse();
+
+    const PER = 12;
+    let kind = "all", q = "", page = 1, loading = true, selected = null;
+
+    const filtered = () => all.filter((m) => (kind === "all" || m.kind === kind) && m.msg.toLowerCase().includes(q.toLowerCase()));
+
+    function skeleton() {
+      $("rows").innerHTML = Array.from({ length: PER }, () => `<tr><td colspan="6"><span class="bl-skeleton bl-skeleton--row"></span></td></tr>`).join("");
+    }
+
+    function render() {
+      $("grid").setAttribute("aria-busy", String(loading));
+      if (loading) { skeleton(); $("empty").hidden = true; $("count").textContent = "Loading…"; $("pager").innerHTML = ""; return; }
+      const list = filtered();
+      const pages = Math.max(1, Math.ceil(list.length / PER));
+      page = Math.min(page, pages);
+      const slice = list.slice((page - 1) * PER, page * PER);
+      $("tbl").hidden = slice.length === 0;
+      $("empty").hidden = slice.length !== 0;
+      $("rows").innerHTML = slice.map((m) => `
+        <tr tabindex="0" data-n="${m.n}"${m.n === selected ? ' aria-selected="true"' : ""}${m.kind === "failed" ? ' class="bl-rolebar--error"' : ""}>
+          <td class="bl-num">${m.n}</td><td class="bl-num">${m.t}</td><td>${m.kind}</td><td>${m.msg}</td><td class="bl-num">${m.tries}</td>
+          <td><span class="bl-status"><span class="bl-dot bl-dot--${m.res === "ACK" ? "ok" : "error"}" aria-hidden="true"></span> ${m.res}</span></td>
+        </tr>`).join("");
+      $("count").textContent = `${list.length} message${list.length === 1 ? "" : "s"}`;
+      const btn = (label, p, extra = "") => `<li><button class="bl-btn bl-btn--sm" data-page="${p}" ${extra}>${label}</button></li>`;
+      const nums = [];
+      for (let p = 1; p <= pages; p++) if (p === 1 || p === pages || Math.abs(p - page) <= 1) nums.push(p); else if (nums[nums.length - 1] !== "…") nums.push("…");
+      $("pager").innerHTML =
+        btn("‹", page - 1, `aria-label="Previous page"${page === 1 ? " disabled" : ""}`) +
+        nums.map((p) => p === "…" ? `<li class="bl-pagination__gap" aria-hidden="true">…</li>` : btn(p, p, p === page ? 'aria-current="page"' : "")).join("") +
+        btn("›", page + 1, `aria-label="Next page"${page === pages ? " disabled" : ""}`);
+    }
+
+    function load() {
+      loading = true; render();
+      setTimeout(() => { loading = false; render(); }, 900);
+    }
+
+    $("kinds").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-kind]"); if (!b) return;
+      kind = b.dataset.kind; page = 1;
+      $("kinds").querySelectorAll(".bl-chip").forEach((c) => c.classList.toggle("bl-chip--selected", c === b));
+      render();
+    });
+    $("q").addEventListener("input", (e) => { q = e.target.value; page = 1; render(); });
+    $("clear").addEventListener("click", () => { kind = "all"; q = ""; $("q").value = ""; page = 1; $("kinds").querySelectorAll(".bl-chip").forEach((c) => c.classList.toggle("bl-chip--selected", c.dataset.kind === "all")); render(); });
+    $("pager").addEventListener("click", (e) => { const b = e.target.closest("[data-page]"); if (b) { page = +b.dataset.page; render(); } });
+    $("reload").addEventListener("click", load);
+
+    function open(n) {
+      const m = all.find((x) => x.n === n); if (!m) return;
+      selected = n;
+      $("d-title").textContent = `Message ${m.n}`;
+      $("d-kv").innerHTML = [["Time", m.t], ["Kind", m.kind], ["Message", m.msg], ["Tries", m.tries], ["Result", m.res]]
+        .map(([k, v]) => `<div class="bl-kv__item"><dt class="bl-kv__key">${k}</dt><dd class="bl-kv__val">${v}</dd></div>`).join("");
+      $("detail").classList.add("bl-drawer--open");
+      render();
+    }
+    $("rows").addEventListener("click", (e) => { const r = e.target.closest("tr[data-n]"); if (r) open(+r.dataset.n); });
+    $("rows").addEventListener("keydown", (e) => { if (e.key === "Enter") { const r = e.target.closest("tr[data-n]"); if (r) open(+r.dataset.n); } });
+    $("d-close").addEventListener("click", () => { $("detail").classList.remove("bl-drawer--open"); selected = null; render(); });
+
+    load();
+    })();
+  </script>
+</body>
+</html>
