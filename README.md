@@ -19,17 +19,18 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 | `llms.txt` | Rules and a class list for AI coding agents. |
 | `VERSION` | The release number. |
 | `index.html`, `demo/` | The reference site. Do not copy these into your application. |
-| `tools/` | The contrast check and the class check. |
+| `tools/` | The contrast check, the class check and the release script. |
 
 ## Add Belay Lab UI to an application
 
-1. Get the files. Download the release zip from the Releases page, or copy the folders from this repository.
-2. Make a folder in your application, for example `vendor/belay-ui/`.
-3. Copy `css/`, `fonts/`, `icons/`, `VERSION` and `NOTICE.md` into that folder. Keep the folder names.
-4. If you use `prefs.js` or `guard.js`, copy them into `js/` in that folder.
-5. If an AI agent writes code in your application, copy `llms.txt` into that folder.
-6. Add the links in the order that the example page shows.
-7. Serve the application over HTTP. Do not open it as a `file://` page, because the browser then blocks the icons and the fonts.
+1. Download `belay-lab-ui-<version>.zip` and `SHA256SUMS` from the Releases page.
+2. Make sure that the checksum is correct: `shasum -a 256 -c SHA256SUMS`.
+3. Unzip the file. The zip contains one folder, `belay-ui/`.
+4. Put the `belay-ui/` folder in your application, for example at `vendor/belay-ui/`. Do not change the names of the folders in it.
+5. Add the links in the order that the example page shows.
+6. Serve the application over HTTP. Do not open it as a `file://` page, because the browser then blocks the icons and the fonts.
+
+The `belay-ui/` folder contains `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `VERSION`, the licence files and the changelog. `js/` and `llms.txt` are optional. Keep `llms.txt` if an AI agent writes code in your application.
 
 Do not change the copied files. To change a value, set the token again in the CSS of your application.
 
