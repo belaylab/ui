@@ -109,14 +109,14 @@
       </div>
 
       <section class="demo-sec" id="intro" style="gap: var(--bl-space-4)">
-        <h1 style="margin:0; font-size: var(--bl-text-xl); color: var(--bl-text-strong)">Belay Lab UI <span class="bl-badge bl-badge--info">0.1</span></h1>
-        <p>A CSS system for signal-routing and device-control UIs, in the Belay Lab style. Every example below is live, with its markup under it.</p>
-        <p id="reduced-note" class="bl-note bl-note--warn" hidden>Reduced motion is on: pulses are still, spinners keep turning.</p>
+        <h1 style="margin:0; font-size: var(--bl-text-xl); color: var(--bl-text-strong)">Belay Lab UI <span class="bl-badge bl-badge--info" data-version>1.0.0</span></h1>
+        <p>Belay Lab UI is a CSS design system for signal-routing and device-control applications. Each example on this page is live. Its markup is below it.</p>
+        <p id="reduced-note" class="bl-note bl-note--warn" hidden>Reduced motion is on. Pulses stop. Spinners turn slowly.</p>
         <dl class="demo-rules">
-          <dt>One accent</dt><dd>Blue marks selection and focus. Nothing else.</dd>
-          <dt>Five states</dt><dd>ok, warn, error, info, idle &mdash; always with text or an icon, never colour alone.</dd>
-          <dt>Amber is unsaved</dt><dd><code>bl-btn--commit</code> and <code>bl-state-commit</code>. Green <code>bl-btn--ok</code> finishes a job.</dd>
-          <dt>Tokens only</dt><dd>No raw colours, sizes or radii in components. Page CSS is layout.</dd>
+          <dt>One accent</dt><dd>Blue shows selection and focus only.</dd>
+          <dt>Five states</dt><dd>Ok, warn, error, info and idle. Always show a state with text or an icon, not with colour only.</dd>
+          <dt>Amber is unsaved</dt><dd><code>bl-btn--commit</code> and <code>bl-state-commit</code> show changes that are not saved. Green <code>bl-btn--ok</code> completes a task.</dd>
+          <dt>Tokens only</dt><dd>Components use tokens for each colour, size and radius. Page CSS is for layout only.</dd>
         </dl>
       </section>
 
@@ -124,7 +124,7 @@
 
       <section class="demo-sec" id="colour">
         <h2>Colour</h2>
-        <p>Every colour token is a <code>light-dark()</code> pair, so the theme follows the OS unless <code>&lt;html data-theme&gt;</code> forces one. Hues are defined once as <code>--bl-hue-*</code> primitives; components only read the semantic tokens.</p>
+        <p>Each colour token is a <code>light-dark()</code> pair. The theme follows the operating system. To set one theme, use <code>&lt;html data-theme&gt;</code>. The <code>--bl-hue-*</code> primitives hold each hue one time. Components read only the semantic tokens.</p>
 
         <h3>Surfaces</h3>
         <div class="demo-ex"><div class="demo-ex__view demo-grid">
@@ -166,7 +166,7 @@
         </div></div>
 
         <h3>Contrast</h3>
-        <p>Both themes are audited against WCAG 2.2 AA. Lowest ratios over the audited backgrounds, from <code>node tools/contrast.mjs --worst</code>:</p>
+        <p>The dark theme and the light theme meet WCAG 2.2 AA. This table shows the lowest ratios on the audited backgrounds, from <code>node tools/contrast.mjs --worst</code>:</p>
         <div class="demo-ex"><div class="demo-ex__view demo-ex__view--flush">
           <table class="bl-table bl-table--compact">
             <thead><tr><th>Token</th><th class="bl-num">Dark</th><th class="bl-num">Light</th><th class="bl-num">Minimum</th></tr></thead>
@@ -185,7 +185,7 @@
 
       <section class="demo-sec" id="type">
         <h2>Type &amp; space</h2>
-        <p>Atkinson Hyperlegible Next for the interface and Inter 800 for headings. Numbers an operator compares use <code>--bl-font-num</code> (AH Mono unless you set it to <code>var(--bl-font)</code>). The base size is <code>--bl-text-sm</code>: 13px at density 1, 14px at 2 and 16px at 3, at a 16px root.</p>
+        <p>The interface text is Atkinson Hyperlegible Next. Headings are Inter 800. Numbers that the operator compares use <code>--bl-font-num</code>, which is Atkinson Hyperlegible Mono by default. At a 16px root, <code>--bl-text-sm</code> is 13px at density 1, 14px at density 2 and 16px at density 3.</p>
         <div class="demo-ex"><div class="demo-ex__view demo-stack">
           <div class="demo-type-row"><span class="bl-label">text-2xs</span><span style="font-size: var(--bl-text-2xs)">Route MON 2 to CAM 2</span></div>
           <div class="demo-type-row"><span class="bl-label">text-xs</span><span style="font-size: var(--bl-text-xs)">Route MON 2 to CAM 2</span></div>
@@ -211,24 +211,24 @@
 
       <section class="demo-sec" id="scaling">
         <h2>Density &amp; scale</h2>
-        <p><strong>Density</strong> sets how much fits: <code>data-density="1|2|3"</code> on <code>&lt;html&gt;</code> or any region. 2 is the default, 1 suits routing grids and logs, 3 is the Belay Lab site's reading scale. Only text, space and control sizes change.</p>
+        <p>Density controls how much the screen holds. Set <code>data-density=&quot;1|2|3&quot;</code> on <code>&lt;html&gt;</code> or on one region. The default is 2. Use 1 for routing grids and logs, and 3 for pages that the operator reads. Density changes only text, space and control sizes.</p>
         <div class="demo-ex"><div class="demo-ex__view bl-row bl-row--wrap" style="align-items: flex-start">
           <div class="bl-col" data-density="1"><span class="bl-text-muted">data-density="1"</span><div class="bl-row"><button class="bl-btn">Take</button><input class="bl-input bl-w-sm" aria-label="Source name, density 1" value="CAM 2"></div></div>
           <div class="bl-col" data-density="2"><span class="bl-text-muted">data-density="2"</span><div class="bl-row"><button class="bl-btn">Take</button><input class="bl-input bl-w-sm" aria-label="Source name, density 2" value="CAM 2"></div></div>
           <div class="bl-col" data-density="3"><span class="bl-text-muted">data-density="3"</span><div class="bl-row"><button class="bl-btn">Take</button><input class="bl-input bl-w-sm" aria-label="Source name, density 3" value="CAM 2"></div></div>
         </div></div>
-        <p><strong>Scale</strong> enlarges everything for a screen read from a distance. Sizes are <code>rem</code>, so the interface follows the root font size: 100, 115, 130 or 150%. The toolbar sets both and <code>js/prefs.js</code> saves them per viewer.</p>
+        <p><strong>Scale</strong> makes the full interface larger for a screen that the operator reads from a distance. All sizes are <code>rem</code>, so the interface follows the root font size: 100, 115, 130 or 150%. The toolbar sets density and scale. <code>js/prefs.js</code> keeps them for each operator.</p>
         <div class="demo-ex"><div class="demo-ex__view">
 <pre><code>html { font-size: 125%; }  /* a control room read from across the room */</code></pre>
         </div></div>
-        <p class="bl-note bl-note--warn">Do not use <code>zoom</code>, and never combine it with a root font size: it scales twice. <code>@media</code> breakpoints in rem follow the browser's initial font size, not <code>html</code>'s.</p>
+        <p class="bl-note bl-note--warn">Do not use <code>zoom</code>. If you use <code>zoom</code> and a root font size together, the interface becomes too large. <code>@media</code> breakpoints in <code>rem</code> use the initial font size of the browser, not the font size of <code>html</code>.</p>
       </section>
 
       <!-- ================================================================== LAYOUT -->
 
       <section class="demo-sec" id="layout">
         <h2>Page &amp; panels</h2>
-        <p><code>bl-page</code> fills the window; <code>bl-split</code> divides it into <code>bl-pane</code>s (drag behaviour is yours). A <code>bl-panel</code> is a titled box. Below <code>--bl-page-min-w</code> the page scrolls sideways instead of reflowing; <code>data-bl-layout="phone"</code> opts out.</p>
+        <p><code>bl-page</code> fills the window. <code>bl-split</code> divides it into <code>bl-pane</code> areas. Your JavaScript must move the divider. A <code>bl-panel</code> is a box with a title. Below <code>--bl-page-min-w</code>, the page scrolls horizontally. <code>data-bl-layout=&quot;phone&quot;</code> stops this.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--sunken">
             <div class="bl-panel">
@@ -244,7 +244,7 @@
           </div>
         </div>
         <h3>Scrollbars</h3>
-        <p><code>bl-scroll</code> (and every <code>bl-pane</code>, <code>bl-grid-body</code> and textarea) gets a 10px bar that stays shown in Chrome and Safari, with a least thumb length of <code>--bl-scroll-thumb-min</code> so a long list still has a thumb to grab. Add <code>bl-scroll--lg</code> for a large bar on a visible track, for touch screens or a screen read from across a room; it is rem, so it grows with the UI. <code>&lt;html class="bl-scroll"&gt;</code> styles the page's own bar. Don't set <code>scrollbar-color</code> or <code>scrollbar-width</code> on an ancestor: Chrome and Safari then drop these rules.</p>
+        <p><code>bl-scroll</code>, each <code>bl-pane</code>, each <code>bl-grid-body</code> and each <code>textarea</code> have a 10px scroll bar that stays visible in Chrome and Safari. The thumb is never shorter than <code>--bl-scroll-thumb-min</code>, so a long list has a thumb that the operator can hold. For touch screens and distant screens, add <code>bl-scroll--lg</code>: a large bar on a visible track.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--sunken" style="display: flex; gap: var(--bl-space-7); flex-wrap: wrap">
             <div class="bl-scroll bl-panel" style="height: 6rem; width: 14rem; overflow: auto" tabindex="0" role="region" aria-label="bl-scroll example"><div class="bl-body" style="flex: none; width: 22rem; height: 40rem">A <code>bl-scroll</code> box. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sources 1 to 2,500 scroll here, both ways, so the corner shows. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</div></div>
@@ -255,7 +255,7 @@
 
       <section class="demo-sec" id="toolbar">
         <h2>Toolbar</h2>
-        <p>A single row of title, groups and ghost buttons; <code>bl-toolbar__spacer</code> pushes what follows to the right. This page's own toolbar is one.</p>
+        <p>A toolbar is one row of a title, groups and ghost buttons. <code>bl-toolbar__spacer</code> moves the items after it to the right. The toolbar at the top of this page is an example.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--flush">
             <div class="bl-toolbar" role="toolbar" aria-label="Example">
@@ -274,7 +274,7 @@
 
       <section class="demo-sec" id="tabs">
         <h2>Tabs</h2>
-        <p><code>role=tablist</code>, tabs with <code>aria-selected</code> and <code>aria-controls</code>, panels with <code>role=tabpanel</code>. Arrow keys and focus are app JS; this page's script shows one way.</p>
+        <p>Use <code>role=tablist</code>. Give each tab <code>aria-selected</code> and <code>aria-controls</code>. Give each panel <code>role=tabpanel</code>. Your JavaScript must operate the arrow keys and move the focus. The script of this page shows one method.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--flush">
             <div class="bl-tabs" role="tablist" aria-label="Sections">
@@ -292,7 +292,7 @@
 
       <section class="demo-sec" id="buttons">
         <h2>Buttons</h2>
-        <p>Lifted grey blocks. <strong>Commit</strong> (amber) applies unsaved edits; <strong>ok</strong> (green) is a positive finish &mdash; Done, Unlock; <strong>danger</strong> is irreversible only. <strong>Loading</strong> keeps the width, hides the label and shows a spinner; set <code>aria-busy</code>.</p>
+        <p>Buttons are raised grey blocks. <strong>Commit</strong> (amber) applies changes that are not saved. <strong>Ok</strong> (green) completes a task, for example Done or Unlock. Use <strong>danger</strong> only for actions that you cannot undo. A loading button keeps its width and shows a spinner. Set <code>aria-busy</code> on it.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap">
             <button class="bl-btn">Default</button>
@@ -328,7 +328,7 @@
 
       <section class="demo-sec" id="chips">
         <h2>Chips</h2>
-        <p>Token-like buttons for filters and tags. <code>bl-chip-input</code> is a contenteditable well that holds chips.</p>
+        <p>Chips are small buttons for filters and tags. <code>bl-chip-input</code> is an editable well that holds chips.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-col">
             <div class="bl-row bl-row--wrap">
@@ -344,7 +344,7 @@
 
       <section class="demo-sec" id="inputs">
         <h2>Inputs</h2>
-        <p>Inputs are wells: black in dark, white in light. Selects and number fields need their wrapper for the glyphs.</p>
+        <p>Inputs are wells: black in the dark theme, white in the light theme. Selects and number fields need their wrapper to show the arrows.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap" style="align-items: flex-start">
             <input class="bl-input bl-w-md" placeholder="Source name" aria-label="Source name">
@@ -361,7 +361,7 @@
 
       <section class="demo-sec" id="checks">
         <h2>Check, radio, switch</h2>
-        <p>A switch has an <em>instant</em> effect. If a change needs Apply, use a checkbox.</p>
+        <p>A switch has an immediate effect. If a change needs Apply, use a check box.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap">
             <label class="bl-check"><input type="checkbox" class="bl-check__input" checked><span class="bl-check__label">Enabled</span></label>
@@ -377,7 +377,7 @@
 
       <section class="demo-sec" id="form">
         <h2>Form rows</h2>
-        <p>The workhorse: a right-aligned label beside its control on one line, for scanning a long form. A label dims when its control is disabled.</p>
+        <p>Each row has a right-aligned label and its control on one line. Use this layout for long forms that the operator scans. A label dims when its control is disabled.</p>
         <div class="demo-ex">
           <div class="demo-ex__view">
             <div class="bl-form">
@@ -395,7 +395,7 @@
 
       <section class="demo-sec" id="fields">
         <h2>Fields &amp; sections</h2>
-        <p>The stacked alternative for settings pages and narrow panes: caption above the control, wrapping into as many columns as fit (<code>--bl-field-min-w</code>). <code>bl-section</code> puts a rule across the column with its name under it.</p>
+        <p>Use stacked fields for settings pages and narrow panes. The label is above the control. The fields wrap into the number of columns that fit (<code>--bl-field-min-w</code>). <code>bl-section</code> puts a rule across the column with its name below the rule.</p>
         <div class="demo-ex">
           <div class="demo-ex__view">
             <section class="bl-section">
@@ -413,7 +413,7 @@
 
       <section class="demo-sec" id="field-states">
         <h2>Field states</h2>
-        <p>Wrap a control and its hint in <code>bl-field--error</code> or <code>--ok</code> so the rim and hint change together. The hint's words carry the meaning.</p>
+        <p>Put a control and its hint in <code>bl-field--error</code> or <code>bl-field--ok</code>. The rim and the hint then change together. The words of the hint give the meaning.</p>
         <div class="demo-ex">
           <div class="demo-ex__view">
             <div class="bl-fields">
@@ -426,7 +426,7 @@
 
       <section class="demo-sec" id="savebar">
         <h2>Save bar</h2>
-        <p>Sticks to the bottom of a long page. Tick the box to make the page dirty: amber means unsaved, and Apply goes amber with it.</p>
+        <p>The save bar stays at the bottom of a long page. Select the check box to make a change: the bar and the Apply button become amber.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--base" id="dirty-stage">
             <label class="bl-check"><input type="checkbox" class="bl-check__input" id="dirty-box"><span class="bl-check__label">Edit a setting</span></label>
@@ -444,7 +444,7 @@
 
       <section class="demo-sec" id="menus">
         <h2>Menus</h2>
-        <p><code>role=menu</code>, items <code>role=menuitem</code>, list items <code>role=none</code>. Keyboard handling is app JS.</p>
+        <p>Use <code>role=menu</code> on the list, <code>role=menuitem</code> on each item and <code>role=none</code> on each list item. Your JavaScript must operate the keyboard.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--sunken">
             <ul class="bl-menu" role="menu" aria-label="Crosspoint" style="list-style: none; display: inline-block; position: static">
@@ -459,7 +459,7 @@
 
       <section class="demo-sec" id="modals">
         <h2>Modals</h2>
-        <p>Cancel on the left, confirm on the right. The header carries the severity: <code>--info</code>, <code>--warn</code>, <code>--error</code>, <code>--ok</code>. The page behind a real modal gets <code>bl-modal-backdrop</code>.</p>
+        <p>Put Cancel on the left and the confirm button on the right. The header shows the severity: <code>--info</code>, <code>--warn</code>, <code>--error</code> or <code>--ok</code>. Put <code>bl-modal-backdrop</code> behind a real dialog.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--sunken">
             <div class="bl-modal-demo" style="gap: var(--bl-space-9); flex-wrap: wrap; align-items: flex-start">
@@ -480,7 +480,7 @@
 
       <section class="demo-sec" id="drawers">
         <h2>Drawers</h2>
-        <p>A panel that slides in from an edge of its positioned parent. Add <code>bl-drawer--open</code>; <code>--right</code> and <code>--wide</code> change side and width.</p>
+        <p>A drawer is a panel that moves in from one edge of its positioned parent. Add <code>bl-drawer--open</code> to open it. <code>--right</code> and <code>--wide</code> change the side and the width.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--flush demo-ex__view--stage demo-stage">
             <div class="bl-toolbar" role="toolbar" aria-label="Drawer demo"><button class="bl-btn bl-btn--sm" data-toggle="#drawer-demo" data-class="bl-drawer--open" aria-expanded="false" aria-controls="drawer-demo" data-demo-attr>Details</button></div>
@@ -495,7 +495,7 @@
 
       <section class="demo-sec" id="tooltips">
         <h2>Tooltips</h2>
-        <p><code>data-bl-tip</code> on a button or wrapper, shown on hover <em>and</em> keyboard focus. The text is decoration: give the trigger its own name, or <code>aria-describedby</code>. <code>bl-tip--top|start|end</code> move it. <code>bl-tip</code> is a script-placed tip for truncated text.</p>
+        <p>Put <code>data-bl-tip</code> on a button or a wrapper. The tip shows on hover and on keyboard focus. Screen readers do not read the tip, so give the trigger its own name or <code>aria-describedby</code>. <code>bl-tip--top|start|end</code> move the tip. <code>bl-tip</code> is a tip that your script puts next to cut text.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap" style="overflow-x: clip; padding: var(--bl-space-10)">
             <button class="bl-btn" data-bl-tip="Take the selected route" aria-describedby="tip-take">Take</button>
@@ -510,7 +510,7 @@
 
       <section class="demo-sec" id="toasts">
         <h2>Toasts</h2>
-        <p>Transient feedback, bottom right. The stack is <code>aria-live="polite"</code>; an error toast is <code>role="alert"</code> and stays until dismissed. New toasts slide in with <code>--bl-motion-enter</code>, which is zero under reduced motion.</p>
+        <p>Toasts show short messages at the bottom right. Give the stack <code>aria-live=&quot;polite&quot;</code>. An error toast has <code>role=&quot;alert&quot;</code> and stays until the operator closes it. New toasts move in over <code>--bl-motion-enter</code>. With reduced motion, they show immediately.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-stage" style="min-height: 22rem">
             <div class="bl-row bl-row--wrap" data-demo-only>
@@ -532,7 +532,7 @@
 
       <section class="demo-sec" id="banners">
         <h2>Banners &amp; alerts</h2>
-        <p><code>bl-alert</code> is a box inside content. <code>bl-banner</code> is a full-width strip at the top of the page. <code>bl-conn</code> is the compact link chip for a corner.</p>
+        <p><code>bl-alert</code> is a box in the content. <code>bl-banner</code> is a strip across the top of the page. <code>bl-conn</code> is a small link-status chip for a corner.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--flush demo-stack" style="gap: 0">
             <div class="bl-banner bl-banner--error" role="alert" style="position: static"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#wifi-off"/></svg>Router link lost. Routes shown may be out of date; reconnecting&hellip;</div>
@@ -558,7 +558,7 @@
 
       <section class="demo-sec" id="tables">
         <h2>Tables</h2>
-        <p>Selected rows use <code>aria-selected="true"</code>; sortable headers use <code>aria-sort</code>. <code>bl-grid</code> gives a fixed-height scroll area with a sticky header. Number cells take <code>bl-num</code> (right-aligned, <code>--bl-font-num</code>); <code>bl-table--numeric</code> does that to every cell.</p>
+        <p>Selected rows have <code>aria-selected=&quot;true&quot;</code>. Sortable headers have <code>aria-sort</code>. <code>bl-grid</code> is a scroll area with a fixed height and a sticky header. Give number cells <code>bl-num</code>: right-aligned, in <code>--bl-font-num</code>. <code>bl-table--numeric</code> does this for each cell.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--flush">
             <table class="bl-table">
@@ -572,7 +572,7 @@
             </table>
           </div>
         </div>
-        <p><code>bl-grid</code> wraps a table in a fixed-height scroll area; its header stays put.</p>
+        <p><code>bl-grid</code> puts a table in a scroll area with a fixed height. The header does not move.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--flush">
             <div class="bl-grid" style="height: 9rem; border: 0">
@@ -592,7 +592,7 @@
 
       <section class="demo-sec" id="status">
         <h2>Status</h2>
-        <p>Five states only, and always with words. <code>bl-dot--pulse</code> marks an unacknowledged alarm and goes steady under reduced motion.</p>
+        <p>There are five states only. Always show the words. <code>bl-dot--pulse</code> shows an alarm that the operator has not acknowledged. With reduced motion, the dot does not pulse.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-col" style="gap: var(--bl-space-6)">
             <div class="bl-row bl-row--wrap" style="column-gap: var(--bl-space-7)">
@@ -628,7 +628,7 @@
 
       <section class="demo-sec" id="empty">
         <h2>Empty &amp; skeleton</h2>
-        <p><code>bl-empty</code> is the answer to "nothing here"; <code>bl-skeleton</code> holds the place while data loads (put <code>aria-busy="true"</code> on the region).</p>
+        <p><code>bl-empty</code> tells the operator that an area has no items. <code>bl-skeleton</code> holds the space while data loads. Put <code>aria-busy=&quot;true&quot;</code> on the region.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--sunken demo-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr))">
             <div class="bl-empty">
@@ -650,7 +650,7 @@
 
       <section class="demo-sec" id="kv">
         <h2>Key/value</h2>
-        <p>Facts about one thing. Stacked by default; <code>bl-kv--inline</code> puts keys in their own column.</p>
+        <p>A key/value list gives the facts about one item. The keys are above the values by default. <code>bl-kv--inline</code> puts the keys in their own column.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr))">
             <dl class="bl-kv">
@@ -696,7 +696,7 @@
 
       <section class="demo-sec" id="routing">
         <h2>Routing</h2>
-        <p>Crosspoints inherit <code>bl-btn</code> and only restate colour, so a wall of two thousand shares one hover and focus model. Sixteen signal-level colours plus video.</p>
+        <p>Crosspoints use <code>bl-btn</code> and change only the colour. Thus a grid of 2,000 crosspoints has one hover and focus model. There are 16 signal-level colours and one video colour.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-col">
             <div class="bl-row bl-row--wrap">
@@ -712,7 +712,7 @@
 
       <section class="demo-sec" id="summary">
         <h2>Summary bar</h2>
-        <p>A read-out strip pinned under a grid. It ignores pointer events so it never eats a click; opt a child back in with <code>data-interactive</code>.</p>
+        <p>A summary strip shows values below a grid. It ignores the pointer, so it does not block a click on the grid. To make a child accept clicks, add <code>data-interactive</code>.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--flush">
             <div class="bl-summary" style="position: static">
@@ -726,7 +726,7 @@
 
       <section class="demo-sec" id="states">
         <h2>Window states</h2>
-        <p>A whole-window border is the loudest signal there is, so only three states use it: unsaved changes (<code>bl-state-commit</code>), a write-protected database (<code>bl-state-protect</code>), and a lost link (<code>bl-state-offline</code>, which pulses). Put it on the outermost element.</p>
+        <p>A border around the full window is the strongest signal. Thus only three states use it: changes that are not saved (<code>bl-state-commit</code>), a database with write protection (<code>bl-state-protect</code>) and a lost link (<code>bl-state-offline</code>, which pulses). Put the class on the outermost element.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-stack">
             <div class="bl-row bl-row--wrap" data-demo-only>
@@ -741,7 +741,7 @@
 
       <section class="demo-sec" id="rolebars">
         <h2>Role bars</h2>
-        <p>A bar down the left edge that says what a row is for: <code>bl-rolebar--source</code>, <code>--dest</code>, <code>--tieline</code> or <code>--error</code>.</p>
+        <p>A bar on the left edge tells the function of a row: <code>bl-rolebar--source</code>, <code>--dest</code>, <code>--tieline</code> or <code>--error</code>.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-col">
             <div class="bl-rolebar--source bl-body" style="background: var(--bl-surface-base)">Source: CAM 2</div>
@@ -754,7 +754,7 @@
 
       <section class="demo-sec" id="guards">
         <h2>Guarded controls</h2>
-        <p><code>data-guard="&lt;what it does&gt;"</code> marks an action that needs a person. The cut corner shows the guard at rest. With <code>js/guard.js</code>, the first press arms the control and states what it does, and a second press within 3 seconds fires it. Escape or a press elsewhere disarms. Agents treat the same mark as "ask the person".</p>
+        <p><code>data-guard=&quot;&lt;what it does&gt;&quot;</code> marks an action that a person must confirm. A cut corner shows the guard. With <code>js/guard.js</code>, the first press arms the control and shows what it does. A second press in 3 seconds does the action. Escape, or a press on a different item, disarms it. Agents read the same mark as "ask the person".</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap" style="padding-block: var(--bl-space-10)">
             <button class="bl-btn" data-guard="Puts CAM 2 on AIR." data-toast="ok">Take to AIR</button>
@@ -763,14 +763,14 @@
             <button class="bl-btn" data-guard="Unavailable while offline." disabled>Disabled</button>
           </div>
         </div>
-        <p><code>data-agent-secret</code> lets an agent fill a field but never read it; <code>data-agent-hidden</code> hides a region from agents. Neither changes how the page looks.</p>
+        <p><code>data-agent-secret</code> lets an agent fill a field but not read it. <code>data-agent-hidden</code> hides a region from agents. The two attributes do not change the appearance of the page.</p>
       </section>
 
       <!-- ============================================================= REFERENCE -->
 
       <section class="demo-sec" id="icons">
         <h2>Icons</h2>
-        <p>Lucide, from the bundled sprite. Never write path data, and check the id exists in <code>icons/lucide.svg</code> first. <code>viewBox</code> is required. Serve over http: Chrome blocks an external <code>&lt;use&gt;</code> on <code>file://</code>.</p>
+        <p>Icons come from the Lucide sprite in this repository. Do not write path data. Make sure that the id is in <code>icons/lucide.svg</code>. The <code>viewBox</code> is necessary. Serve the page over HTTP, because Chrome blocks an external <code>&lt;use&gt;</code> on <code>file://</code>.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap">
             <svg class="bl-icon bl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#play"/></svg>
@@ -798,7 +798,7 @@
 
       <section class="demo-sec" id="variants">
         <h2>More variants</h2>
-        <p>Every remaining modifier, so nothing in <code>bl.css</code> goes undemonstrated.</p>
+        <p>This section shows each modifier that the other sections do not show. Thus each class in <code>bl.css</code> has an example.</p>
 
         <h3>Layout</h3>
         <div class="demo-ex"><div class="demo-ex__view demo-ex__view--sunken bl-col">
@@ -893,7 +893,7 @@
         </div></div>
       </section>
 
-      <p class="demo-foot">Belay Lab UI <span id="version">0.1</span> &middot; ISC (Lucide)</p>
+      <p class="demo-foot">Belay Lab UI <span data-version>1.0.0</span> &middot; <a href="https://github.com/belaylab/ui">Source</a> &middot; GPL-3.0-or-later. Fonts: SIL OFL 1.1. Icons: Lucide, ISC.</p>
     </main>
   </div>
 

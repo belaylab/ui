@@ -94,7 +94,7 @@ body { height: auto; }
 }
 
 .demo-sec p { margin: 0; }
-.demo-sec > p:not([class]) { color: var(--bl-text-muted); max-width: 62ch; }
+.demo-sec > p:not([class]) { color: var(--bl-text-muted); max-width: 36em; text-wrap: pretty; }
 /* A class or token name reads as one word: don't break it at a hyphen.
    A phone is too narrow for the longest ones, so there they may wrap. */
 @media (min-width: 30rem) {
