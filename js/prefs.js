@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Viewer preferences: theme, density and scale. Load as a classic <script> in
 // <head>, before the stylesheets apply, so the saved choice is on <html> at
 // first paint. Put <span data-bl-prefs></span> in a toolbar for the controls.

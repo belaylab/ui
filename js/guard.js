@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Arm-then-fire for [data-guard] (and its alias [data-agent-confirm]).
 // The first press arms the control and says what it does; a second press
 // within --bl-guard-window fires it. Escape, blur or a press elsewhere

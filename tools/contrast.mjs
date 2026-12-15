@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Resolve Belay Lab UI's colour tokens per theme and check the documented
 // contrast pairs. No dependencies.
 //

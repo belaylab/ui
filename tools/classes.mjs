@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Class coverage. Reports bl- classes that a page uses but bl.css does
 // not define, and classes bl.css defines that a page never shows.
 //

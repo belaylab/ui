@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Behaviour for the demo site only. The system's own scripts are in js/;
 // everything here is the "app JS" the README says you supply (tabs, toasts),
 // plus the documentation chrome (snippets, TOC). Preferences live in js/prefs.js.
