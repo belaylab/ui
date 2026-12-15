@@ -1,49 +1,39 @@
+DISCLOSURE: This was written by an LLM.
+
 # Belay Lab UI
 
-A CSS design system for dense signal-routing and device-control UIs, in dark
-and light themes. 1px rims, 8px corners, one accent. Version 1.0.0.
+Belay Lab UI is a CSS design system for broadcast signal-routing and device-control applications. It has dark and light themes. It contains no framework and has no build step.
 
-Serve this folder over http (`python3 -m http.server`) and open `index.html`.
-It is a sectioned reference of every component, with live examples and their
-markup. `demo/` has four mock apps (router matrix, settings, communication
-log, phone) built only from Belay Lab UI classes.
+Reference site: <https://belaylab.github.io/ui/>. The reference site shows each component, its markup and four example applications.
 
-## Files
+## Contents
 
-| File | What it is |
+| Path | Contents |
 | --- | --- |
-| `css/bl.tokens.css` | Design tokens (colour, type, space, sizing, motion). The only file to edit to re-skin. |
-| `css/bl.css` | Component layer. Reads only from tokens; never hard-code a colour here. |
-| `js/prefs.js` | Optional. Saves the viewer's theme, density and scale, and mounts the controls for them. |
-| `js/guard.js` | Optional. Arm-then-fire behaviour for `data-guard` buttons. |
-| `fonts/` | `belay.css` and the variable fonts it loads: Atkinson Hyperlegible Next (body), Atkinson Hyperlegible Mono (numbers, code) and Inter (headings), as TTF. SIL OFL 1.1 in `fonts/OFL.txt`. |
-| `icons/lucide.svg` | Lucide icon sprite (1,539 icons, ISC licence in `icons/LICENSE`). |
-| `VERSION` | The version to copy when you vendor Belay Lab UI. |
-| `llms.txt` | Compact usage rules and class reference for AI coding assistants. |
-| `index.html` | The reference page: every component, live, with its markup. |
-| `demo/` | `demo.css` / `demo.js` for the reference page; `router`, `settings`, `log` and `phone` mock apps. |
-| `tools/contrast.mjs` | Resolves tokens per theme, checks the documented contrast pairs, dumps values. |
-| `tools/classes.mjs` | Reports classes a page uses that the CSS lacks, and classes the CSS defines that the page never shows. |
+| `css/bl.tokens.css` | The design tokens: colour, type, space, size and motion. To change the appearance, change this file only. |
+| `css/bl.css` | The components. This file reads values from the tokens only. |
+| `fonts/` | `belay.css` and the fonts that it loads: Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono and Inter. |
+| `icons/lucide.svg` | The Lucide icon sprite, version 0.460.0. |
+| `js/prefs.js` | Optional. Keeps the theme, density and scale that the operator selects. |
+| `js/guard.js` | Optional. Makes a `data-guard` button operate on the second press only. |
+| `llms.txt` | Rules and a class list for AI coding agents. |
+| `VERSION` | The release number. |
+| `index.html`, `demo/` | The reference site. Do not copy these into your application. |
+| `tools/` | The contrast check and the class check. |
 
-## Adopting 1.0
+## Add Belay Lab UI to an application
 
-Belay Lab UI is vendored: you copy the files into your app. There is no
-package to install and no build step.
+1. Get the files. Download the release zip from the Releases page, or copy the folders from this repository.
+2. Make a folder in your application, for example `vendor/belay-ui/`.
+3. Copy `css/`, `fonts/`, `icons/`, `VERSION` and `NOTICE.md` into that folder. Keep the folder names.
+4. If you use `prefs.js` or `guard.js`, copy them into `js/` in that folder.
+5. If an AI agent writes code in your application, copy `llms.txt` into that folder.
+6. Add the links in the order that the example page shows.
+7. Serve the application over HTTP. Do not open it as a `file://` page, because the browser then blocks the icons and the fonts.
 
-Copy these folders and files, keeping the folder names, into one folder of
-your app (`vendor/belay-ui/` below):
+Do not change the copied files. To change a value, set the token again in the CSS of your application.
 
-| Copy | Needed |
-| --- | --- |
-| `css/` | Yes |
-| `fonts/` | Yes. `belay.css` loads the fonts from its own folder. |
-| `icons/` | If you use icons |
-| `js/prefs.js` | If viewers choose their own theme, density and scale (see below) |
-| `js/guard.js` | If you use `data-guard` buttons |
-| `VERSION` | Yes, so you know which release you have |
-| `llms.txt` | If coding agents build screens in your app |
-
-A minimal page:
+### Example page
 
 ```html
 <!DOCTYPE html>
@@ -51,16 +41,16 @@ A minimal page:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark"> <!-- paints the dark canvas before the CSS loads -->
-  <title>My app</title>
+  <meta name="color-scheme" content="light dark">
+  <title>My application</title>
   <link href="vendor/belay-ui/fonts/belay.css" rel="stylesheet">
   <link href="vendor/belay-ui/css/bl.tokens.css" rel="stylesheet">
   <link href="vendor/belay-ui/css/bl.css" rel="stylesheet">
-  <link href="app.css" rel="stylesheet"> <!-- your layout only -->
+  <link href="app.css" rel="stylesheet">
 </head>
 <body class="bl-page">
   <header class="bl-toolbar">
-    <span class="bl-toolbar__title" role="heading" aria-level="1">My app</span>
+    <span class="bl-toolbar__title" role="heading" aria-level="1">My application</span>
   </header>
   <main class="bl-panel">
     <div class="bl-body">
@@ -71,179 +61,97 @@ A minimal page:
       </button>
     </div>
   </main>
-  <script src="vendor/belay-ui/js/guard.js"></script> <!-- optional -->
+  <script src="vendor/belay-ui/js/guard.js"></script>
 </body>
 </html>
 ```
 
-Choices to make for your app:
+The `color-scheme` meta tag makes the browser paint the correct background before the CSS loads. Put only layout rules in `app.css`.
 
-- **Theme.** Without `data-theme`, the page follows the OS. In a control room,
-  pin `data-theme="dark"` so monitors don't change with an OS setting.
-- **Scale.** `html { font-size: 125% }` in your CSS scales the whole UI for
-  reading at a distance. Never use `zoom`.
-- **Density.** `data-density="1"` (tight, for grids and logs), `2` (default)
-  or `3` (roomy), on `<html>` or any region.
-- **Phone.** `<html data-bl-layout="phone">` drops the page minimum width and
-  reflows splits, forms and modals.
+### Do a check of the installation
 
-`js/prefs.js` owns theme, density and scale. On load it writes the viewer's
-saved choice (default: follow the OS, density 2, 100%) onto `<html>`, which
-removes a pinned `data-theme` and replaces `data-density`. Either pin these
-values in your page and leave `prefs.js` out, as above, or load `prefs.js` as
-a classic script in `<head>`, before the stylesheets, and put
-`<span data-bl-prefs></span>` in a toolbar so viewers choose.
+1. Open the page in a browser over HTTP.
+2. Open the network panel of the developer tools.
+3. Make sure that no request to `vendor/belay-ui/` fails.
+4. Make sure that the text shows in Atkinson Hyperlegible, not in a system font.
 
-To check the copy works, serve your app over http and open the browser's
-network panel: nothing under `vendor/belay-ui/` should 404, and the text
-should be in Atkinson Hyperlegible, not a system font.
+### Install a new release
 
-To upgrade, replace the vendored folder with the new release and compare
-`VERSION`. Don't edit vendored files; override tokens in your own CSS instead.
+1. Delete the old `vendor/belay-ui/` folder.
+2. Copy the new release into its location.
+3. Read `CHANGELOG.md` for the changes that can have an effect on your application.
 
-## Usage
+## Settings
 
-Load in this order: `js/prefs.js` (if used), `fonts/belay.css`,
-`css/bl.tokens.css`, `css/bl.css`, then your page CSS.
+**Theme.** Without `data-theme`, the page uses the theme of the operating system. For a control room, set `data-theme="dark"` on `<html>`. Then the monitors do not change when the operating system changes.
 
-The fonts are served with the page, so a device UI on a closed network still
-gets them. To fetch the body face before the CSS asks for it, preload it. A
-font preload needs `crossorigin` even on the same origin, or the browser
-fetches it twice:
+**Scale.** All sizes are in `rem`. To make the full interface larger, set `html { font-size: 125%; }`. Do not use `zoom`. If you use `zoom` and a root font size together, the interface becomes too large.
 
-```html
-<link rel="preload" href="fonts/AtkinsonHyperlegibleNext.ttf" as="font" type="font/ttf" crossorigin>
-```
+**Density.** Set `data-density` on `<html>` or on one region. Use `1` for grids and logs, `2` for most pages and `3` for pages that the operator reads. The default is `2`.
 
-### Light and dark
+**Phone layout.** Set `data-bl-layout="phone"` on `<html>`. This removes the minimum page width and puts splits, forms and dialogs in one column.
 
-Belay Lab UI follows the OS setting by default. To force a theme on a page:
+**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. Thus, use one of these two methods:
 
-```html
-<html data-theme="dark">   <!-- or "light" -->
-```
+- Set the values in the page and do not load `prefs.js`.
+- Load `prefs.js` as a classic script in `<head>`, before the style sheets. Then put `<span data-bl-prefs></span>` in a toolbar. The operator selects the values.
 
-Colour tokens are written as `light-dark(<light>, <dark>)` and switch on
-`color-scheme`. The checkbox and radio glyphs are images rather than colours,
-so they have their own overrides at the bottom of `bl.tokens.css`.
-`light-dark()` needs Chrome 123+, Safari 17.5+ or Firefox 120+. Dimming a
-label when its control is disabled uses `:has()`, which needs Firefox 121+.
+**Guarded actions.** Add `data-guard="<what the action does>"` to a button. With `guard.js`, the first press arms the button and shows the text. A second press in 3 seconds does the action. To give more time, set `--bl-guard-window`.
 
-To crossfade a theme switch, wrap the `data-theme` change in
-`document.startViewTransition()`. Where that is missing, add
-`bl-theme-transition` to `<html>`, change `data-theme`, then remove the class
-after `--bl-motion-theme` (400ms). `demo/demo.js` shows both. The switch is
-instant under `prefers-reduced-motion`.
+## Browser support
 
-### Scaling
+Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 120, or a later version. The tokens use `light-dark()`. Labels of disabled controls use `:has()` to dim, which needs Firefox 121.
 
-Sizes are `rem`, so the whole interface follows the root font size:
+## Rules
 
-```css
-html { font-size: 125%; }
-```
-
-Hairlines (borders, rims, bars, scrollbars) stay `px` so they stay crisp. The
-large scrollbar, `bl-scroll--lg`, is `rem` so it grows with the UI. Do not use
-`zoom`, and never combine it with a root font size: that scales twice. Write
-your own sizes in `rem` or tokens too, or they won't scale. `@media`
-breakpoints in `rem` follow the browser's initial font size, not `html`'s.
-
-Numbers an operator compares use `--bl-font-num` (Atkinson Hyperlegible Mono
-by default). To get body-font digits, set only
-`--bl-font-num: var(--bl-font)`.
-
-Put `bl-w-*` widths on the wrapper (`bl-select-wrap`, `bl-number-wrap`,
-`bl-input-group`), not the inner control.
-
-### Scrollbars
-
-Chrome and Safari skip every `::-webkit-scrollbar` rule on an element whose
-`scrollbar-color` or `scrollbar-width` is not `auto`, including a value
-inherited from an ancestor. Don't set either on `html` or `body` if you use
-`bl-scroll`. Firefox has no least thumb length and still uses overlay bars on
-macOS.
-
-### Naming
-
-All classes use the `bl-` prefix with BEM-style naming:
-`.bl-btn`, `.bl-btn--commit`, `.bl-form__label`, and so on.
-
-## Components
-
-Layout (`bl-page`, `bl-split`, `bl-pane`, `bl-panel`, `bl-header`), toolbar,
-buttons and button groups (including `--ok` and `--loading`), chips, inputs,
-selects, steppers and range, checkbox, radio and switch, form rows, stacked
-fields and sections, field states, save bar, tabs, dropdown menus, modals,
-drawers, tooltips, toasts, banners and the connection chip, progress and
-spinners, skeletons, empty states, tables, key/value lists, breadcrumbs and
-pagination, status dots, badges and alerts, routing crosspoints and 16
-signal-level colours, role bars, summary bar, window-state borders (commit,
-protect, offline), guarded actions, utilities and icons. See the numbered
-contents block at the top of `bl.css`.
-
-## Principles
-
-- **One accent.** The `--bl-accent` blue carries selection and focus. Don't
-  add a second.
-- **Five status states:** ok, warn, error, info, idle. Never colour alone;
-  always pair with text or an icon.
-- **Amber means unsaved.** `bl-btn--commit` and `bl-state-commit` mark pending
-  work: edits exist and this applies them. Green `bl-btn--ok` is a positive
-  finish (Done, Unlock). Don't use both for one action.
-- **Corners come from radius tokens:** 8px controls and inputs, 10px panels
-  and overlays, pill chips, 4px marks (code, checkboxes). Controls have a hard
-  1px rim. Only overlays (menus, modals, toasts) get a drop shadow.
-- **Icons are [Lucide](https://lucide.dev)** v0.460.0, from the bundled sprite
-  `icons/lucide.svg` (ISC, see `icons/LICENSE`):
-  `<svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#play"/></svg>`.
-  `.bl-icon` sets a 1.6 stroke in `currentColor`. Chrome blocks external
-  `<use>` on `file://`, so serve over http.
-- **Lifted = press, sunken = type.** Buttons are grey blocks, inputs are wells
-  (black in dark, white in light).
+- **One accent colour.** The accent colour shows selection and focus only. Do not add a second accent colour.
+- **Five status states.** The states are ok, warn, error, info and idle. Always show a status with text or an icon, not with colour only.
+- **Amber is for changes that are not saved.** `bl-btn--commit` applies changes that the operator made. Green `bl-btn--ok` completes a task, for example Done or Unlock. Do not use the two classes on one action.
+- **Red buttons are for actions that you cannot undo.** Use `bl-btn--danger` for these actions only.
+- **Corners come from tokens.** Controls have 8px corners and panels have 10px corners. Only menus, dialogs and toasts have a shadow.
+- **Icons come from the sprite.** Use only the icon names in `icons/lucide.svg`. Always set `viewBox="0 0 24 24"`.
+- **Class names start with `bl-`.** The names use the BEM pattern, for example `bl-btn--commit` and `bl-form__label`.
 
 ## Accessibility
 
-Both themes are audited against WCAG 2.2 AA:
+Belay Lab UI meets WCAG 2.2 level AA in the dark theme and in the light theme.
 
-- **Text contrast ≥ 4.5:1.** Every text token on every surface, status and
-  accent text, text on routing crosspoints, and on-accent text on accent,
-  commit, danger and ok fills. Lowest is 5.40:1 in dark and 5.18:1 in light,
-  both for on-accent text on the view fill.
-- **Non-text contrast ≥ 3:1.** `--bl-edge` (control outlines), the focus
-  ring, checkbox and radio glyphs, scrollbar thumbs (resting and hovered), and
-  state borders on every resting surface. Disabled controls are exempt.
-- **Focus.** A 2px accent ring on `:focus-visible` everywhere. Inputs thicken
-  their border to 2px accent on focus.
-- **Target size.** Every button is at least 24px wide (`--bl-target-min`).
-- **Motion.** `prefers-reduced-motion` zeroes transitions and stops looping
-  decoration (alarm pulse, offline frame, skeleton sweep, toast arrival).
-  Spinners and the indeterminate bar slow to about a third of their speed
-  rather than stop, because they are the only sign of work.
-- **Forced colours.** In Windows High Contrast, focused fields keep an
-  outline, selected tabs, rows, buttons and chips use the system highlight,
-  checkboxes and radios fall back to the native control, and the switch thumb
-  stays visible.
-- **Validation.** `bl-input` shows the native invalid state through
-  `:user-invalid`, so a required field turns red only after the user edits and
-  leaves it. `bl-input--invalid` is for errors your app decides.
+- Text has a contrast ratio of 4.5:1 or more. The lowest ratio is 5.40:1 in the dark theme and 5.18:1 in the light theme.
+- Control outlines, focus rings and scroll bars have a contrast ratio of 3:1 or more. Disabled controls are not included.
+- Each control shows a 2px focus ring when the keyboard moves focus to it.
+- Each button is 24px wide or more.
+- When the operating system asks for less motion, transitions stop. Spinners turn slowly but do not stop, because they show that work continues.
+- In Windows High Contrast mode, focus, selection and the check box marks stay visible.
 
-When you build with Belay Lab UI, you still need to:
+Your application must also do these tasks:
 
-- Associate every `bl-form__label` with its control (`for` / `id`).
-- Give status dots, level swatches and icon-only buttons a text alternative.
-- Use the right ARIA for tabs, menus and dialogs. `index.html` shows the
-  pattern, but keyboard behaviour (arrow keys, focus trapping) is up to your
-  JS.
-- Give a tooltip trigger its own accessible name, or `aria-describedby`: the
-  `data-bl-tip` text is decoration. Give a toast stack `aria-live="polite"`
-  and an error toast `role="alert"`.
-- Raise `--bl-guard-window` (3 seconds) if your users need longer to confirm
-  a guarded action.
-- Re-run `node tools/contrast.mjs` if you change any colour token. It exits
-  non-zero if a documented pair drops below its minimum.
+- Connect each `bl-form__label` to its control with `for` and `id`.
+- Give a text alternative to each status dot, colour sample and icon button.
+- Add the ARIA roles and the keyboard operation for tabs, menus and dialogs. The reference site shows the roles. Your JavaScript must move the focus.
+- Give each tooltip trigger its own accessible name. Screen readers do not read `data-bl-tip` text.
+- Give a toast stack `aria-live="polite"`. Give an error toast `role="alert"`.
+
+## Development
+
+Serve the repository over HTTP and open the reference site:
+
+```sh
+python3 -m http.server
+```
+
+Before you push a change, do the two checks. Each check stops with an error if it finds a problem.
+
+```sh
+node tools/contrast.mjs
+node tools/classes.mjs
+```
+
+`contrast.mjs` calculates the contrast of each documented colour pair in the two themes. `classes.mjs` makes sure that the reference site shows each class in `bl.css` and uses no class that `bl.css` does not have.
+
+`AGENTS.md` has the rules for changes to this repository.
 
 ## Licence
 
-Belay Lab UI itself has no licence yet; see the repository README. The fonts
-are SIL OFL 1.1 (`fonts/OFL.txt`) and the icons are ISC (`icons/LICENSE`).
+Belay Lab UI is free software under the GNU General Public License, version 3 or any later version. Refer to `LICENSE`.
+
+The fonts and the icons have their own licences. Refer to `NOTICE.md`.
