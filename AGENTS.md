@@ -1,34 +1,50 @@
 # AGENTS.md
 
-This file provides guidance to coding agents (including Claude Code) when working with code in this repository.
+Rules for people and coding agents who change this repository. `README.md` tells application developers how to use Belay Lab UI. `llms.txt` tells agents in other repositories how to build with it.
 
 ## What this is
 
-Belay Lab UI is a static CSS design system (no build step, no package manager, no tests or linter). It ships as plain files: `css/bl.tokens.css` + `css/bl.css`. `README.md` has the full usage and accessibility notes; `llms.txt` is the compact class reference for assistants building *with* the system, so keep it in sync when adding or renaming classes or tokens.
+Belay Lab UI is a static CSS design system. The release is plain files: `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `VERSION`, `LICENSE` and `NOTICE.md`. There is no build step and no package manager. `index.html` and `demo/` are the reference site, which GitHub Pages serves from `main`.
 
-## Developing
+## Do a check of a change
 
-- Verify changes in `index.html` (the reference page, one `<section id>` per component group, in the order of `bl.css`'s numbered sections) and the mock apps in `demo/`. Serve over http (`python3 -m http.server`) rather than `file://`, because Chrome blocks the external `<use href="icons/lucide.svg#…">` icon sprite and the `fonts/` files on `file://`. `?theme=dark|light`, `?scale=125`, `?only=id,id` and `?instant` on `index.html` help with screenshots.
-- Check both themes and `prefers-reduced-motion`, and at 125% scale (the toolbar buttons) since sizes are rem.
-- `node tools/contrast.mjs` must exit 0 (checks documented text and non-text pairs in both themes). `--dump` prints every resolved token; diff it before and after a token refactor, since it normalises rem to px and colours to hex. `--worst` gives the per-token ratios quoted in the tokens file.
-- `node tools/classes.mjs [pages…]` must print "All … defined and shown": every `.bl-*` class in `bl.css` needs a live example in `index.html`, and no page may use an undefined one.
-- Bump `VERSION` for a release; apps copy it when they vendor `css/`, `fonts/`, `icons/` and `js/`. `fonts/` must stay self-contained: `belay.css` loads faces from its own folder. The README's "Adopting 1.0" section is the copy list; keep it and `llms.txt`'s load line in step.
+- Serve the repository over HTTP (`python3 -m http.server`). Do not use `file://`: Chrome then blocks the icon sprite and the fonts.
+- Look at the change in `index.html` and in the four pages in `demo/`. `index.html` has one `<section id>` for each component group, in the order of the numbered sections in `bl.css`. The URL parameters `?theme=dark|light`, `?scale=125`, `?only=id,id` and `?instant` help with screenshots.
+- Look at the two themes, at `prefers-reduced-motion`, and at 125% scale.
+- `node tools/contrast.mjs` must exit 0. `--dump` prints each resolved token: compare the output before and after a token change. `--worst` gives the ratios that the comments in `bl.tokens.css` quote.
+- `node tools/classes.mjs` must print "All … defined and shown". Each `.bl-*` class in `bl.css` needs an example in `index.html`, and no page can use a class that `bl.css` does not define.
+- CI runs the two checks on each pull request.
 
 ## Architecture
 
-Two CSS files, loaded in this order: tokens → components (which starts with its own reset). No Bootstrap.
+- `bl.tokens.css` holds every value as a `--bl-*` custom property. Hues are `--bl-hue-*` primitives. Semantic tokens (accent, commit, status) point at them, and components read only the semantic tokens.
+- Sizes are `rem`, so applications scale with `html { font-size }`. Hairlines, rims, bars, the default scroll bar and `--bl-touch-text` stay `px` on purpose.
+- Colour tokens use `light-dark(<light>, <dark>)`. `color-scheme` selects the theme. Do not write rules for one theme. The one exception is the check box and radio glyphs, which are images; their overrides are at the end of the tokens file.
+- `bl.css` reads only tokens. Do not write a colour, size, radius or shadow in it: add a token. New components go in a new numbered `bl-` section; update the contents list at the top.
+- Class names use the `bl-` prefix and BEM. Page CSS in `demo/` is layout only.
+- `fonts/belay.css` loads fonts from its own folder. Keep `fonts/` self-contained, because applications copy it.
 
-- **`bl.tokens.css` is the only place values live.** Colours, type, spacing, sizing, motion and z-index are all `--bl-*` custom properties. Hues are defined once as `--bl-hue-*` primitives that the semantic tokens (accent, commit, status…) point at; components read only the semantic ones. Sizes are rem (hairlines, rims, bars, the default scrollbar and `--bl-touch-text` stay px on purpose; `bl-scroll--lg` is rem so it scales), so apps scale with `html { font-size }`, never `zoom`. Colour tokens use `light-dark(<light>, <dark>)`, so theming is driven by `color-scheme` (OS default, forced by `data-theme`). Never write per-theme CSS rules; the exceptions are the checkbox/radio glyphs, which are images and have overrides at the bottom of the tokens file.
-- **`bl.css` reads only tokens.** Never hard-code a colour, size, radius or shadow there. A new value means a new token. The file is organised into numbered sections (listed at the top), so add new components as a new `bl-` section and update that contents block.
-- Naming is `bl-` prefix with BEM (`bl-btn--commit`, `bl-form__label`). Page-level CSS should be layout only.
+## Design rules
 
-## Design constraints to preserve
+- Corners come only from radius tokens: 8px controls and inputs, 10px panels and overlays, pill chips, 4px marks. Controls have a 1px rim. Only overlays (menus, dialogs, toasts) have a drop shadow.
+- One accent colour, `--bl-accent`, for selection and focus only.
+- Five status states: ok, warn, error, info, idle. Always pair a colour with text or an icon.
+- `--bl-commit` and `--bl-status-warn` have the same colour but not the same meaning. Commit is changes that the operator has not applied. Warn is device or system state.
+- `bl-btn--commit` (amber) and `bl-btn--ok` (green) are different. Do not use the two on one action.
+- WCAG 2.2 AA must stay true in the two themes: text 4.5:1, non-text 3:1. After a colour change, run the contrast check and update the figures in `README.md` and in the contrast table in `index.html`.
+- Do not remove focus outlines.
+- Use only icon ids that are in the sprite (`grep 'id="name"' icons/lucide.svg`), with `viewBox="0 0 24 24"`.
 
-- Corners come only from the radius tokens: 8px controls and inputs, 10px panels and overlays, pill chips, 4px marks (code, checkboxes). Controls have a hard 1px rim; only overlays (menus, modals, toasts) get a drop shadow.
-- One accent colour (`--bl-accent`), used only for selection and focus. Don't add a second.
-- Exactly five status states: ok, warn, error, info, idle. Always pair colour with text or an icon.
-- `--bl-commit` and `--bl-status-warn` share a colour but mean different things: commit is unsaved user edits, warn is device or system state.
-- The documented WCAG 2.2 AA contrast guarantees (text ≥ 4.5:1, non-text ≥ 3:1, in both themes) must hold. Re-run contrast checks after changing any colour token, and update the figures in `README.md` if they move.
-- Never remove focus outlines.
-- `bl-btn--commit` (amber, unsaved edits) and `bl-btn--ok` (green, a positive finish) are different things; don't use both for one action.
-- Icons come from the bundled Lucide sprite. Use only ids that exist (`grep 'id="name"' icons/lucide.svg`) and always include `viewBox="0 0 24 24"`.
+## Writing
+
+- Write `README.md`, `CHANGELOG.md` and the prose on the reference site in ASD-STE100 Simplified Technical English: one instruction in each sentence, active voice, simple tenses, 20 words or fewer in an instruction and 25 or fewer in a description.
+- Keep `llms.txt` short and exact. Update it when you add, rename or remove a class, token or attribute.
+- Code comments give the reason, a browser quirk or a unit. Do not say what the code does.
+- Each source file starts with `SPDX-License-Identifier: GPL-3.0-or-later`. Third-party files keep their own licence; list them in `NOTICE.md`.
+
+## Changes and releases
+
+- Each change goes to `main` through a pull request. Keep one subject in each commit so that the history is easy to audit.
+- Add a line under "Unreleased" in `CHANGELOG.md` for each change that an application can see.
+- Classes, tokens, `data-*` attributes, the required markup, file paths and font family names are the public API. Removing or renaming one is a major release. Additions are minor releases. Visual fixes are patch releases.
+- To release, set `VERSION`, move the "Unreleased" lines under the new version, and push a tag `v<VERSION>`. The release workflow then attaches the zip and `SHA256SUMS` to a GitHub release.

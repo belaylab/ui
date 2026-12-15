@@ -1,0 +1,13 @@
+# Changelog
+
+All changes that an application can see are in this file. The version numbers follow Semantic Versioning. `AGENTS.md` gives the rules for each type of release.
+
+## Unreleased
+
+## 1.0.0
+
+The first release from this repository. The files are the same as Belay Lab UI 1.0.0 in the belay-lab repository, with these changes:
+
+- The licence is the GNU General Public License, version 3 or later.
+- Each source file has an SPDX licence identifier.
+- `NOTICE.md` lists the licences of the fonts and the icons.

@@ -1,6 +1,7 @@
 # Belay Lab UI CSS — rules for LLMs
 Light/dark CSS for broadcast device-control UIs, in the Belay Lab style. Prefix bl-, BEM (block__el--mod). [x] = optional modifier.
-Load: <meta name="color-scheme" content="light dark"> → js/prefs.js (classic script, in <head>) → fonts/belay.css (Belay Lab fonts) → css/bl.tokens.css → css/bl.css → page CSS. Optional js/guard.js at the end of <body>. Vendor css/ fonts/ icons/ js/ VERSION into one folder; fonts/belay.css loads faces from its own folder. prefs.js owns theme/density/scale and overwrites data-theme and data-density on <html>: pin them or load it, not both.
+Reference with live examples: https://belaylab.github.io/ui/ · Source: https://github.com/belaylab/ui (GPL-3.0-or-later).
+Load: <meta name="color-scheme" content="light dark"> → js/prefs.js (optional, classic script, in <head>) → fonts/belay.css (Belay Lab fonts) → css/bl.tokens.css → css/bl.css → page CSS. Optional js/guard.js at the end of <body>. Vendor css/ fonts/ icons/ js/ VERSION NOTICE.md into one folder; fonts/belay.css loads faces from its own folder. prefs.js owns theme/density/scale and overwrites data-theme and data-density on <html>: pin them or load it, not both.
 
 ## Rules
 - Never hard-code colour/size/radius/shadow; use var(--bl-*). New value → new token in bl.tokens.css.
