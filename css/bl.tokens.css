@@ -78,6 +78,11 @@
   --bl-hue-royal:            light-dark(#1d4ed8, #7ea2ff);  /* bluer than periwinkle, so override never reads as selection */
   --bl-hue-purple:           light-dark(#6d28b8, #c59bff);
   --bl-hue-teal:             light-dark(#0f766e, #2dd4bf);
+  /* Old names, kept so an application that reads them still resolves. Remove in 2.0. */
+  --bl-hue-amber:            var(--bl-hue-yellow);
+  --bl-hue-amber-hover:      var(--bl-hue-yellow-hover);
+  --bl-hue-amber-fill:       var(--bl-hue-yellow-fill);
+  --bl-hue-magenta:          light-dark(#b02a78, #d0559b);
   --bl-hue-orange:           light-dark(#c2410c, #e8673c);
   --bl-hue-grey:             light-dark(#454b54, #a9b0ba);
 
@@ -103,6 +108,7 @@
      the green. */
   --bl-confirm:          var(--bl-hue-green);  /* 7.69:1 dk · 6.04:1 lt */
   --bl-confirm-hover:    var(--bl-hue-green-hover);
+  --bl-status-ok-hover:  var(--bl-confirm-hover);  /* old name; remove in 2.0 */
   --bl-brand:            #45bdf0;       /* top-level navigation chrome only   */
   /* Routing state on a control surface. view = the destination being looked
      at or staged for change; the current source takes confirm. The idle
