@@ -6,6 +6,10 @@
   <meta name="color-scheme" content="light dark">
   <title>Belay Lab UI</title>
   <script src="js/prefs.js"></script>
+  <script>
+    // demo/phone.html frames this page with ?layout=phone; set before first paint.
+    if (new URLSearchParams(location.search).get("layout") === "phone") document.documentElement.dataset.blLayout = "phone";
+  </script>
   <link href="fonts/belay.css" rel="stylesheet">
   <link href="css/bl.tokens.css" rel="stylesheet">
   <link href="css/bl.css" rel="stylesheet">
@@ -16,7 +20,6 @@
     <span class="bl-toolbar__title"><img src="demo/img/belay-lab-logo-dark-bg.svg" alt="Belay Lab">UI</span>
     <div class="bl-toolbar__sep"></div>
     <nav class="bl-toolbar__group" aria-label="Demo apps">
-      <a class="bl-btn bl-btn--ghost bl-btn--sm" href="demo/router.html">Router</a>
       <a class="bl-btn bl-btn--ghost bl-btn--sm" href="demo/settings.html">Settings</a>
       <a class="bl-btn bl-btn--ghost bl-btn--sm" href="demo/log.html">Log</a>
       <a class="bl-btn bl-btn--ghost bl-btn--sm" href="demo/phone.html">Phone</a>
@@ -174,7 +177,7 @@
               <tr><td>text</td><td class="bl-num">5.98:1</td><td class="bl-num">9.91:1</td><td class="bl-num">4.5:1</td></tr>
               <tr><td>text-muted</td><td class="bl-num">5.72:1</td><td class="bl-num">6.39:1</td><td class="bl-num">4.5:1</td></tr>
               <tr><td>status-ok</td><td class="bl-num">7.69:1</td><td class="bl-num">6.04:1</td><td class="bl-num">4.5:1</td></tr>
-              <tr><td>status-warn / commit</td><td class="bl-num">7.93:1</td><td class="bl-num">7.21:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-warn / commit</td><td class="bl-num">8.89:1</td><td class="bl-num">4.64:1</td><td class="bl-num">4.5:1</td></tr>
               <tr><td>status-error</td><td class="bl-num">5.99:1</td><td class="bl-num">7.63:1</td><td class="bl-num">4.5:1</td></tr>
               <tr><td>accent</td><td class="bl-num">5.83:1</td><td class="bl-num">5.99:1</td><td class="bl-num">3:1 (focus ring)</td></tr>
               <tr><td>edge (control outline)</td><td class="bl-num">3.08:1</td><td class="bl-num">4.07:1</td><td class="bl-num">3:1</td></tr>
@@ -726,15 +729,30 @@
 
       <section class="demo-sec" id="states">
         <h2>Window states</h2>
-        <p>A border around the full window is the strongest signal. Thus only three states use it: changes that are not saved (<code>bl-state-commit</code>), a database with write protection (<code>bl-state-protect</code>) and a lost link (<code>bl-state-offline</code>, which pulses). Put the class on the outermost element.</p>
+        <p>A frame around the full window is the strongest signal. Put the class on the outermost element and also show the state in words. The frame is an inset outline, thus the content does not move when the frame comes on.</p>
+        <p>More than one state can be on at the same time. The frame shows the state with the highest priority. The list starts with the highest priority:</p>
+        <ol>
+          <li><code>bl-state-offline</code>: the link to the device is down. The frame pulses.</li>
+          <li><code>bl-state-fault</code>: the device reports a fault.</li>
+          <li><code>bl-state-protect</code>: the database has write protection.</li>
+          <li><code>bl-state-commit</code>: changes that are not saved.</li>
+          <li><code>bl-state-warn</code>: the device reports a warning.</li>
+          <li><code>bl-state-busy</code>: the device applies a change or does a synchronization.</li>
+          <li><code>bl-state-standby</code>: the device is in standby or maintenance.</li>
+        </ol>
+        <p>A solid frame shows a state of this session: the link, the lock or changes that are not saved. A dashed frame shows a state of the device.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-stack">
             <div class="bl-row bl-row--wrap" data-demo-only>
-              <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-commit" data-target="#state-box">Commit</button>
-              <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-protect" data-target="#state-box">Protect</button>
               <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-offline" data-target="#state-box">Offline</button>
+              <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-fault" data-target="#state-box">Fault</button>
+              <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-protect" data-target="#state-box">Protect</button>
+              <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-commit" data-target="#state-box">Commit</button>
+              <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-warn" data-target="#state-box">Warn</button>
+              <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-busy" data-target="#state-box">Busy</button>
+              <button class="bl-btn" aria-pressed="false" data-state-toggle="bl-state-standby" data-target="#state-box">Standby</button>
             </div>
-            <div id="state-box" class="bl-panel"><div class="bl-body">Toggle a state above and watch this frame.</div></div>
+            <div id="state-box" class="bl-panel"><div class="bl-body">Turn on two or more states: the frame shows the highest one.</div></div>
           </div>
         </div>
       </section>
@@ -833,7 +851,7 @@
             <label class="bl-form__label" for="v-1">Short</label><div class="bl-form__field"><input id="v-1" class="bl-input bl-input--valid bl-w-xs" value="ok"></div>
             <div class="bl-form__gap"></div>
             <label class="bl-form__label bl-form__label--indent" for="v-2">Dependent</label><div class="bl-form__field"><textarea id="v-2" class="bl-textarea bl-textarea--fixed bl-w-lg" rows="1">fixed size</textarea></div>
-            <label class="bl-form__label bl-form__label--after" for="v-3">After</label><div class="bl-form__field"><input id="v-3" class="bl-input bl-w-auto" value="auto width"></div>
+            <label class="bl-form__label" for="v-3">Auto</label><div class="bl-form__field"><input id="v-3" class="bl-input bl-w-auto" value="auto width"></div>
           </div>
           <div class="bl-form bl-form--label-lg" style="margin-top: var(--bl-space-5)">
             <label class="bl-form__label" for="v-4">A wider label column</label><div class="bl-form__field"><input id="v-4" class="bl-input bl-w-md"></div>
@@ -898,6 +916,7 @@
   </div>
 
   <script src="js/guard.js"></script>
+  <script src="js/number.js"></script>
   <script src="demo/demo.js"></script>
   <script>
     // The save-bar demo: ticking the box makes the page dirty.

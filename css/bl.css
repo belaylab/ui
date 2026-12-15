@@ -22,7 +22,7 @@
      16  Status
      17  Routing roles & signal identity
      18  Summary bar
-     19  Window state borders
+     19  Window state frames
      20  Utilities
      21  Tooltips
      22  Fields, sections & hints
@@ -537,7 +537,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--bl-text-on-accent);
 }
 
-.bl-btn--commit:hover { background-color: var(--bl-commit-hover); }
+.bl-btn--commit:hover { background-color: var(--bl-commit-hover); color: var(--bl-text-on-accent); }
 
 /* --- Ok: a positive terminal action ------------------------------------
    Done, Unlock, or Save once nothing is left unresolved. Commit means "there
@@ -548,7 +548,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--bl-text-on-accent);
 }
 
-.bl-btn--ok:hover { background-color: var(--bl-status-ok-hover); }
+.bl-btn--ok:hover { background-color: var(--bl-status-ok-hover); color: var(--bl-text-on-accent); }
 
 /* --- Danger: irreversible ---------------------------------------------- */
 .bl-btn--danger {
@@ -556,7 +556,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--bl-text-on-accent);
 }
 
-.bl-btn--danger:hover { background-color: var(--bl-danger-hover); }
+.bl-btn--danger:hover { background-color: var(--bl-danger-hover); color: var(--bl-text-on-accent); }
 
 /* --- Loading: waiting on the device ------------------------------------
    Keeps the button's width, hides its label and shows a spinner. Pair with
@@ -631,7 +631,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   margin: 0;
 }
 
-.bl-btn-group .bl-btn:first-child {
+.bl-btn-group .bl-btn:first-child,
+.bl-btn-group > .bl-btn-check:first-child + .bl-btn {
   border-bottom-left-radius: var(--bl-radius-control);
   border-top-left-radius: var(--bl-radius-control);
 }
@@ -855,50 +856,33 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 /* --- Number stepper ---------------------------------------------------
-   Native spinners are tiny and inconsistent across engines, so they are
-   hidden and replaced by a stacked pair drawn on the wrapper. */
+   js/number.js sets data-bl-stepper on <html> and steps the field when the
+   drawn pair is clicked. Without it the native spinner shows instead:
+   stretching an invisible native button over the glyphs steps the wrong
+   way in some engines. */
 .bl-number-wrap {
   display: inline-block;
   position: relative;
   width: 100%;
 }
 
-.bl-number-wrap .bl-input {
-  padding-right: var(--bl-space-8);
-  position: relative;
-}
+.bl-number-wrap .bl-input { position: relative; }
 
-.bl-number-wrap input[type="number"] {
+[data-bl-stepper] .bl-number-wrap .bl-input { padding-right: var(--bl-space-8); }
+
+[data-bl-stepper] .bl-number-wrap input[type="number"] {
   -moz-appearance: textfield;
+  appearance: textfield;
 }
 
-/* The native spin buttons stay live but invisible, laid over the drawn
-   glyphs, so clicks, hold-to-repeat and the wheel all keep working. */
-.bl-number-wrap input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.bl-number-wrap input::-webkit-inner-spin-button {
-  bottom: 0;
-  cursor: pointer;
-  height: auto;
-  margin: 0;
-  opacity: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 1.375rem;
-}
-
-/* Firefox cannot restyle its spinner: show the native one, not the glyphs. */
-@supports (-moz-appearance: none) {
-  .bl-number-wrap input[type="number"] { -moz-appearance: number-input; }
-  .bl-number-wrap::before,
-  .bl-number-wrap::after { display: none; }
-}
+[data-bl-stepper] .bl-number-wrap input::-webkit-outer-spin-button,
+[data-bl-stepper] .bl-number-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
 .bl-number-wrap::before,
 .bl-number-wrap::after {
   align-items: center;
   color: var(--bl-text-muted);
-  display: inline-flex;
+  display: none;
   font-size: var(--bl-text-2xs);
   justify-content: center;
   line-height: 1;
@@ -908,6 +892,16 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: 1.125rem;
   z-index: 1;
 }
+
+[data-bl-stepper] .bl-number-wrap::before,
+[data-bl-stepper] .bl-number-wrap::after { display: inline-flex; }
+
+.bl-number-wrap:has(:disabled)::before,
+.bl-number-wrap:has(:disabled)::after { color: var(--bl-text-disabled); }
+
+/* A read-only value is text, so it gets no stepper. */
+.bl-number-wrap:has([readonly])::before,
+.bl-number-wrap:has([readonly])::after { display: none; }
 
 /* Each glyph fills half the field, clear of the rounded corners. */
 .bl-number-wrap::after {
@@ -1117,7 +1111,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-form {
   display: grid;
   gap: var(--bl-space-1) var(--bl-space-3);
-  grid-template-columns: var(--bl-label-w, 7.5rem) minmax(0, 1fr);
+  /* Grows past the label width for a long label, so every field in the
+     form still starts on one line instead of the label spilling left. */
+  grid-template-columns: minmax(var(--bl-label-w, 7.5rem), max-content) minmax(0, 1fr);
   align-items: center;
 }
 
@@ -1129,11 +1125,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   display: flex;
   align-items: center;
   text-align: right;
-}
-
-.bl-form__label--after {
-  justify-self: start;
-  text-align: left;
 }
 
 .bl-form__field {
@@ -1151,12 +1142,13 @@ textarea::-webkit-scrollbar-thumb:hover {
 /* Vertical breathing room between logical groups of rows. */
 .bl-form__gap { grid-column: 1 / -1; height: var(--bl-space-7); }
 
-/* Wider label column variants. */
+/* Label column widths. */
 .bl-form--label-sm  { --bl-label-w: 5rem; }
 .bl-form--label-lg  { --bl-label-w: 11.25rem; }
 
-/* Indent for dependent rows ("only applies when the box above is ticked"). */
-.bl-form__label--indent { padding-left: var(--bl-space-9); }
+/* A dependent row ("only applies when the box above is ticked"). Labels are
+   right-aligned, so the field steps in; padding on the label would not show. */
+.bl-form__label--indent + .bl-form__field { padding-left: var(--bl-space-7); }
 
 .bl-fieldset {
   border-radius: var(--bl-radius-panel);
@@ -1571,6 +1563,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   border-spacing: 0;
   color: var(--bl-text);
   font-size: var(--bl-text-sm);
+  /* The sticky header's z-index must only beat its own rows, never a
+     sticky page toolbar the table scrolls under. */
+  isolation: isolate;
   width: 100%;
 }
 
@@ -1906,40 +1901,44 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-summary [data-interactive] { pointer-events: auto; }
 
 
-/* 19  WINDOW STATE BORDERS ================================================ */
+/* 19  WINDOW STATE FRAMES ================================================= */
 
-/* A whole-window border is the loudest signal the system has. Two uses only:
-   unsaved changes exist, and the database is write-protected. Because it
-   frames everything, it is still visible when the operator is heads-down in
-   a submenu three panes deep. */
-.bl-state-commit {
-  border: var(--bl-state-border-w) solid var(--bl-commit);
+/* A whole-window frame is the loudest signal the system has, so it is still
+   seen when the operator is heads-down three panes deep. Solid frames are
+   about this session (link, lock, unsaved edits); dashed ones report device
+   state. Words in a bl-banner or bl-conn carry the meaning.
+
+   An inset outline, not a border: toggling a state must not move content.
+   Rules run lowest priority first, so with several classes on one element
+   the most urgent frame wins. Keep this order in step with the README. */
+:is(.bl-state-standby, .bl-state-busy, .bl-state-warn, .bl-state-commit,
+    .bl-state-protect, .bl-state-fault, .bl-state-offline) {
+  --bl-state-inset: var(--bl-state-border-w);
+  outline: var(--bl-state-border-w) solid;
+  outline-offset: calc(-1 * var(--bl-state-border-w));
   position: relative;
   z-index: 0;
 }
 
-.bl-state-protect {
-  border: var(--bl-state-border-w) solid var(--bl-protect);
-  position: relative;
-  z-index: 0;
-}
+.bl-state-standby { outline-color: var(--bl-status-idle);  outline-style: dashed; }
+.bl-state-busy    { outline-color: var(--bl-status-info);  outline-style: dashed; }
+.bl-state-warn    { outline-color: var(--bl-status-warn);  outline-style: dashed; }
+.bl-state-commit  { outline-color: var(--bl-commit);       outline-style: solid; }
+.bl-state-protect { outline-color: var(--bl-protect);      outline-style: solid; }
+.bl-state-fault   { outline-color: var(--bl-status-error); outline-style: dashed; }
 
-/* The link to the device is down. Same frame as the other states, pulsing so
-   it cannot be missed from across a room. It goes steady under reduced
-   motion; a bl-conn or bl-banner carries the meaning in words. */
+/* The link to the device is down: nothing else on screen can be trusted, so
+   it outranks every other state and pulses to be seen across a room. It
+   goes steady under reduced motion. */
 .bl-state-offline {
   animation: bl-offline 1.6s ease-in-out infinite;
-  border: var(--bl-state-border-w) solid var(--bl-status-error);
-  position: relative;
-  z-index: 0;
+  outline-color: var(--bl-status-error);
+  outline-style: solid;
 }
 
 @keyframes bl-offline {
-  50% { border-color: color-mix(in srgb, var(--bl-status-error) 35%, transparent); }
+  50% { outline-color: color-mix(in srgb, var(--bl-status-error) 35%, transparent); }
 }
-
-/* Pages read this to keep fixed children clear of the frame. */
-.bl-state-commit, .bl-state-protect, .bl-state-offline { --bl-state-inset: var(--bl-state-border-w); }
 
 
 /* 20  UTILITIES =========================================================== */
@@ -2626,10 +2625,12 @@ textarea::-webkit-scrollbar-thumb:hover {
   outline-offset: 2px;
 }
 
-/* Countdown: drains over the armed window. Reduced motion keeps it full. */
+/* Countdown: drains over the armed window. Reduced motion keeps it full.
+   Drawn in the label colour: a red bar vanishes on a danger fill, and the
+   red outline already says "armed". */
 [data-guard-bar] {
   animation: bl-guard-drain var(--bl-guard-window) linear forwards;
-  background: var(--bl-status-error);
+  background: currentColor;
   bottom: 0;
   height: 3px;
   left: 0;

@@ -22,7 +22,7 @@ Success means an app built only from Belay Lab UI classes and page layout CSS is
 
 ## Positioning
 
-Belay Lab UI encodes routing-domain meaning in its classes: source, destination and tieline crosspoints, locked and protected routes, 16 signal-level colours, role bars, and window-state borders for commit, protect and offline. It separates "unsaved user edits" (commit) from "device or system state" (warn) even though they share a colour. A general-purpose CSS kit has none of these.
+Belay Lab UI encodes routing-domain meaning in its classes: source, destination and tieline crosspoints, locked and protected routes, 16 signal-level colours, role bars, and window-state frames, ranked by priority, for a lost link, device faults and warnings, a write-protected database, unsaved edits, busy and standby. It separates "unsaved user edits" (commit) from "device or system state" (warn) even though they share a colour. A general-purpose CSS kit has none of these.
 
 ## Operating Context
 

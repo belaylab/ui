@@ -67,9 +67,9 @@
      ---------------------------------------------------------------------- */
   --bl-hue-periwinkle:       light-dark(#075478, #45bdf0);
   --bl-hue-periwinkle-hover: light-dark(#05405c, #7dd1f5);
-  --bl-hue-amber:            light-dark(#6a4400, #f2b134);
-  --bl-hue-amber-hover:      light-dark(#553600, #f6c55f);
-  --bl-hue-amber-fill:       light-dark(#b87a00, #f2b134);  /* fills only; text uses -amber */
+  --bl-hue-amber:            light-dark(#8a6100, #f5c031);
+  --bl-hue-amber-hover:      light-dark(#6f4e00, #f9d465);
+  --bl-hue-amber-fill:       light-dark(#b88900, #f5c031);  /* fills only; text uses -amber */
   --bl-hue-red:              light-dark(#8c1d18, #ff7b7f);
   --bl-hue-red-hover:        light-dark(#701712, #ff9a9d);
   --bl-hue-green:            light-dark(#11643b, #5ccf8f);
@@ -93,8 +93,8 @@
   --bl-accent-subtab:    color-mix(in srgb, var(--bl-accent) 7%, transparent);
 
   --bl-danger-hover:     var(--bl-hue-red-hover);
-  --bl-commit:           var(--bl-hue-amber);        /* unsaved work, amber · 9.31:1 dk · 5.00:1 lt */
-  --bl-commit-hover:     var(--bl-hue-amber-hover);  /* 9.33:1 dk · 9.19:1 lt */
+  --bl-commit:           var(--bl-hue-amber);        /* unsaved work, amber · 8.89:1 dk · 4.64:1 lt */
+  --bl-commit-hover:     var(--bl-hue-amber-hover);  /* 10.44:1 dk · 6.36:1 lt */
   --bl-protect:          var(--bl-hue-magenta);      /* write-protected / locked — magenta */
   --bl-brand:            #45bdf0;       /* top-level navigation chrome only   */
   /* Routing state on a control surface. view = the destination being looked
@@ -111,7 +111,7 @@
      ---------------------------------------------------------------------- */
   --bl-status-ok:        var(--bl-hue-green);  /* 7.69:1 dk · 6.04:1 lt */
   --bl-status-ok-hover:  var(--bl-hue-green-hover);  /* bl-btn--ok hover fill */
-  --bl-status-warn:      var(--bl-hue-amber);  /* 7.93:1 dk · 7.21:1 lt */
+  --bl-status-warn:      var(--bl-hue-amber);  /* 8.89:1 dk · 4.64:1 lt */
   --bl-status-error:     var(--bl-hue-red);  /* 5.99:1 dk · 7.63:1 lt */
   --bl-status-info:      var(--bl-hue-blue);  /* 6.99:1 dk · 6.90:1 lt */
   --bl-status-idle:      var(--bl-hue-grey);  /* 6.85:1 dk · 7.36:1 lt */

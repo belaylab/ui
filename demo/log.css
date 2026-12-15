@@ -1,0 +1,29 @@
+/* Layout for the log demo page only. Components come from bl.css. */
+
+.app-log__main { overflow-y: auto; }
+.log-top { display: flex; flex-direction: column; gap: var(--bl-space-6); padding: var(--bl-space-5); }
+.log-line { align-items: center; display: flex; flex-wrap: wrap; gap: var(--bl-space-4); }
+.log-line > .bl-label { margin-right: var(--bl-space-2); }
+.log-spacer { flex: 1 1 auto; }
+.log-when { align-items: center; display: inline-flex; gap: var(--bl-space-3); }
+.log-chips { align-items: center; border: 0; display: flex; flex-wrap: wrap; gap: var(--bl-space-3); margin: 0; min-width: 0; padding: 0; }
+
+.log-ups { display: flex; flex-direction: column; gap: var(--bl-space-5); }
+.log-up { display: flex; flex-direction: column; gap: var(--bl-space-3); }
+.log-up__head { align-items: baseline; display: flex; flex-wrap: wrap; gap: var(--bl-space-2) var(--bl-space-5); }
+.log-bars { display: flex; flex-wrap: wrap; gap: var(--bl-space-2); }
+.log-bars .bl-dot { padding: 0; }
+/* A picked bar needs a mark besides colour; accent is the system's selection colour. */
+.log-bars .bl-dot[aria-pressed="true"] { outline: 2px solid var(--bl-accent); outline-offset: 2px; }
+.log-legend { align-items: center; display: flex; flex-wrap: wrap; gap: var(--bl-space-5); }
+
+.log-grid { flex: 1 0 auto; min-height: 22rem; }
+.log-grid .bl-grid-body > .bl-table { min-width: 56rem; }
+.log-grid th[aria-sort] { white-space: nowrap; }
+.log-grid td { vertical-align: top; }
+.log-msg { overflow-wrap: anywhere; }
+.log-foot { align-items: center; display: flex; flex-wrap: wrap; gap: var(--bl-space-4); }
+.log-banners { display: flex; flex-direction: column; }
+.log-banners .bl-banner { position: static; }
+.log-fields { display: flex; flex-direction: column; gap: var(--bl-space-2); margin: 0; padding: 0; list-style: none; }
+.log-hex { overflow-wrap: anywhere; }

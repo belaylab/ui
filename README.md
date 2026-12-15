@@ -4,7 +4,7 @@ DISCLOSURE: This was written by an LLM.
 
 Belay Lab UI is a CSS design system for broadcast signal-routing and device-control applications. It has dark and light themes. It contains no framework and has no build step.
 
-Reference site: <https://belaylab.github.io/ui/>. The reference site shows each component, its markup and four example applications.
+Reference site: <https://belaylab.github.io/ui/>. The reference site shows each component, its markup, two example applications and a phone-size view of the reference site.
 
 ## Contents
 
@@ -16,6 +16,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 | `icons/lucide.svg` | The Lucide icon sprite, version 0.460.0. |
 | `js/prefs.js` | Optional. Keeps the theme, density and scale that the operator selects. |
 | `js/guard.js` | Optional. Makes a `data-guard` button operate on the second press only. |
+| `js/number.js` | Optional. Makes the up and down buttons on a `bl-number-wrap` field operate. Without it, the browser shows its own buttons. |
 | `llms.txt` | Rules and a class list for AI coding agents. |
 | `VERSION` | The release number. |
 | `index.html`, `demo/` | The reference site. Do not copy these into your application. |
@@ -63,6 +64,7 @@ Do not change the copied files. To change a value, set the token again in the CS
     </div>
   </main>
   <script src="vendor/belay-ui/js/guard.js"></script>
+  <script src="vendor/belay-ui/js/number.js"></script>
 </body>
 </html>
 ```
@@ -112,6 +114,24 @@ Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 120, or a later version. T
 - **Corners come from tokens.** Controls have 8px corners and panels have 10px corners. Only menus, dialogs and toasts have a shadow.
 - **Icons come from the sprite.** Use only the icon names in `icons/lucide.svg`. Always set `viewBox="0 0 24 24"`.
 - **Class names start with `bl-`.** The names use the BEM pattern, for example `bl-btn--commit` and `bl-form__label`.
+
+## Window states
+
+A window state puts a frame around the full window. Use it for a state that the operator must see when they work in a submenu. Put the class on the outermost element. Also show the state in words, for example in a `bl-banner` or a `bl-conn`. The frame is an inset outline, thus the content does not move when the frame comes on.
+
+More than one state can be on at the same time. The frame shows the state with the highest priority:
+
+| Priority | Class | Frame | Meaning |
+| --- | --- | --- | --- |
+| 1 | `bl-state-offline` | Red, solid, pulses | The link to the device is down. Do not trust the data on the screen. |
+| 2 | `bl-state-fault` | Red, dashed | The device reports a fault. |
+| 3 | `bl-state-protect` | Magenta, solid | The database has write protection. The operator cannot apply changes. |
+| 4 | `bl-state-commit` | Amber, solid | This session has changes that are not saved. |
+| 5 | `bl-state-warn` | Amber, dashed | The device reports a warning. |
+| 6 | `bl-state-busy` | Blue, dashed | The device applies a change or does a synchronization. |
+| 7 | `bl-state-standby` | Grey, dashed | The device is in standby or maintenance. |
+
+A solid frame shows a state of this session: the link, the lock or changes that are not saved. A dashed frame shows a state of the device.
 
 ## Accessibility
 

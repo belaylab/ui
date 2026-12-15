@@ -1,7 +1,7 @@
 # Belay Lab UI CSS — rules for LLMs
 Light/dark CSS for broadcast device-control UIs, in the Belay Lab style. Prefix bl-, BEM (block__el--mod). [x] = optional modifier.
 Reference with live examples: https://belaylab.github.io/ui/ · Source: https://github.com/belaylab/ui (GPL-3.0-or-later).
-Load: <meta name="color-scheme" content="light dark"> → js/prefs.js (optional, classic script, in <head>) → fonts/belay.css (Belay Lab fonts) → css/bl.tokens.css → css/bl.css → page CSS. Optional js/guard.js at the end of <body>. Vendor css/ fonts/ icons/ js/ VERSION NOTICE.md into one folder; fonts/belay.css loads faces from its own folder. prefs.js owns theme/density/scale and overwrites data-theme and data-density on <html>: pin them or load it, not both.
+Load: <meta name="color-scheme" content="light dark"> → js/prefs.js (optional, classic script, in <head>) → fonts/belay.css (Belay Lab fonts) → css/bl.tokens.css → css/bl.css → page CSS. Optional js/guard.js and js/number.js at the end of <body>. Vendor css/ fonts/ icons/ js/ VERSION NOTICE.md into one folder; fonts/belay.css loads faces from its own folder. prefs.js owns theme/density/scale and overwrites data-theme and data-density on <html>: pin them or load it, not both.
 
 ## Rules
 - Never hard-code colour/size/radius/shadow; use var(--bl-*). New value → new token in bl.tokens.css.
@@ -36,7 +36,7 @@ Button: bl-btn + --outline (cancel) --ghost (no plate) --icon (square; ghost+ico
 Chip: bl-chip[--selected|--static] + bl-chip__remove; bl-chip-input = contenteditable container.
 Inputs: bl-input[--invalid] (native invalid shows after editing, via :user-invalid), bl-textarea[--fixed], bl-range. Widths bl-w-xs|sm|md|lg|xl|auto. Required wrappers:
   <span class="bl-select-wrap"><select class="bl-select"></span>
-  <span class="bl-number-wrap"><input type=number class="bl-input"></span>
+  <span class="bl-number-wrap"><input type=number class="bl-input"></span>  (js/number.js makes the drawn stepper clickable)
   bl-input-group > bl-input + bl-input-group__addon
 Check/radio: <label class="bl-check"><input type=checkbox|radio class="bl-check__input"><span class="bl-check__label">Text</span></label>
 Switch: identical but <input type=checkbox role=switch class="bl-switch__input">.
@@ -61,7 +61,7 @@ Status: <span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden=true
 Reduced motion: pulse stops; spinners keep turning. Text must carry meaning.
 Routing: bl-btn bl-xpt bl-xpt--source|dest|tieline [+--locked|--protected]. bl-level bl-level--video|01…16 swatch.
 Summary: bl-summary > bl-summary__item > __key + __val; clickable child needs data-interactive.
-Window state, on outermost element, only for these states: bl-state-commit (unsaved), bl-state-protect (locked DB), bl-state-offline (link to device lost; pulses).
+Window state, on the outermost element, in priority order (several may be on; the highest shows): bl-state-offline (link lost; pulses) > bl-state-fault (device fault) > bl-state-protect (locked DB) > bl-state-commit (unsaved edits) > bl-state-warn (device warning) > bl-state-busy (applying/syncing) > bl-state-standby (standby/maintenance). Solid = this session, dashed = device state. Inset outline: no layout shift. Always say it in words too.
 Icons: Lucide sprite at icons/lucide.svg. Never write path data. Use only ids that exist (check: grep 'id="name"' icons/lucide.svg):
   <svg class="bl-icon" viewBox="0 0 24 24" aria-hidden=true><use href="icons/lucide.svg#name"/></svg>
   viewBox is required (symbols have none). CSS sets 18px, 1.6 stroke, currentColor. [--sm|--lg|--filled|--ok|--warn|--error|--info]. External <use> needs http(s), not file://.
