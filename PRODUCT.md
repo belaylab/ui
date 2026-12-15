@@ -37,7 +37,7 @@ Belay Lab UI encodes routing-domain meaning in its classes: source, destination 
 - Plain files only: `css/bl.tokens.css` and `css/bl.css`. No package manager, build step, tests or linter.
 - Tokens hold every value. Components read only semantic tokens. Colours use `light-dark()`, so themes switch on `color-scheme`. Needs Chrome 123+, Safari 17.5+ or Firefox 120+ (121+ for `:has()` label dimming).
 - Sizes are rem, except hairlines and the default scrollbar, which stay px.
-- One accent colour for selection and focus. Exactly five status states: ok, warn, error, info, idle. Corners come from radius tokens (8px controls, 10px panels and overlays, pill chips, 4px marks). Controls have a hard 1px rim; only overlays get a drop shadow. Focus outlines stay.
+- One accent colour for selection and focus. Exactly six status states: ok (grey), warn (yellow), error (red), info, override (blue), idle (no data, purple). Corners come from radius tokens (8px controls, 10px panels and overlays, pill chips, 4px marks). Controls have a hard 1px rim; only overlays get a drop shadow. Focus outlines stay.
 - Icons come only from the bundled Lucide v0.460.0 sprite. Type is self-hosted Atkinson Hyperlegible Next and Mono, with Inter for headings, all in `fonts/`.
 - Keyboard behaviour for tabs, menus and dialogs (arrow keys, focus trapping) is the consuming app's job, not Belay Lab UI's.
 - `llms.txt` must stay in sync with classes and tokens, because agents build from it.

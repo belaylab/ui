@@ -10,13 +10,13 @@ Load: <meta name="color-scheme" content="light dark"> → js/prefs.js (optional,
 - Density: data-density="1|2|3" on <html> or a region (2 default; 1 grids/logs, 3 reading). Scale: html font-size 100/115/130/150%. <span data-bl-prefs></span> in a toolbar mounts saved theme/density/scale controls.
 - Guarded action: data-guard="<what it does>" (cut-corner mark). Load js/guard.js for arm-then-fire (2nd press within --bl-guard-window). data-agent-confirm is an alias; data-agent-secret = agent may fill, never read; data-agent-hidden = hidden from agents.
 - One accent (--bl-accent) = selection/focus only.
-- Status = ok|warn|error|info|idle only, always with text, never colour alone.
+- Status = ok|warn|error|info|override|idle only, always with text, never colour alone. Dark cockpit: ok (good) grey, warn yellow, error (fault) red, override blue, idle (no data) purple. Green is --bl-confirm (bl-btn--ok, bl-field--ok, current source), not a status.
 - --bl-commit and --bl-status-warn share a colour but not a meaning: commit = unsaved user edits (bl-btn--commit for Apply/Save); warn = device/system state.
 - bl-btn--danger = irreversible only. Switch = instant effect; needs Apply → checkbox.
 - Theme follows OS; force with <html data-theme="dark|light">. Never style per theme (tokens use light-dark()).
 - Sizes are rem. Scale the whole UI with html{font-size:125%}; never use zoom, never both. Hairlines (border-w, rims, bars, default scrollbar) stay px; bl-scroll--lg is rem. @media rem follows the browser's initial size, not html's.
 - Read --bl-* semantic tokens only; --bl-hue-* are primitives the semantic ones point at. Numbers use --bl-font-num (default mono; an app wanting Sans digits sets only --bl-font-num: var(--bl-font)).
-- bl-btn--commit (amber) = unsaved edits exist and this applies them. bl-btn--ok (green) = a positive finish: Done, Unlock. Not both for one action.
+- bl-btn--commit (yellow, same hue as warn) = unsaved edits exist and this applies them. bl-btn--ok (green) = a positive finish: Done, Unlock. Not both for one action.
 - bl-w-* widths go on the wrapper (select-wrap, number-wrap, input-group), not the inner control.
 - Tooltip text is decoration: a focusable trigger needs its own name or aria-describedby. Toast stack aria-live=polite; error toast role=alert.
 
@@ -43,7 +43,7 @@ Switch: identical but <input type=checkbox role=switch class="bl-switch__input">
 Form: bl-form[--label-sm|--label-lg] > pairs of bl-form__label + bl-form__field; bl-form__full spans both; bl-form__gap spacer; bl-form__label--indent dependent row. bl-fieldset + legend.
 Tabs: bl-tabs[--sub|--vertical] > bl-tab (aria-selected or .active); bl-tabpanel.active shows.
 Menu: bl-menu[--scroll] > bl-menu__item (.active/aria-current) + __hint __divider __section __label; submenu bl-menu__sub[--left] inside li (opens on hover or keyboard focus).
-Modal: bl-modal-backdrop; bl-modal[--xs|sm|md|lg|fit|resize] > bl-modal__header[--info|warn|error|ok] (>bl-modal__title) + bl-modal__body[--flush] + bl-modal__footer. Footer: cancel left, confirm right; [--end] all right, single-action. bl-modal-demo = docs only.
+Modal: bl-modal-backdrop; bl-modal[--xs|sm|md|lg|fit|resize] > bl-modal__header[--info|warn|error|ok|override] (>bl-modal__title) + bl-modal__body[--flush] + bl-modal__footer. Footer: cancel left, confirm right; [--end] all right, single-action. bl-modal-demo = docs only.
 Drawer: bl-drawer[--right|--wide] + --open; > bl-drawer__body.
 Progress: bl-progress[--indeterminate] > bl-progress__bar[--ok|warn|error], width inline. bl-spinner[--sm|--lg].
 Empty-pane loader: <div class="bl-loading"><span class="bl-spinner bl-spinner--lg" role=status aria-label="Loading"></span>Loading sources…</div>
@@ -51,25 +51,25 @@ Table: bl-table[--compact|--numeric]; selected tr aria-selected=true or .bl-sele
 Fields (stacked form): bl-fields > bl-field (label | bl-field__label, control, bl-hint); bl-field--error|ok colours rim + hint (hint words carry meaning); bl-input--valid. bl-section > bl-section__title (or fieldset > legend). bl-label = muted uppercase caption. Labels dim when their control is :disabled (needs :has(), Firefox 121+). Use bl-form for dense one-line rows, bl-fields for settings pages/narrow panes (--bl-field-min-w).
 Savebar: bl-savebar > bl-savebar__row (sticky bottom, status text left, buttons right).
 Tooltip: data-bl-tip="text" on a button/wrapper (not <input>), shows on hover+focus (not after a tap on touch screens); bl-tip--top|start|end on the trigger. bl-tip = script-placed tip for truncated text (position:fixed, you set left/top).
-Toast: bl-toast-stack[aria-live=polite] > bl-toast[--ok|warn|error|info] > __icon __body(__title __msg) __close(bl-btn bl-btn--ghost bl-btn--icon bl-btn--sm). bl-enter = arrival animation (zero under reduced motion).
-Banner: bl-banner[--ok|warn|error|info] full-width strip. Conn chip: bl-conn[--ok|warn|error] with a bl-dot + words. Offline: bl-state-offline on the outermost element (pulses; steady under reduced motion).
+Toast: bl-toast-stack[aria-live=polite] > bl-toast[--ok|warn|error|info|override] > __icon __body(__title __msg) __close(bl-btn bl-btn--ghost bl-btn--icon bl-btn--sm). bl-enter = arrival animation (zero under reduced motion).
+Banner: bl-banner[--ok|warn|error|info|override] full-width strip. Conn chip: bl-conn[--ok|warn|error] with a bl-dot + words. Offline: bl-state-offline on the outermost element (pulses; steady under reduced motion).
 Role bar: bl-rolebar--source|dest|tieline|error (left bar, --bl-rolebar-w).
 KV: dl.bl-kv[--inline] > div.bl-kv__item > dt.bl-kv__key + dd.bl-kv__val. Empty: bl-empty > __title __msg __actions (+icon). Skeleton: bl-skeleton--text|heading|row, region aria-busy=true.
 Breadcrumbs: nav > ol.bl-breadcrumbs, last li aria-current=page. Pagination: nav > ul.bl-pagination of bl-btn bl-btn--sm; aria-current=page; bl-pagination__gap.
 Phone: <html data-bl-layout="phone"> drops the page min-width and reflows split/form/modal. Touch (pointer:coarse) fields are >=16px via --bl-field-text-min (= --bl-touch-text, px on purpose).
-Status: <span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden=true></span>Text</span>. bl-dot--pulse = unacked alarm. bl-badge--ok|warn|error|info. bl-alert--ok|warn|error > bl-alert__title.
+Status: <span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden=true></span>Text</span>. bl-dot--pulse = unacked alarm. bl-dot--ok|warn|error|info|override|idle. bl-badge--ok|warn|error|info|override|idle (plain bl-badge is neutral). bl-alert--ok|warn|error|override > bl-alert__title.
 Reduced motion: pulse stops; spinners keep turning. Text must carry meaning.
 Routing: bl-btn bl-xpt bl-xpt--source|dest|tieline [+--locked|--protected]. bl-level bl-level--video|01…16 swatch.
 Summary: bl-summary > bl-summary__item > __key + __val; clickable child needs data-interactive.
 Window state, on the outermost element, in priority order (several may be on; the highest shows): bl-state-offline (link lost; pulses) > bl-state-fault (device fault) > bl-state-protect (locked DB) > bl-state-commit (unsaved edits) > bl-state-warn (device warning) > bl-state-busy (applying/syncing) > bl-state-standby (standby/maintenance). Solid = this session, dashed = device state. Inset outline: no layout shift. Always say it in words too.
 Icons: Lucide sprite at icons/lucide.svg. Never write path data. Use only ids that exist (check: grep 'id="name"' icons/lucide.svg):
   <svg class="bl-icon" viewBox="0 0 24 24" aria-hidden=true><use href="icons/lucide.svg#name"/></svg>
-  viewBox is required (symbols have none). CSS sets 18px, 1.6 stroke, currentColor. [--sm|--lg|--filled|--ok|--warn|--error|--info]. External <use> needs http(s), not file://.
+  viewBox is required (symbols have none). CSS sets 18px, 1.6 stroke, currentColor. [--sm|--lg|--filled|--ok|--warn|--error|--info|--override]. External <use> needs http(s), not file://.
 Utils: bl-row[--tight|--wrap] bl-col bl-grow bl-push bl-text-strong|muted|disabled|num|mono bl-num bl-truncate bl-clamp-2|3 bl-sr-only bl-code (also bare code, kbd).
 Theme crossfade: wrap the data-theme change in document.startViewTransition(); fallback: add bl-theme-transition to <html>, set data-theme, remove after --bl-motion-theme.
 
 ## Tokens (--bl-*)
-hue-* (primitives; don't read directly) · surface-sunken|base|raised|overlay|high|control|hover · edge-hard|edge|edge-soft|edge-light · accent[-hover|-muted|-wash] · commit · protect · view[-idle]|current-idle (routing state: viewed/staged destination, muted idle tints) · status-ok[-hover]|warn|error|info|idle · status-warn-fill · source|dest|tieline[-hover] · signal-video|01–16 · text[-strong|-muted|-disabled|-on-accent] · font-num · text-2xs|xs|sm(13px)|md|lg|xl (rem) · weight-normal|medium|bold · space-1…10 = 2,4,6,8,12,14,16,20,24,32px · control-h(30)[-sm|-lg] · rolebar-w · page-min-w · touch-text(16px) · target-min(24px, least button width) · field-text-min · scroll-w|inset|thumb|thumb-hover|thumb-min|track|w-lg|inset-lg · row-h · toolbar-h · shadow-overlay (rim + 6px block; block is lifted grey in dark) · radius-control|input(8px) · radius-panel|overlay(10px) · radius-chip|pill(99px) · radius-mark(4px) · motion-fast|normal|drawer|theme|enter · z-sticky|summary|drawer|scrim|modal|dropdown|tooltip|toast
+hue-* (primitives; don't read directly) · surface-sunken|base|raised|overlay|high|control|hover · edge-hard|edge|edge-soft|edge-light · accent[-hover|-muted|-wash] · commit · confirm[-hover] · protect · view[-idle]|current-idle (routing state: viewed/staged destination, muted idle tints) · status-ok|warn|error|info|override|idle · status-warn-fill · source|dest|tieline[-hover] · signal-video|01–16 · text[-strong|-muted|-disabled|-on-accent] · font-num · text-2xs|xs|sm(13px)|md|lg|xl (rem) · weight-normal|medium|bold · space-1…10 = 2,4,6,8,12,14,16,20,24,32px · control-h(30)[-sm|-lg] · rolebar-w · page-min-w · touch-text(16px) · target-min(24px, least button width) · field-text-min · scroll-w|inset|thumb|thumb-hover|thumb-min|track|w-lg|inset-lg · row-h · toolbar-h · shadow-overlay (rim + 6px block; block is lifted grey in dark) · radius-control|input(8px) · radius-panel|overlay(10px) · radius-chip|pill(99px) · radius-mark(4px) · motion-fast|normal|drawer|theme|enter · z-sticky|summary|drawer|scrim|modal|dropdown|tooltip|toast
 
 ## Example
 <div class="bl-panel"><div class="bl-header">Output</div><div class="bl-body"><div class="bl-form">

@@ -215,10 +215,10 @@ const ROLES = ["source", "dest", "tieline"].flatMap((r) => [`--bl-${r}`, `--bl-$
 // Status and accent text sits on resting surfaces, buttons included; the
 // hover step is only for text and icons that are already neutral.
 const RESTING = SURFACES.filter((s) => s !== "--bl-surface-hover");
-const STATUS_TEXT = ["ok", "warn", "error", "info", "idle"].map((s) => `--bl-status-${s}`);
-const ACCENT_TEXT = ["--bl-accent", "--bl-accent-hover", "--bl-commit", "--bl-commit-hover"];
+const STATUS_TEXT = ["ok", "warn", "error", "info", "override", "idle"].map((s) => `--bl-status-${s}`);
+const ACCENT_TEXT = ["--bl-accent", "--bl-accent-hover", "--bl-commit", "--bl-commit-hover", "--bl-confirm"];
 const ON_ACCENT = ["--bl-accent", "--bl-accent-hover", "--bl-commit", "--bl-commit-hover",
-  "--bl-status-error", "--bl-danger-hover", "--bl-status-ok", "--bl-status-ok-hover", "--bl-view"]
+  "--bl-status-error", "--bl-danger-hover", "--bl-confirm", "--bl-confirm-hover", "--bl-view"]
   .filter((t) => raw[t] !== undefined);
 
 // [label, foreground tokens, background tokens, minimum ratio]

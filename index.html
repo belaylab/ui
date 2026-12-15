@@ -117,8 +117,8 @@
         <p id="reduced-note" class="bl-note bl-note--warn" hidden>Reduced motion is on. Pulses stop. Spinners turn slowly.</p>
         <dl class="demo-rules">
           <dt>One accent</dt><dd>Blue shows selection and focus only.</dd>
-          <dt>Five states</dt><dd>Ok, warn, error, info and idle. Always show a state with text or an icon, not with colour only.</dd>
-          <dt>Amber is unsaved</dt><dd><code>bl-btn--commit</code> and <code>bl-state-commit</code> show changes that are not saved. Green <code>bl-btn--ok</code> completes a task.</dd>
+          <dt>Dark cockpit</dt><dd>Good is grey. Only states that need the operator have a colour: warn is yellow, error is red, override is blue and no data is purple. Always show a state with text or an icon, not with colour only.</dd>
+          <dt>Yellow is unsaved</dt><dd><code>bl-btn--commit</code> and <code>bl-state-commit</code> show changes that are not saved. Green <code>bl-btn--ok</code> confirms and completes a task.</dd>
           <dt>Tokens only</dt><dd>Components use tokens for each colour, size and radius. Page CSS is for layout only.</dd>
         </dl>
       </section>
@@ -149,10 +149,12 @@
           <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-view)"></div><div class="demo-swatch__name">view</div></div>
           <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-view-idle)"></div><div class="demo-swatch__name">view-idle</div></div>
           <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-current-idle)"></div><div class="demo-swatch__name">current-idle</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-confirm)"></div><div class="demo-swatch__name">confirm</div></div>
           <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-status-ok)"></div><div class="demo-swatch__name">status-ok</div></div>
           <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-status-warn)"></div><div class="demo-swatch__name">status-warn</div></div>
           <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-status-error)"></div><div class="demo-swatch__name">status-error</div></div>
           <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-status-info)"></div><div class="demo-swatch__name">status-info</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-status-override)"></div><div class="demo-swatch__name">status-override</div></div>
           <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--bl-status-idle)"></div><div class="demo-swatch__name">status-idle</div></div>
         </div></div>
 
@@ -176,9 +178,14 @@
             <tbody>
               <tr><td>text</td><td class="bl-num">5.98:1</td><td class="bl-num">9.91:1</td><td class="bl-num">4.5:1</td></tr>
               <tr><td>text-muted</td><td class="bl-num">5.72:1</td><td class="bl-num">6.39:1</td><td class="bl-num">4.5:1</td></tr>
-              <tr><td>status-ok</td><td class="bl-num">7.69:1</td><td class="bl-num">6.04:1</td><td class="bl-num">4.5:1</td></tr>
-              <tr><td>status-warn / commit</td><td class="bl-num">8.89:1</td><td class="bl-num">4.64:1</td><td class="bl-num">4.5:1</td></tr>
-              <tr><td>status-error</td><td class="bl-num">5.99:1</td><td class="bl-num">7.63:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-ok (good)</td><td class="bl-num">6.85:1</td><td class="bl-num">7.36:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-warn / commit</td><td class="bl-num">10.35:1</td><td class="bl-num">6.76:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-error (fault)</td><td class="bl-num">5.99:1</td><td class="bl-num">7.63:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-info</td><td class="bl-num">6.99:1</td><td class="bl-num">6.90:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-override</td><td class="bl-num">6.06:1</td><td class="bl-num">5.61:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-idle (no data)</td><td class="bl-num">6.78:1</td><td class="bl-num">6.65:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>confirm</td><td class="bl-num">7.69:1</td><td class="bl-num">6.04:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>protect</td><td class="bl-num">8.05:1</td><td class="bl-num">4.58:1</td><td class="bl-num">3:1</td></tr>
               <tr><td>accent</td><td class="bl-num">5.83:1</td><td class="bl-num">5.99:1</td><td class="bl-num">3:1 (focus ring)</td></tr>
               <tr><td>edge (control outline)</td><td class="bl-num">3.08:1</td><td class="bl-num">4.07:1</td><td class="bl-num">3:1</td></tr>
             </tbody>
@@ -295,7 +302,7 @@
 
       <section class="demo-sec" id="buttons">
         <h2>Buttons</h2>
-        <p>Buttons are raised grey blocks. <strong>Commit</strong> (amber) applies changes that are not saved. <strong>Ok</strong> (green) completes a task, for example Done or Unlock. Use <strong>danger</strong> only for actions that you cannot undo. A loading button keeps its width and shows a spinner. Set <code>aria-busy</code> on it.</p>
+        <p>Buttons are raised grey blocks. <strong>Commit</strong> (yellow) applies changes that are not saved. <strong>Ok</strong> (green) completes a task, for example Done or Unlock. Use <strong>danger</strong> only for actions that you cannot undo. A loading button keeps its width and shows a spinner. Set <code>aria-busy</code> on it.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap">
             <button class="bl-btn">Default</button>
@@ -429,7 +436,7 @@
 
       <section class="demo-sec" id="savebar">
         <h2>Save bar</h2>
-        <p>The save bar stays at the bottom of a long page. Select the check box to make a change: the bar and the Apply button become amber.</p>
+        <p>The save bar stays at the bottom of a long page. Select the check box to make a change: the bar and the Apply button become yellow.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--base" id="dirty-stage">
             <label class="bl-check"><input type="checkbox" class="bl-check__input" id="dirty-box"><span class="bl-check__label">Edit a setting</span></label>
@@ -542,6 +549,7 @@
             <div class="bl-banner bl-banner--warn" role="status" style="position: static"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#triangle-alert"/></svg>Running on the standby router.</div>
             <div class="bl-banner bl-banner--ok" role="status" style="position: static"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#circle-check"/></svg>All 2048 crosspoints match the router.</div>
             <div class="bl-banner bl-banner--info" role="status" style="position: static"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#info"/></svg>Names are refreshed every 60 seconds.</div>
+            <div class="bl-banner bl-banner--override" role="status" style="position: static"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#hand"/></svg>MON 3 is held by a manual override.</div>
           </div>
         </div>
         <div class="demo-ex">
@@ -595,18 +603,19 @@
 
       <section class="demo-sec" id="status">
         <h2>Status</h2>
-        <p>There are five states only. Always show the words. <code>bl-dot--pulse</code> shows an alarm that the operator has not acknowledged. With reduced motion, the dot does not pulse.</p>
+        <p>There are six states only. Always show the words. Good is grey on purpose (dark cockpit). <code>bl-dot--pulse</code> shows an alarm that the operator has not acknowledged. With reduced motion, the dot does not pulse.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-col" style="gap: var(--bl-space-6)">
             <div class="bl-row bl-row--wrap" style="column-gap: var(--bl-space-7)">
-              <span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden="true"></span> OK</span>
+              <span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden="true"></span> Good</span>
               <span class="bl-status"><span class="bl-dot bl-dot--warn" aria-hidden="true"></span> Warn</span>
               <span class="bl-status"><span class="bl-dot bl-dot--error bl-dot--pulse" aria-hidden="true"></span> Alarm</span>
               <span class="bl-status"><span class="bl-dot bl-dot--info" aria-hidden="true"></span> Info</span>
-              <span class="bl-status"><span class="bl-dot bl-dot--idle" aria-hidden="true"></span> Idle</span>
+              <span class="bl-status"><span class="bl-dot bl-dot--override" aria-hidden="true"></span> Override</span>
+              <span class="bl-status"><span class="bl-dot bl-dot--idle" aria-hidden="true"></span> No data</span>
             </div>
             <div class="bl-row bl-row--wrap">
-              <span class="bl-badge bl-badge--ok">OK</span><span class="bl-badge bl-badge--warn">Warn</span><span class="bl-badge bl-badge--error">Error</span><span class="bl-badge bl-badge--info">Info</span>
+              <span class="bl-badge bl-badge--ok">OK</span><span class="bl-badge bl-badge--warn">Warn</span><span class="bl-badge bl-badge--error">Error</span><span class="bl-badge bl-badge--info">Info</span><span class="bl-badge bl-badge--override">Override</span><span class="bl-badge bl-badge--idle">No data</span>
             </div>
           </div>
         </div>
@@ -798,6 +807,7 @@
             <svg class="bl-icon bl-icon--warn" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#triangle-alert"/></svg>
             <svg class="bl-icon bl-icon--error" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#circle-x"/></svg>
             <svg class="bl-icon bl-icon--info" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#info"/></svg>
+            <svg class="bl-icon bl-icon--override" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#hand"/></svg>
           </div>
         </div>
       </section>
@@ -883,6 +893,7 @@
         <div class="demo-ex"><div class="demo-ex__view demo-ex__view--sunken demo-stack">
           <div class="bl-modal bl-modal--xs" role="dialog" aria-labelledby="vm-1"><div class="bl-modal__header bl-modal__header--info"><span class="bl-modal__title" id="vm-1">Info, xs</span></div><div class="bl-modal__body bl-modal__body--flush"><div class="bl-body">Flush body</div></div><div class="bl-modal__footer bl-modal__footer--end"><button class="bl-btn">OK</button></div></div>
           <div class="bl-modal bl-modal--md" role="dialog" aria-labelledby="vm-2"><div class="bl-modal__header bl-modal__header--ok"><span class="bl-modal__title" id="vm-2">Saved, md</span></div><div class="bl-modal__body">Footer buttons all sit to the right with <code>--end</code>.</div><div class="bl-modal__footer bl-modal__footer--end"><button class="bl-btn bl-btn--ok">Done</button></div></div>
+          <div class="bl-modal bl-modal--xs" role="dialog" aria-labelledby="vm-5"><div class="bl-modal__header bl-modal__header--override"><span class="bl-modal__title" id="vm-5">Override, xs</span></div><div class="bl-modal__body">MON 3 is held.</div></div>
           <div class="bl-modal bl-modal--fit bl-modal--resize" role="dialog" aria-labelledby="vm-3"><div class="bl-modal__header"><span class="bl-modal__title" id="vm-3">Fit and resizable</span></div><div class="bl-modal__body">Drag the corner.</div></div>
           <div class="bl-modal bl-modal--lg" role="dialog" aria-labelledby="vm-4"><div class="bl-modal__header"><span class="bl-modal__title" id="vm-4">Large (<code>bl-modal--lg</code>)</span></div><div class="bl-modal__body">The page behind a live modal gets a <code>bl-modal-backdrop</code> sibling.</div></div>
           <div class="bl-modal-backdrop" style="position: static; height: 3rem" aria-hidden="true"></div>
@@ -894,6 +905,7 @@
           <div class="demo-stage" style="height: 8rem; border: var(--bl-border-w) solid var(--bl-edge-soft)"><aside class="bl-drawer bl-drawer--wide" id="drawer-wide" aria-label="Wide drawer"><div class="bl-drawer__body bl-body">A wide drawer, opening from the left.</div></aside></div>
           <table class="bl-table bl-table--compact"><thead><tr><th>Dest</th><th class="bl-num">Level</th></tr></thead><tbody><tr class="bl-selected"><td class="bl-cell-select">MON 1</td><td class="bl-num">3</td></tr><tr><td class="bl-cell-select">MON 2</td><td class="bl-num">4</td></tr></tbody></table>
           <div class="bl-alert bl-alert--ok" role="status"><div><div class="bl-alert__title">Synced</div>All routes match.</div></div>
+          <div class="bl-alert bl-alert--override" role="status"><div><div class="bl-alert__title">Override</div>Salvo held by the operator.</div></div>
           <div class="bl-progress" role="progressbar" aria-label="Disk" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="bl-progress__bar bl-progress__bar--ok" style="width: 40%"></div></div>
           <div class="bl-progress" role="progressbar" aria-label="Errors" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><div class="bl-progress__bar bl-progress__bar--error" style="width: 70%"></div></div>
           <p class="bl-note bl-note--error" style="margin: 0">An error note.</p>
@@ -904,6 +916,7 @@
           <div class="bl-toast bl-toast--warn bl-enter" role="status" style="animation: none"><svg class="bl-icon bl-toast__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#triangle-alert"/></svg><div class="bl-toast__body"><div class="bl-toast__title">Warn</div><div class="bl-toast__msg">Partial take.</div></div></div>
           <div class="bl-toast bl-toast--error" role="alert" style="animation: none"><svg class="bl-icon bl-toast__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#circle-x"/></svg><div class="bl-toast__body"><div class="bl-toast__title">Error</div><div class="bl-toast__msg">Take refused.</div></div></div>
           <div class="bl-toast bl-toast--info" role="status" style="animation: none"><svg class="bl-icon bl-toast__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#info"/></svg><div class="bl-toast__body"><div class="bl-toast__title">Info</div><div class="bl-toast__msg">Names refreshed.</div></div></div>
+          <div class="bl-toast bl-toast--override" role="status" style="animation: none"><svg class="bl-icon bl-toast__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#hand"/></svg><div class="bl-toast__body"><div class="bl-toast__title">Override</div><div class="bl-toast__msg">MON 3 held.</div></div></div>
           <p class="bl-clamp-3" style="max-width: 14rem; margin: 0">A longer note that may run to three lines before it is cut off with an ellipsis, so a card never grows without limit however much text it is given.</p>
           <span class="bl-code">bl-code</span>
           <span class="bl-text-num">0123456789</span>

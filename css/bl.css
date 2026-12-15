@@ -544,11 +544,11 @@ textarea::-webkit-scrollbar-thumb:hover {
    are unsaved edits and this applies them"; ok means "this finishes the job".
    Don't use both on one screen for the same action. */
 .bl-btn--ok {
-  background-color: var(--bl-status-ok);
+  background-color: var(--bl-confirm);
   color: var(--bl-text-on-accent);
 }
 
-.bl-btn--ok:hover { background-color: var(--bl-status-ok-hover); color: var(--bl-text-on-accent); }
+.bl-btn--ok:hover { background-color: var(--bl-confirm-hover); color: var(--bl-text-on-accent); }
 
 /* --- Danger: irreversible ---------------------------------------------- */
 .bl-btn--danger {
@@ -1432,6 +1432,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-modal__header--warn  { border-top-color: var(--bl-status-warn);  color: var(--bl-status-warn); }
 .bl-modal__header--error { border-top-color: var(--bl-status-error); color: var(--bl-status-error); }
 .bl-modal__header--ok    { border-top-color: var(--bl-status-ok);    color: var(--bl-status-ok); }
+.bl-modal__header--override { border-top-color: var(--bl-status-override); color: var(--bl-status-override); }
 
 /* Size presets. */
 .bl-modal--xs { width: 20rem; }
@@ -1720,6 +1721,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-dot--warn  { background: var(--bl-status-warn-fill); }
 .bl-dot--error { background: var(--bl-status-error); }
 .bl-dot--info  { background: var(--bl-status-info); }
+.bl-dot--override { background: var(--bl-status-override); }
 .bl-dot--idle  { background: var(--bl-status-idle); }
 
 /* A pulsing dot, for an active alarm that has not been acknowledged. */
@@ -1739,7 +1741,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 /* A badge: an outlined block with a leading square and coloured text, so it
    still reads as a state in greyscale. */
 .bl-badge {
-  --bl-badge-c: var(--bl-status-idle);
+  --bl-badge-c: var(--bl-text-muted);
   align-items: center;
   background: color-mix(in srgb, var(--bl-badge-c) 12%, transparent);
   border: var(--bl-border-w) solid color-mix(in srgb, var(--bl-badge-c) 45%, transparent);
@@ -1779,6 +1781,14 @@ textarea::-webkit-scrollbar-thumb:hover {
   --bl-badge-c: var(--bl-status-info);
 }
 
+.bl-badge--override {
+  --bl-badge-c: var(--bl-status-override);
+}
+
+.bl-badge--idle {
+  --bl-badge-c: var(--bl-status-idle);
+}
+
 /* An inline alert. The status shows in the tint, the rim and the title words. */
 .bl-alert {
   --bl-alert-c: var(--bl-status-info);
@@ -1802,6 +1812,10 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-alert--error {
   --bl-alert-c: var(--bl-status-error);
+}
+
+.bl-alert--override {
+  --bl-alert-c: var(--bl-status-override);
 }
 
 .bl-alert__title {
@@ -1920,7 +1934,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   z-index: 0;
 }
 
-.bl-state-standby { outline-color: var(--bl-status-idle);  outline-style: dashed; }
+.bl-state-standby { outline-color: var(--bl-text-muted);  outline-style: dashed; }
 .bl-state-busy    { outline-color: var(--bl-status-info);  outline-style: dashed; }
 .bl-state-warn    { outline-color: var(--bl-status-warn);  outline-style: dashed; }
 .bl-state-commit  { outline-color: var(--bl-commit);       outline-style: solid; }
@@ -2215,6 +2229,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-banner--warn  { background: color-mix(in srgb, var(--bl-status-warn) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-warn); }
 .bl-banner--error { background: color-mix(in srgb, var(--bl-status-error) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-error); }
 .bl-banner--info  { background: color-mix(in srgb, var(--bl-status-info) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-info); }
+.bl-banner--override { background: color-mix(in srgb, var(--bl-status-override) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-override); }
 
 
 /* 26  TOUCH & PHONE LAYOUT =============================================== */
@@ -2283,6 +2298,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-toast--warn  { --bl-toast-role: var(--bl-status-warn); }
 .bl-toast--error { --bl-toast-role: var(--bl-status-error); }
 .bl-toast--info  { --bl-toast-role: var(--bl-status-info); }
+.bl-toast--override { --bl-toast-role: var(--bl-status-override); }
 
 .bl-toast__icon { color: var(--bl-toast-role); flex: 0 0 auto; }
 
@@ -2403,10 +2419,10 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-field--ok .bl-input,
 .bl-field--ok .bl-select,
 .bl-field--ok .bl-textarea,
-.bl-field--ok .bl-chip-input { border-color: var(--bl-status-ok); }
-.bl-field--ok .bl-hint { color: var(--bl-status-ok); }
+.bl-field--ok .bl-chip-input { border-color: var(--bl-confirm); }
+.bl-field--ok .bl-hint { color: var(--bl-confirm); }
 
-.bl-input--valid { border-color: var(--bl-status-ok); }
+.bl-input--valid { border-color: var(--bl-confirm); }
 
 /* A label dims with the control it names. bl-form lays label and field out
    as sibling cells, so the label looks ahead to its field. */
@@ -2509,6 +2525,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-icon--warn  { color: var(--bl-status-warn); }
 .bl-icon--error { color: var(--bl-status-error); }
 .bl-icon--info  { color: var(--bl-status-info); }
+.bl-icon--override { color: var(--bl-status-override); }
 
 
 /* THEME CROSSFADE =========================================================

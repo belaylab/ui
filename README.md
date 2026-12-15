@@ -108,8 +108,10 @@ Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 120, or a later version. T
 ## Rules
 
 - **One accent colour.** The accent colour shows selection and focus only. Do not add a second accent colour.
-- **Five status states.** The states are ok, warn, error, info and idle. Always show a status with text or an icon, not with colour only.
-- **Amber is for changes that are not saved.** `bl-btn--commit` applies changes that the operator made. Green `bl-btn--ok` completes a task, for example Done or Unlock. Do not use the two classes on one action.
+- **Six status states.** The states are ok, warn, error, info, override and idle. Always show a status with text or an icon, not with colour only.
+- **Dark cockpit.** A system that is good stays grey. Only states that need the operator have a colour: warn is yellow, error is red, override is blue and idle (no data) is purple. Info uses the accent blue.
+- **Green confirms.** `--bl-confirm` is the colour of `bl-btn--ok`, `bl-field--ok`, `bl-input--valid` and the current routing source.
+- **Yellow is for changes that are not saved.** `bl-btn--commit` applies changes that the operator made. It has the same yellow as warn. Green `bl-btn--ok` completes a task, for example Done or Unlock. Do not use the two classes on one action.
 - **Red buttons are for actions that you cannot undo.** Use `bl-btn--danger` for these actions only.
 - **Corners come from tokens.** Controls have 8px corners and panels have 10px corners. Only menus, dialogs and toasts have a shadow.
 - **Icons come from the sprite.** Use only the icon names in `icons/lucide.svg`. Always set `viewBox="0 0 24 24"`.
@@ -125,9 +127,9 @@ More than one state can be on at the same time. The frame shows the state with t
 | --- | --- | --- | --- |
 | 1 | `bl-state-offline` | Red, solid, pulses | The link to the device is down. Do not trust the data on the screen. |
 | 2 | `bl-state-fault` | Red, dashed | The device reports a fault. |
-| 3 | `bl-state-protect` | Magenta, solid | The database has write protection. The operator cannot apply changes. |
-| 4 | `bl-state-commit` | Amber, solid | This session has changes that are not saved. |
-| 5 | `bl-state-warn` | Amber, dashed | The device reports a warning. |
+| 3 | `bl-state-protect` | Teal, solid | The database has write protection. The operator cannot apply changes. |
+| 4 | `bl-state-commit` | Yellow, solid | This session has changes that are not saved. |
+| 5 | `bl-state-warn` | Yellow, dashed | The device reports a warning. |
 | 6 | `bl-state-busy` | Blue, dashed | The device applies a change or does a synchronization. |
 | 7 | `bl-state-standby` | Grey, dashed | The device is in standby or maintenance. |
 
