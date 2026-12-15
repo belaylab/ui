@@ -1784,12 +1784,13 @@ textarea::-webkit-scrollbar-thumb:hover {
   --bl-badge-c: var(--bl-status-info);
 }
 
-/* An inline alert / banner. */
+/* An inline alert. The status shows in the tint, the rim and the title words. */
 .bl-alert {
+  --bl-alert-c: var(--bl-status-info);
   align-items: flex-start;
-  background: color-mix(in srgb, var(--bl-status-info) 14%, var(--bl-surface-raised));
-  border-left: var(--bl-rolebar-w) solid var(--bl-status-info);
-  border-radius: 0 var(--bl-radius-panel) var(--bl-radius-panel) 0;
+  background: color-mix(in srgb, var(--bl-alert-c) 14%, var(--bl-surface-raised));
+  border: var(--bl-border-w) solid color-mix(in srgb, var(--bl-alert-c) 60%, var(--bl-surface-raised));
+  border-radius: var(--bl-radius-panel);
   color: var(--bl-text);
   display: flex;
   gap: var(--bl-space-4);
@@ -1797,18 +1798,15 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-alert--ok {
-  background: color-mix(in srgb, var(--bl-status-ok) 14%, var(--bl-surface-raised));
-  border-left-color: var(--bl-status-ok);
+  --bl-alert-c: var(--bl-status-ok);
 }
 
 .bl-alert--warn {
-  background: color-mix(in srgb, var(--bl-status-warn) 14%, var(--bl-surface-raised));
-  border-left-color: var(--bl-status-warn);
+  --bl-alert-c: var(--bl-status-warn);
 }
 
 .bl-alert--error {
-  background: color-mix(in srgb, var(--bl-status-error) 14%, var(--bl-surface-raised));
-  border-left-color: var(--bl-status-error);
+  --bl-alert-c: var(--bl-status-error);
 }
 
 .bl-alert__title {
@@ -2191,8 +2189,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   padding: var(--bl-space-2) var(--bl-space-3);
 }
 
-.bl-conn--ok    { border-left: var(--bl-accent-bar-w) solid var(--bl-status-ok); }
-.bl-conn--warn  { border-left: var(--bl-accent-bar-w) solid var(--bl-status-warn); }
+.bl-conn--ok    { border-color: color-mix(in srgb, var(--bl-status-ok) 50%, var(--bl-edge-soft)); }
+.bl-conn--warn  { border-color: var(--bl-status-warn); color: var(--bl-text); }
 .bl-conn--error {
   border-color: var(--bl-status-error);
   color: var(--bl-status-error);
@@ -2271,8 +2269,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   align-items: flex-start;
   animation: bl-enter var(--bl-motion-enter) var(--bl-ease);
   background: var(--bl-surface-overlay);
-  border: var(--bl-border-w) solid var(--bl-edge);
-  border-left: var(--bl-accent-bar-w) solid var(--bl-toast-role);
+  border: var(--bl-border-w) solid color-mix(in srgb, var(--bl-toast-role) 55%, var(--bl-edge));
   box-shadow: var(--bl-shadow-overlay);
   color: var(--bl-text);
   display: flex;

@@ -4,6 +4,8 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+- `bl-alert`, `bl-toast` and `bl-conn--ok`/`--warn` have a full rim in the status colour. They have no coloured bar on the left edge. The icon and the words show the status.
+
 ## 1.0.0
 
 The first release from this repository. The files are the same as Belay Lab UI 1.0.0 in the belay-lab repository, with these changes:
