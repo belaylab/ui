@@ -318,13 +318,15 @@
 
   /* ----------------------------------------------------------------------
      Z-INDEX
+     A menu sits below the modal scrim: an open page menu must not paint over
+     a dialog. A menu inside a modal or drawer stacks within that layer.
      ---------------------------------------------------------------------- */
   --bl-z-sticky:   100;
   --bl-z-summary:  300;
   --bl-z-drawer:   500;
+  --bl-z-dropdown: 700;
   --bl-z-scrim:    900;
   --bl-z-modal:   1000;
-  --bl-z-dropdown:1100;
   --bl-z-tooltip: 1200;
   --bl-z-toast:   1300;
 
