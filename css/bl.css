@@ -608,6 +608,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-btn[aria-pressed="true"],
 .bl-btn-check:checked + .bl-btn {
   background-color: var(--bl-latch);
+  border-color: var(--bl-latch);
   color: var(--bl-text-on-latch);
 }
 
@@ -2731,13 +2732,19 @@ textarea::-webkit-scrollbar-thumb:hover {
 /* REDUCED MOTION ==========================================================
    Transition durations are zeroed in the tokens; looping decoration stops
    here. Spinners and the indeterminate bar slow down (in the tokens) but keep
-   moving, because they are the only signal that work is happening. A pulsing alarm dot goes steady and
-   relies on the text beside it, which it must always have. */
+   moving, because they are the only signal that work is happening. A pulsing alarm dot keeps a still halo,
+   and the text beside it, which it must always have. */
 
 @media (prefers-reduced-motion: reduce) {
   .bl-dot--pulse,
   .bl-state-offline,
   .bl-skeleton { animation: none; }
+
+  /* Unacknowledged must still differ from acknowledged: keep the halo still. */
+  .bl-dot--pulse {
+    box-shadow: inset 0 0 0 var(--bl-border-w) var(--bl-dot-rim),
+                0 0 0 0.25rem color-mix(in srgb, var(--bl-dot-fill) 45%, transparent);
+  }
 }
 
 
@@ -2776,9 +2783,16 @@ textarea::-webkit-scrollbar-thumb:hover {
 
   /* Selection is a fill, which forced colours repaint to the button face,
      so "is it on?" needs the system highlight instead. */
-  .bl-btn--selected,
+  /* Same specificity as the latch rules above, :hover and :active included. */
+  .bl-btn.bl-btn--selected,
+  .bl-btn.bl-btn--selected:hover,
+  .bl-btn.bl-btn--selected:active,
   .bl-btn[aria-pressed="true"],
+  .bl-btn[aria-pressed="true"]:hover,
+  .bl-btn[aria-pressed="true"]:active,
   .bl-btn-check:checked + .bl-btn,
+  .bl-btn-check:checked + .bl-btn:hover,
+  .bl-btn-check:checked + .bl-btn:active,
   .bl-chip--selected,
   .bl-chip[aria-pressed="true"] {
     background-color: var(--bl-forced-select);

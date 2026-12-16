@@ -7,6 +7,8 @@ All changes that an application can see are in this file. The version numbers fo
 - New class `bl-menu--end`: the menu opens towards the start, for a trigger near the end of the page.
 - A button in a `bl-tip-host` inside `bl-btn-group` loses its inner corners.
 - `js/guard.js`: a second press after 0.4 seconds fires, also when the operating system counts it as a double-click. A held Tab or arrow key moves past a guarded control.
+- A latched commit button has no yellow rim. In forced colours, a latched button shows the system highlight on hover too.
+- With reduced motion, `bl-dot--pulse` keeps a still halo, so an alarm that is not acknowledged still looks different.
 - New folder `templates/app/` in the release. `AGENTS-kit-section.md` is a section for the `AGENTS.md` of an application. `KIT-FEEDBACK.md` is the file for feedback from the trial.
 - The licence is now the Unlicense. The kit is in the public domain, and closed-source applications can use it. The fonts (SIL OFL 1.1) and the icons (ISC and MIT) keep their own licences. Each source file has `SPDX-License-Identifier: Unlicense`.
 
@@ -18,9 +20,8 @@ All changes that an application can see are in this file. The version numbers fo
 - `NOTICE.md` lists the licences of the fonts and the icons.
 - `bl-state-offline` is now only for the link that all data on the screen comes from. For one device, use `bl-conn--error` and show the age of its data.
 - `data-agent-secret` and `data-agent-hidden` are labels only. The kit does nothing with them.
-- `js/guard.js`: a double-click does not fire a guarded action. The guard keeps an `aria-describedby` value that the application sets.
 - The scale examples use 130%, a step that `js/prefs.js` gives. `prefs.js` sets the font size of `html`. Do not also set it in your CSS.
-- Dark cockpit for location and values: the current tab, sub tab, vertical tab, menu item, page and sort arrow, and a pressed, checked or on control, are now neutral. They do not use the accent. New tokens `--bl-current`, `--bl-latch`, `--bl-latch-hover`, `--bl-latch-muted` and `--bl-text-on-latch`. Removed: `--bl-accent-tab` and `--bl-accent-subtab`.
+- Dark cockpit for location and values: the current tab, sub tab, vertical tab, menu item, page and sort arrow, and a pressed, checked or on control, are now neutral. The current tab and menu item also use bold text. They do not use the accent. New tokens `--bl-current`, `--bl-latch`, `--bl-latch-hover`, `--bl-latch-muted` and `--bl-text-on-latch`. Removed: `--bl-accent-tab` and `--bl-accent-subtab`.
 - Status dots are bright lamps. New tokens `--bl-lamp-ok`, `--bl-lamp-warn`, `--bl-lamp-error`, `--bl-lamp-info`, `--bl-lamp-override` and `--bl-lamp-idle`. A rim in the status colour keeps 3:1 contrast on a light surface. `bl-dot` is now 12px. The dot in a `bl-badge` uses the same lamp colour.
 - `bl-dot--pulse` shows a halo around the dot. The dot does not fade.
 - Put `bl-modal` inside `bl-modal-backdrop`. The backdrop now covers the window, dims the page and centres the dialog. A modal stops at the height of the window, and its body scrolls.
