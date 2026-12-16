@@ -603,6 +603,25 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-btn--icon.bl-btn--loading > *,
 .bl-btn--icon-lg.bl-btn--loading > * { display: none; }
 
+/* A button never changes size when its state changes. --async keeps the
+   spinner's box on both sides of the label at rest, so loading only fills
+   one; the label does not move either. A guarded button needs no --async:
+   the spinner takes the guard mark's place at the same size. */
+.bl-btn--async:not(.bl-btn--icon, .bl-btn--icon-lg)::before,
+.bl-btn--async:not(.bl-btn--icon, .bl-btn--icon-lg)::after {
+  content: "";
+  flex: 0 0 auto;
+  height: var(--bl-icon-size-sm);
+  width: var(--bl-icon-size-sm);
+}
+
+.bl-btn--async:is([data-guard], [data-agent-confirm]):not(.bl-btn--icon, .bl-btn--icon-lg)::after { width: var(--bl-guard-mark); }
+
+.bl-btn:is([data-guard], [data-agent-confirm]).bl-btn--loading:not(.bl-btn--icon, .bl-btn--icon-lg)::before {
+  height: var(--bl-guard-mark);
+  width: var(--bl-guard-mark);
+}
+
 /* --- Selected / latched -------------------------------------------------
    A control that reflects state, not an action. This is the single most
    important button variant in a console UI: it answers "is it on?".

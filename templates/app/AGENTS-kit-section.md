@@ -53,6 +53,7 @@ Icon paths in `<use href>` are relative to the page: write `vendor/belay-ui/icon
 - Always show a status with a word or an icon, not with colour only.
 - Show old data as old. Show the time of the last update.
 - Use one word for one meaning on all screens. Use the words in `GLOSSARY.md` if this repository has one.
+- A control never changes size when it is pressed or its state changes. Put `bl-btn--async` on each button that can show `bl-btn--loading`. Keep its label the same while it loads.
 - Put `bl-modal` inside `bl-modal-backdrop`. Put a floating menu in `bl-menu-wrap`. Put `data-bl-tip` on a `bl-tip-host` wrapper, never on the control.
 
 ### Before you say a screen is done
