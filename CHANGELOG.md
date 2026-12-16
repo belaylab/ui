@@ -4,6 +4,8 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+## 0.1.0
+
 - The version number starts again at 0.1.0. No release of 1.0.0 came from this repository. Until the trial in three applications ends, a minor release can remove or rename part of the public API. `AGENTS.md` lists the public API.
 - The files come from Belay Lab UI 1.0.0 in the belay-lab repository. The licence is the GNU General Public License, version 3 or later.
 - Each source file has an SPDX licence identifier.
