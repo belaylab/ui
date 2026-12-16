@@ -305,7 +305,7 @@
 
       <section class="demo-sec" id="buttons">
         <h2>Buttons</h2>
-        <p>Buttons are raised grey blocks. <strong>Commit</strong> (yellow) applies changes that are not saved. <strong>Ok</strong> (green) completes a task, for example Done or Unlock. Use <strong>danger</strong> only for actions that you cannot undo. A loading button keeps its width and shows a spinner. Set <code>aria-busy</code> on it.</p>
+        <p>Buttons are raised grey blocks. <strong>Commit</strong> (yellow) applies changes that are not saved. <strong>Ok</strong> (green) completes a task, for example Done or Unlock. Use <strong>danger</strong> only for actions that you cannot undo. A loading button shows a spinner before its label, so the operator still reads what is pending. Set <code>aria-busy</code> on it.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap">
             <button class="bl-btn">Default</button>
@@ -869,6 +869,16 @@
         <h3>Buttons and icons</h3>
         <div class="demo-ex"><div class="demo-ex__view bl-row bl-row--wrap bl-row--tight">
           <button class="bl-btn bl-btn--selected">Selected</button>
+          <button class="bl-btn bl-btn--ghost bl-btn--selected">Ghost selected</button>
+          <button class="bl-btn bl-btn--outline bl-btn--selected">Outline selected</button>
+          <button class="bl-btn bl-btn--commit bl-btn--selected">Commit selected</button>
+          <button class="bl-btn bl-btn--ghost" aria-pressed="true">Ghost pressed</button>
+          <button class="bl-btn bl-btn--loading" aria-busy="true">Saving</button>
+          <button class="bl-btn bl-btn--commit bl-btn--loading" aria-busy="true">Applying</button>
+          <button class="bl-btn bl-btn--outline bl-btn--loading" aria-busy="true">Cancelling</button>
+          <button class="bl-btn bl-btn--danger bl-btn--loading" aria-busy="true">Deleting</button>
+          <button class="bl-btn bl-btn--loading" aria-pressed="true" aria-busy="true">Latching</button>
+          <button class="bl-btn bl-btn--icon bl-btn--loading" aria-busy="true" aria-label="Playing"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#play"/></svg></button>
           <button class="bl-btn bl-btn--icon-lg" aria-label="Settings"><svg class="bl-icon bl-icon--filled" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#settings"/></svg></button>
           <button class="bl-btn bl-btn--block">Block button</button>
         </div></div>

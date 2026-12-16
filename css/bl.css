@@ -555,37 +555,26 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-btn--danger:active { background-color: var(--bl-danger-hover); color: var(--bl-text-on-accent); }
 
 /* --- Loading: waiting on the device ------------------------------------
-   Keeps the button's width, hides its label and shows a spinner. Pair with
-   aria-busy="true" and leave the button in place so focus is not lost. */
-.bl-btn--loading {
-  --bl-loading-ink: var(--bl-text);
-  color: transparent;
-  pointer-events: none;
-  position: relative;
-}
+   The spinner sits before the label, so the operator still reads what is
+   pending. The label keeps its own colour, which is already safe on every
+   variant. Pair with aria-busy="true" and leave the button in place so
+   focus is not lost. An icon-only button has no label: its glyph gives way
+   to the spinner, and it keeps its width. */
+.bl-btn--loading { pointer-events: none; }
 
-.bl-btn--selected.bl-btn--loading,
-.bl-btn[aria-pressed="true"].bl-btn--loading,
-.bl-btn--commit.bl-btn--loading,
-.bl-btn--ok.bl-btn--loading,
-.bl-btn--danger.bl-btn--loading { --bl-loading-ink: var(--bl-text-on-accent); }
-
-.bl-btn--loading > * { visibility: hidden; }
-
-.bl-btn--loading::after {
+.bl-btn--loading::before {
   animation: bl-spin var(--bl-motion-spin) linear infinite;
-  border: 2px solid transparent;
-  border-top-color: var(--bl-loading-ink);
-  border-right-color: var(--bl-loading-ink);
-  border-bottom-color: var(--bl-loading-ink);
+  border: 2px solid currentColor;
+  border-left-color: transparent;
   border-radius: 50%;
   content: "";
+  flex: 0 0 auto;
   height: var(--bl-icon-size-sm);
-  inset: 0;
-  margin: auto;
-  position: absolute;
   width: var(--bl-icon-size-sm);
 }
+
+.bl-btn--icon.bl-btn--loading > *,
+.bl-btn--icon-lg.bl-btn--loading > * { display: none; }
 
 /* --- Selected / latched -------------------------------------------------
    A control that reflects state, not an action. This is the single most
@@ -2665,12 +2654,10 @@ textarea::-webkit-scrollbar-thumb:hover {
     forced-color-adjust: none;
   }
 
-  /* Forced colours repaint a transparent label, so hide it by hand. */
   .bl-btn--loading {
-    --bl-loading-ink: var(--bl-forced-button);
     background-color: var(--bl-forced-face);
     border-color: var(--bl-forced-button);
-    color: transparent;
+    color: var(--bl-forced-button);
     forced-color-adjust: none;
   }
 }
