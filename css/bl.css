@@ -1150,12 +1150,6 @@ textarea::-webkit-scrollbar-thumb:hover {
    right-aligned, so the field steps in; padding on the label would not show. */
 .bl-form__label--indent + .bl-form__field { padding-left: var(--bl-space-7); }
 
-/* A left-aligned label. Kept for 1.x applications; remove in 2.0. */
-.bl-form__label--after {
-  justify-self: start;
-  text-align: left;
-}
-
 .bl-fieldset {
   border-radius: var(--bl-radius-panel);
   border: var(--bl-border-w) solid var(--bl-edge-soft);

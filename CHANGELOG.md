@@ -10,10 +10,10 @@ All changes that an application can see are in this file. The version numbers fo
 - New status state: override. Use `--bl-status-override` and the `--override` variant of `bl-dot`, `bl-badge`, `bl-alert`, `bl-banner`, `bl-toast`, `bl-icon` and `bl-modal__header`.
 - New token `--bl-confirm` and `--bl-confirm-hover`. These keep the green for `bl-btn--ok`, `bl-field--ok`, `bl-input--valid` and the current routing source.
 - New class `bl-badge--idle`. A `bl-badge` with no state is now neutral grey.
-- `--bl-status-ok-hover`, `--bl-hue-amber`, `--bl-hue-amber-hover`, `--bl-hue-amber-fill` and `--bl-hue-magenta` are old names. They still work. They will go in 2.0.
+- Removed: `--bl-status-ok-hover`, `--bl-hue-amber`, `--bl-hue-amber-hover`, `--bl-hue-amber-fill` and `--bl-hue-magenta`. Use `--bl-confirm-hover` and the `--bl-hue-yellow` tokens.
 - Window states: new `bl-state-fault`, `bl-state-warn`, `bl-state-busy` and `bl-state-standby`. Each frame is an inset outline, thus the content does not move. When more than one state is on, the frame shows the state with the highest priority.
 - New optional `js/number.js`. It makes the up and down buttons on a `bl-number-wrap` field operate.
-- A form label column grows to fit its labels. `bl-form__label--after` is an old name. It still works. It will go in 2.0.
+- A form label column grows to fit its labels. Removed: `bl-form__label--after`.
 - On-accent text stays visible when the operator hovers over a commit, ok or danger button.
 - The reference site has no router demo. The log demo is new, and the phone demo shows the reference site at phone size.
 - `bl-alert`, `bl-toast` and `bl-conn--ok`/`--warn` have a full rim in the status colour. They have no coloured bar on the left edge. The icon and the words show the status.
