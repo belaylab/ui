@@ -4,6 +4,8 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+## 0.2.0
+
 - New class `bl-menu--end`: the menu opens towards the start, for a trigger near the end of the page.
 - A button in a `bl-tip-host` inside `bl-btn-group` loses its inner corners.
 - `js/guard.js`: a second press after 0.4 seconds fires, also when the operating system counts it as a double-click. A held Tab or arrow key moves past a guarded control.
