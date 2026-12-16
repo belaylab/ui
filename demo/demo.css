@@ -248,7 +248,9 @@ body { height: auto; }
 /* The SVG includes 1X clear space (164 of 204 units are logo), so 60px tall
    gives the 48px logo minimum from the Belay brand rules. px, not rem: the
    minimum is fixed. */
-.demo-top { padding-block: 0; }
+/* No top padding: the logo carries its own clear space. The bottom keeps
+   padding so a wrapped second row does not touch the edge. */
+.demo-top { padding-block: 0 var(--bl-space-4); }
 .demo-top .bl-toolbar__title { padding-left: 0; }
 .demo-top .bl-toolbar__title img { display: block; height: 60px; width: auto; }
 .demo-top a.bl-btn--ghost { color: var(--bl-brand); font-weight: var(--bl-weight-bold); }
