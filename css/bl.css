@@ -1930,6 +1930,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-alert--error {
   --bl-alert-c: var(--bl-status-error);
+  background: var(--bl-status-error-wash);
 }
 
 .bl-alert--override {
@@ -2377,7 +2378,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-banner--ok    { background: color-mix(in srgb, var(--bl-status-ok) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-ok); }
 .bl-banner--warn  { background: var(--bl-status-warn-wash); border-bottom-color: var(--bl-status-warn); }
-.bl-banner--error { background: color-mix(in srgb, var(--bl-status-error) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-error); }
+.bl-banner--error { background: var(--bl-status-error-wash); border-bottom-color: var(--bl-status-error); }
 .bl-banner--info  { background: color-mix(in srgb, var(--bl-status-info) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-info); }
 .bl-banner--override { background: color-mix(in srgb, var(--bl-status-override) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-override); }
 
@@ -2410,6 +2411,13 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-enter { animation: bl-enter var(--bl-motion-enter) var(--bl-ease); }
+
+@keyframes bl-exit {
+  to {
+    opacity: 0;
+    transform: translateX(var(--bl-space-8));
+  }
+}
 
 /* Fixed to the bottom right. Give the stack aria-live="polite"; an error
    toast sets role="alert" itself. Dismiss with a bl-btn--ghost bl-btn--icon
@@ -2446,7 +2454,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-toast--ok    { --bl-toast-role: var(--bl-status-ok); }
 .bl-toast--warn  { --bl-toast-role: var(--bl-status-warn); background: var(--bl-status-warn-wash); }
-.bl-toast--error { --bl-toast-role: var(--bl-status-error); }
+.bl-toast--error { --bl-toast-role: var(--bl-status-error); background: var(--bl-status-error-wash); }
 .bl-toast--info  { --bl-toast-role: var(--bl-status-info); }
 .bl-toast--override { --bl-toast-role: var(--bl-status-override); }
 
@@ -2460,6 +2468,13 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-toast__msg { color: var(--bl-text-muted); }
+
+/* Dismiss: add --leaving, then remove the toast after --bl-motion-exit
+   (zero under reduced motion, so remove it at once there). */
+.bl-toast--leaving {
+  animation: bl-exit var(--bl-motion-exit) var(--bl-ease) forwards;
+  pointer-events: none;
+}
 
 .bl-toast__close {
   flex: 0 0 auto;

@@ -240,7 +240,8 @@ const PAIRS = [
   ["on-commit text on commit fills", ["--bl-text-on-commit"], ["--bl-commit-fill", "--bl-commit-fill-hover", "--bl-status-warn-fill"], 4.5],
   ["commit button rim on surfaces", ["--bl-commit"], RESTING, 3],
   ["warn bar rim on the track", ["--bl-status-warn"], ["--bl-surface-sunken"], 3],
-  ["text on warn wash", ["--bl-text", "--bl-text-strong", "--bl-status-warn"], ["--bl-status-warn-wash"], 4.5],
+  ["text on warn wash", ["--bl-text", "--bl-text-strong", "--bl-text-muted", "--bl-status-warn"], ["--bl-status-warn-wash"], 4.5],
+  ["text on error wash", ["--bl-text", "--bl-text-strong", "--bl-text-muted", "--bl-status-error"], ["--bl-status-error-wash"], 4.5],
   // Decorative, not a WCAG requirement: the offset block behind overlays must
   // read against the page, which is what black-on-near-black failed at.
   ["overlay rim", ["--bl-shadow-rim"], ["--bl-surface-sunken", "--bl-surface-base", "--bl-surface-raised"], 1.5],

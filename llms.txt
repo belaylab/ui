@@ -58,6 +58,7 @@ Fields (stacked form): bl-fields > bl-field (label | bl-field__label, control, b
 Savebar: bl-savebar > bl-savebar__row (sticky bottom, status text left, buttons right).
 Tooltip: <span class="bl-tip-host" data-bl-tip="text"> around the control (never data-bl-tip on the control itself: it would clash with guard, spinner and arrows), shows on hover+focus (not after a tap on touch screens); bl-tip--top|start|end on the wrapper. bl-tip = script-placed tip for truncated text (position:fixed, you set left/top).
 Toast: bl-toast-stack[aria-live=polite] > bl-toast[--ok|warn|error|info|override] > __icon __body(__title __msg) __close(bl-btn bl-btn--ghost bl-btn--icon bl-btn--sm). bl-enter = arrival animation (zero under reduced motion).
+Toast close: add bl-toast--leaving, remove the element after --bl-motion-exit (0 under reduced motion).
 Banner: bl-banner[--ok|warn|error|info|override] full-width strip. Conn chip: bl-conn[--ok|warn|error] with a bl-dot + words. Offline: bl-state-offline on the outermost element only when the link that all screen data comes from is lost (pulses; steady under reduced motion). One device lost → bl-conn--error + data age on its values, not bl-state-offline.
 Role bar: bl-rolebar--source|dest|tieline|error (left bar, --bl-rolebar-w).
 KV: dl.bl-kv[--inline] > div.bl-kv__item > dt.bl-kv__key + dd.bl-kv__val. Empty: bl-empty > __title __msg __actions (+icon). Skeleton: bl-skeleton--text|heading|row, region aria-busy=true.

@@ -154,9 +154,16 @@ function toast(kind, copy) {
     <button class="bl-btn bl-btn--ghost bl-btn--icon bl-btn--sm bl-toast__close" aria-label="Dismiss"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="${iconBase}icons/lucide.svg#x"/></svg></button>`;
   $(".bl-toast__title", el).textContent = title;
   $(".bl-toast__msg", el).textContent = msg;
-  $(".bl-toast__close", el).addEventListener("click", () => el.remove());
+  $(".bl-toast__close", el).addEventListener("click", () => dismissToast(el));
   stack.append(el);
-  if (kind !== "error") setTimeout(() => el.remove(), 6000);
+  if (kind !== "error") setTimeout(() => dismissToast(el), 6000);
+}
+
+function dismissToast(el) {
+  if (el.classList.contains("bl-toast--leaving")) return;
+  el.classList.add("bl-toast--leaving");
+  const ms = parseFloat(getComputedStyle(root).getPropertyValue("--bl-motion-exit")) || 0;
+  setTimeout(() => el.remove(), ms);
 }
 
 const iconBase = document.body.dataset.iconBase || "";

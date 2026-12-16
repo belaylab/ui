@@ -150,6 +150,8 @@
   --bl-status-warn-wash: light-dark(
     color-mix(in srgb, var(--bl-status-warn-fill) 32%, var(--bl-surface-raised)),
     color-mix(in srgb, var(--bl-status-warn) 14%, var(--bl-surface-raised)));
+  /* Error as a surface: the error toast, alert and banner. */
+  --bl-status-error-wash: color-mix(in srgb, var(--bl-status-error) 14%, var(--bl-surface-raised));
   /* Status lamps: the dot fill. Dark cockpit makes location and values
      neutral, so the states that need the operator can be bright. Ok stays
      grey. The rim (the status token) carries the 3:1 non-text contrast. */
@@ -304,6 +306,7 @@
   --bl-motion-drawer:  220ms;
   --bl-motion-theme:   400ms;  /* light/dark crossfade */
   --bl-motion-enter:   400ms;  /* a new row or card arriving */
+  --bl-motion-exit:    200ms;  /* a toast leaving; shorter than enter so a dismiss feels prompt */
   --bl-ease:           cubic-bezier(0.25, 0.1, 0.25, 1);
   --bl-motion-spin:    0.9s;   /* one spinner turn */
   --bl-motion-sweep:   1.4s;   /* one indeterminate bar pass */
@@ -456,6 +459,7 @@
     --bl-motion-drawer: 0ms;
     --bl-motion-theme:  0ms;
     --bl-motion-enter:  0ms;
+    --bl-motion-exit:   0ms;
     /* Slowed, not stopped: the motion is the only sign of work. */
     --bl-motion-spin:   3s;
     --bl-motion-sweep:  4.2s;

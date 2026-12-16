@@ -536,7 +536,7 @@
 
       <section class="demo-sec" id="toasts">
         <h2>Toasts</h2>
-        <p>Toasts show short messages at the bottom right. Give the stack <code>aria-live=&quot;polite&quot;</code>. An error toast has <code>role=&quot;alert&quot;</code> and stays until the operator closes it. New toasts move in over <code>--bl-motion-enter</code>. With reduced motion, they show immediately.</p>
+        <p>Toasts show short messages at the bottom right. Give the stack <code>aria-live=&quot;polite&quot;</code>. An error toast has <code>role=&quot;alert&quot;</code> and stays until the operator closes it. New toasts move in over <code>--bl-motion-enter</code>. To close a toast, add <code>bl-toast--leaving</code>, then remove it after <code>--bl-motion-exit</code>. With reduced motion, they show immediately.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-stage demo-minh-22">
             <div class="bl-row bl-row--wrap" data-demo-only>
