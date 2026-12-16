@@ -31,7 +31,7 @@ All changes that an application can see are in this file. The version numbers fo
 - `bl-chip__remove` holds an `<svg class="bl-icon">` with the `x` icon, not a "×" character. The icon centres on the chip label.
 - New class `bl-check-group` for a row of check boxes, radios or switches. The space between two items is wider than the space between a box and its label.
 - Hover fills, rims and text colours fade in over `--bl-motion-fast` (0.1 seconds). With reduced motion, they change at once.
-- New `prefs.js` setting "Scrollbars": Auto or Always (`?scrollbars=always`). Always sets `data-scrollbars="always"` on `<html>`, and each scroller then shows a full bar that does not cover text.
+- Each scroller, the page included, shows a full bar by default. The bar takes its own space, so it does not cover text, and it does not wait for hover. New `prefs.js` setting "Scrollbars": Always (default) or Auto (`?scrollbars=auto`). Auto sets `data-scrollbars="auto"` on `<html>` and gives scrollers other than `bl-scroll`, `bl-pane`, `bl-grid-body` and `textarea` back to the operating system.
 - Toasts close with an animation: add `bl-toast--leaving`, then remove the toast after `--bl-motion-exit` (new token, 200 ms). Error toasts, alerts and banners use the new `--bl-status-error-wash`.
 - New file `GUIDE.md`. It gives the user-experience rules for applications and lists the gaps in the kit. The release zip contains it.
 - Status colours follow the dark cockpit rule. `--bl-status-ok` is grey, `--bl-status-warn` and `--bl-commit` are yellow, `--bl-status-idle` (no data) is purple and `--bl-protect` is teal. `--bl-status-error` stays red.

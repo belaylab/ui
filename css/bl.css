@@ -149,9 +149,10 @@ pre code {
    than as overlay bars. They skip all of it on an element whose
    scrollbar-width or scrollbar-color is not auto, inherited included, so
    the standard properties go only to browsers without the pseudo (Firefox).
-   <html class="bl-scroll"> styles the page's own bar. <html
-   data-scrollbars="always"> (a prefs.js choice) styles every scroller, so no
-   bar is an overlay that hides text or shows only on hover. Firefox follows
+   Every scroller, the page included, gets this full bar, so no bar is an
+   overlay that hides text or shows only on hover. <html
+   data-scrollbars="auto"> (a prefs.js choice) leaves other scrollers to the
+   OS; bl-scroll, bl-pane, bl-grid-body and textarea keep it. Firefox follows
    the OS setting for overlay bars; CSS cannot change that. Firefox keeps
    scrollbar-width: auto, because a thin thumb is too small a target. */
 @supports not selector(::-webkit-scrollbar) {
@@ -167,7 +168,7 @@ pre code {
   }
 }
 
-:where(:root[data-scrollbars="always"], :root[data-scrollbars="always"] *)::-webkit-scrollbar,
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar,
 .bl-scroll::-webkit-scrollbar,
 .bl-pane::-webkit-scrollbar,
 .bl-grid-body::-webkit-scrollbar,
@@ -176,7 +177,7 @@ textarea::-webkit-scrollbar {
   height: var(--bl-scroll-w);
 }
 
-:where(:root[data-scrollbars="always"], :root[data-scrollbars="always"] *)::-webkit-scrollbar-track,
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-track,
 .bl-scroll::-webkit-scrollbar-track,
 .bl-pane::-webkit-scrollbar-track,
 .bl-grid-body::-webkit-scrollbar-track,
@@ -186,7 +187,7 @@ textarea::-webkit-scrollbar-track {
 
 /* padding-box: the border is the inset, and a transparent track would
    otherwise show the thumb's own colour through it. */
-:where(:root[data-scrollbars="always"], :root[data-scrollbars="always"] *)::-webkit-scrollbar-thumb,
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-thumb,
 .bl-scroll::-webkit-scrollbar-thumb,
 .bl-pane::-webkit-scrollbar-thumb,
 .bl-grid-body::-webkit-scrollbar-thumb,
@@ -197,7 +198,7 @@ textarea::-webkit-scrollbar-thumb {
   border-radius: var(--bl-radius-pill);
 }
 
-:where(:root[data-scrollbars="always"], :root[data-scrollbars="always"] *)::-webkit-scrollbar-thumb:vertical,
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-thumb:vertical,
 .bl-scroll::-webkit-scrollbar-thumb:vertical,
 .bl-pane::-webkit-scrollbar-thumb:vertical,
 .bl-grid-body::-webkit-scrollbar-thumb:vertical,
@@ -205,7 +206,7 @@ textarea::-webkit-scrollbar-thumb:vertical {
   min-height: var(--bl-scroll-thumb-min);
 }
 
-:where(:root[data-scrollbars="always"], :root[data-scrollbars="always"] *)::-webkit-scrollbar-thumb:horizontal,
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-thumb:horizontal,
 .bl-scroll::-webkit-scrollbar-thumb:horizontal,
 .bl-pane::-webkit-scrollbar-thumb:horizontal,
 .bl-grid-body::-webkit-scrollbar-thumb:horizontal,
@@ -213,7 +214,7 @@ textarea::-webkit-scrollbar-thumb:horizontal {
   min-width: var(--bl-scroll-thumb-min);
 }
 
-:where(:root[data-scrollbars="always"], :root[data-scrollbars="always"] *)::-webkit-scrollbar-thumb:hover,
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-thumb:hover,
 .bl-scroll::-webkit-scrollbar-thumb:hover,
 .bl-pane::-webkit-scrollbar-thumb:hover,
 .bl-grid-body::-webkit-scrollbar-thumb:hover,
@@ -221,7 +222,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   background-color: var(--bl-scroll-thumb-hover);
 }
 
-:where(:root[data-scrollbars="always"], :root[data-scrollbars="always"] *)::-webkit-scrollbar-corner,
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-corner,
 .bl-scroll::-webkit-scrollbar-corner,
 .bl-pane::-webkit-scrollbar-corner,
 .bl-grid-body::-webkit-scrollbar-corner {

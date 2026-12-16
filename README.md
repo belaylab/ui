@@ -99,7 +99,7 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 
 **Phone layout.** Set `data-bl-layout="phone"` on `<html>`. This removes the minimum page width and puts splits, forms and dialogs in one column.
 
-**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. It also sets the font size of `html`. The scrollbar setting "Always" sets `data-scrollbars="always"` on `<html>`. Then each scroller shows a full bar, and no bar covers text. Use one of these two methods:
+**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. It also sets the font size of `html`. By default each scroller shows a full bar, and no bar covers text. The scrollbar setting "Auto" sets `data-scrollbars="auto"` on `<html>` and gives other scrollers back to the operating system. Use one of these two methods:
 
 - Set the values in the page and do not load `prefs.js`.
 - Load `prefs.js` as a classic script in `<head>`, before the style sheets. Then put `<span data-bl-prefs></span>` in a toolbar. The operator selects the values.

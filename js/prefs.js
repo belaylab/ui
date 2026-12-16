@@ -2,7 +2,7 @@
 // Viewer preferences: theme, density, scale and scrollbars. Load as a classic <script> in
 // <head>, before the stylesheets apply, so the saved choice is on <html> at
 // first paint. Put <span data-bl-prefs></span> in a toolbar for the controls.
-// URL parameters (?theme= ?density= ?scale= ?scrollbars=) override for one visit and are
+// URL parameters (?theme= ?density= ?scale= ?scrollbars=auto) override for one visit and are
 // not saved, so screenshot links don't change a viewer's settings.
 (() => {
   const KEY = "belay-ui-prefs";
@@ -12,7 +12,7 @@
     scale: ["100", "115", "130", "150"],
     scrollbars: ["auto", "always"],
   };
-  const DEFAULTS = { theme: "auto", density: "2", scale: "100", scrollbars: "auto" };
+  const DEFAULTS = { theme: "auto", density: "2", scale: "100", scrollbars: "always" };
   const root = document.documentElement;
 
   const valid = (key, value) => CHOICES[key].includes(String(value));
@@ -43,7 +43,7 @@
     else root.dataset.theme = prefs.theme;
     root.dataset.density = prefs.density;
     root.style.fontSize = prefs.scale === "100" ? "" : `${prefs.scale}%`;
-    if (prefs.scrollbars === "auto") delete root.dataset.scrollbars;
+    if (prefs.scrollbars === "always") delete root.dataset.scrollbars;
     else root.dataset.scrollbars = prefs.scrollbars;
     document.querySelectorAll("[data-bl-pref]").forEach((b) => {
       b.setAttribute("aria-pressed", String(prefs[b.dataset.blPref] === b.value));
