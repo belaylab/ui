@@ -57,6 +57,16 @@ fieldset { border: 0; margin: 0; min-width: 0; padding: 0; }
 legend { padding: 0; }
 a { color: var(--bl-accent); }
 a:hover { color: var(--bl-accent-hover); }
+
+/* Hover fills fade in over --bl-motion-fast (zero under reduced motion).
+   :where() keeps this at zero specificity, so a component's own transition
+   list replaces it. */
+:where(a, button, .bl-chip, .bl-tab, .bl-menu__item, .bl-table tr, .bl-table th, .bl-xpt, .bl-split-handle, .bl-check__input) {
+  transition: background-color var(--bl-motion-fast) var(--bl-ease),
+              border-color var(--bl-motion-fast) var(--bl-ease),
+              color var(--bl-motion-fast) var(--bl-ease),
+              opacity var(--bl-motion-fast) var(--bl-ease);
+}
 b, strong { font-weight: var(--bl-weight-bold); }
 hr { border: 0; border-top: var(--bl-border-w) solid var(--bl-edge-soft); margin: var(--bl-space-5) 0; }
 [hidden] { display: none !important; }
@@ -458,7 +468,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   padding: 0 var(--bl-space-5);
   text-overflow: ellipsis;
   text-decoration: none;
-  transition: background-color var(--bl-motion-fast) var(--bl-ease);
+  transition: background-color var(--bl-motion-fast) var(--bl-ease),
+              border-color var(--bl-motion-fast) var(--bl-ease),
+              color var(--bl-motion-fast) var(--bl-ease);
   white-space: nowrap;
 }
 
@@ -1035,7 +1047,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   flex: 0 0 auto;
   height: 1.125rem;
   margin: 0;
-  transition: background-color var(--bl-motion-fast) var(--bl-ease);
+  transition: background-color var(--bl-motion-fast) var(--bl-ease),
+              border-color var(--bl-motion-fast) var(--bl-ease);
   width: 1.125rem;
 }
 
