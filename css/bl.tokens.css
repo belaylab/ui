@@ -79,6 +79,13 @@
   --bl-hue-teal:             light-dark(#0f766e, #2dd4bf);
   --bl-hue-orange:           light-dark(#c2410c, #e8673c);
   --bl-hue-grey:             light-dark(#454b54, #a9b0ba);
+  /* Lamp fills: saturated, for status dots only. Light-theme lamps can be
+     below 3:1 on white, so each dot gets a rim in its text-safe hue. */
+  --bl-hue-yellow-lamp:      light-dark(#facc15, #ffd60a);
+  --bl-hue-red-lamp:         light-dark(#ef3b3b, #ff5257);
+  --bl-hue-blue-lamp:        light-dark(#0ea5e9, #38bdf8);
+  --bl-hue-royal-lamp:       light-dark(#3b6ff6, #6f95ff);
+  --bl-hue-purple-lamp:      light-dark(#a855f7, #b57bff);
 
 
   /* ----------------------------------------------------------------------
@@ -132,6 +139,15 @@
   /* Warn as a fill (progress, dots). Brighter than the text-safe warn in
      light mode; still ≥3:1 against the white track. */
   --bl-status-warn-fill: var(--bl-hue-yellow-fill);
+  /* Status lamps: the dot fill. Dark cockpit makes location and values
+     neutral, so the states that need the operator can be bright. Ok stays
+     grey. The rim (the status token) carries the 3:1 non-text contrast. */
+  --bl-lamp-ok:          var(--bl-status-ok);
+  --bl-lamp-warn:        var(--bl-hue-yellow-lamp);
+  --bl-lamp-error:       var(--bl-hue-red-lamp);
+  --bl-lamp-info:        var(--bl-hue-blue-lamp);
+  --bl-lamp-override:    var(--bl-hue-royal-lamp);
+  --bl-lamp-idle:        var(--bl-hue-purple-lamp);
 
 
   /* ----------------------------------------------------------------------

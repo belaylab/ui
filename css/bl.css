@@ -1709,28 +1709,38 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* 16  STATUS ============================================================== */
 
-/* A 10px dot. Always next to a word — the dot speeds up a return visit, the
-   word is what makes it legible to someone colour-blind or new. */
+/* A 12px lamp. Always next to a word — the dot speeds up a return visit, the
+   word is what makes it legible to someone colour-blind or new. The inset
+   rim in the text-safe hue keeps a bright fill at 3:1 on a light surface. */
 .bl-dot {
+  --bl-dot-fill: var(--bl-lamp-ok);
+  --bl-dot-rim: var(--bl-status-ok);
+  background: var(--bl-dot-fill);
   border-radius: 50%;
+  box-shadow: inset 0 0 0 var(--bl-border-w) var(--bl-dot-rim);
   display: inline-block;
   flex: 0 0 auto;
-  height: 0.625rem;
-  width: 0.625rem;
+  height: 0.75rem;
+  width: 0.75rem;
 }
 
-.bl-dot--ok    { background: var(--bl-status-ok); }
-.bl-dot--warn  { background: var(--bl-status-warn-fill); }
-.bl-dot--error { background: var(--bl-status-error); }
-.bl-dot--info  { background: var(--bl-status-info); }
-.bl-dot--override { background: var(--bl-status-override); }
-.bl-dot--idle  { background: var(--bl-status-idle); }
+.bl-dot--ok    { --bl-dot-fill: var(--bl-lamp-ok);       --bl-dot-rim: var(--bl-status-ok); }
+.bl-dot--warn  { --bl-dot-fill: var(--bl-lamp-warn);     --bl-dot-rim: var(--bl-status-warn); }
+.bl-dot--error { --bl-dot-fill: var(--bl-lamp-error);    --bl-dot-rim: var(--bl-status-error); }
+.bl-dot--info  { --bl-dot-fill: var(--bl-lamp-info);     --bl-dot-rim: var(--bl-status-info); }
+.bl-dot--override { --bl-dot-fill: var(--bl-lamp-override); --bl-dot-rim: var(--bl-status-override); }
+.bl-dot--idle  { --bl-dot-fill: var(--bl-lamp-idle);     --bl-dot-rim: var(--bl-status-idle); }
 
-/* A pulsing dot, for an active alarm that has not been acknowledged. */
+/* A pulsing dot, for an active alarm that has not been acknowledged. A halo
+   grows around the lamp; the lamp itself never dims, so it reads at full
+   strength in every frame. */
 .bl-dot--pulse { animation: bl-pulse 1.6s var(--bl-ease) infinite; }
 
 @keyframes bl-pulse {
-  50% { opacity: 0.35; }
+  50% {
+    box-shadow: inset 0 0 0 var(--bl-border-w) var(--bl-dot-rim),
+                0 0 0 0.25rem color-mix(in srgb, var(--bl-dot-fill) 45%, transparent);
+  }
 }
 
 .bl-status {
@@ -1760,8 +1770,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-badge::before {
-  background: currentColor;
+  background: var(--bl-badge-lamp, currentColor);
   border-radius: 50%;
+  box-shadow: inset 0 0 0 var(--bl-border-w) currentColor;
   content: "";
   height: 0.375rem;
   width: 0.375rem;
@@ -1769,26 +1780,32 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-badge--ok {
   --bl-badge-c: var(--bl-status-ok);
+  --bl-badge-lamp: var(--bl-lamp-ok);
 }
 
 .bl-badge--warn {
   --bl-badge-c: var(--bl-status-warn);
+  --bl-badge-lamp: var(--bl-lamp-warn);
 }
 
 .bl-badge--error {
   --bl-badge-c: var(--bl-status-error);
+  --bl-badge-lamp: var(--bl-lamp-error);
 }
 
 .bl-badge--info {
   --bl-badge-c: var(--bl-status-info);
+  --bl-badge-lamp: var(--bl-lamp-info);
 }
 
 .bl-badge--override {
   --bl-badge-c: var(--bl-status-override);
+  --bl-badge-lamp: var(--bl-lamp-override);
 }
 
 .bl-badge--idle {
   --bl-badge-c: var(--bl-status-idle);
+  --bl-badge-lamp: var(--bl-lamp-idle);
 }
 
 /* An inline alert. The status shows in the tint, the rim and the title words. */

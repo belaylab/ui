@@ -79,13 +79,11 @@ Gap: the kit has no style for one stale value or one stale panel.
 - Green is `--bl-confirm`. Use it for a positive finish (`bl-btn--ok`), a valid field and the current source. Green is not a status.
 - Always put text or an icon next to a colour.
 - Show a critical state immediately. Put a `bl-banner--error` across the top of the window for a state that affects the full application. Put a `bl-alert--error` in the panel that has the problem. Give each one `role="alert"`.
-- Use `bl-dot--pulse` for an alarm that the operator has not acknowledged.
+- Status dots are bright lamps, because location and values have no colour. Use `bl-dot` for a status. Do not paint your own dots.
+- Use `bl-dot--pulse` for an alarm that the operator has not acknowledged. A halo pulses around the dot. The dot does not fade.
 - When more than one window state is on, the kit shows the state with the highest priority. `llms.txt` gives the order.
 
-Gaps:
-
-- The kit has no alarm list that sorts many alarms by priority.
-- The pulse fades the alarm dot too much.
+Gap: the kit has no alarm list that sorts many alarms by priority.
 
 ## 5. One meaning for each word
 
