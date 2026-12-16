@@ -4,13 +4,15 @@ DISCLOSURE: This was written by an LLM.
 
 Belay Lab UI is a CSS design system for broadcast signal-routing and device-control applications. It has dark and light themes. It contains no framework and has no build step.
 
+Belay Lab UI is for mission-critical applications. `GUIDE.md` gives its user-experience rules. The rules make operator errors hard. They also make each control show the state that the device confirms.
+
 Reference site: <https://belaylab.github.io/ui/>. The reference site shows each component, its markup, two example applications and a phone-size view of the reference site.
 
 ## Contents
 
 | Path | Contents |
 | --- | --- |
-| `css/bl.tokens.css` | The design tokens: colour, type, space, size and motion. To change the appearance, change this file only. |
+| `css/bl.tokens.css` | The design tokens: colour, type, space, size and motion. Do not change it. To change a value, set the token again in the CSS of your application. |
 | `css/bl.css` | The components. This file reads values from the tokens only. |
 | `fonts/` | `belay.css` and the fonts that it loads: Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono and Inter. |
 | `icons/lucide.svg` | The Lucide icon sprite, version 0.460.0. |
@@ -18,6 +20,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 | `js/guard.js` | Optional. Makes a `data-guard` button operate on the second press only. |
 | `js/number.js` | Optional. Makes the up and down buttons on a `bl-number-wrap` field operate. Without it, the browser shows its own buttons. |
 | `llms.txt` | Rules and a class list for AI coding agents. |
+| `GUIDE.md` | The user-experience rules for applications, and the gaps in the kit. |
 | `VERSION` | The release number. |
 | `index.html`, `demo/` | The reference site. Do not copy these into your application. |
 | `tools/` | The contrast check, the class check and the release script. |
@@ -31,9 +34,9 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 5. Add the links in the order that the example page shows.
 6. Serve the application over HTTP. Do not open it as a `file://` page, because the browser then blocks the icons and the fonts.
 
-The `belay-ui/` folder contains `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `VERSION`, the licence files and the changelog. `js/` and `llms.txt` are optional. Keep `llms.txt` if an AI agent writes code in your application.
+The `belay-ui/` folder contains `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `GUIDE.md`, `VERSION`, the licence files and the changelog. `js/` is optional. Keep `llms.txt` and `GUIDE.md` if an AI agent writes code in your application.
 
-Do not change the copied files. To change a value, set the token again in the CSS of your application.
+Do not change the copied files. To change a value, set the token again in the CSS of your application. When the kit has no class for a need, `GUIDE.md` tells you what to do.
 
 ### Example page
 
@@ -88,18 +91,18 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 
 **Theme.** Without `data-theme`, the page uses the theme of the operating system. For a control room, set `data-theme="dark"` on `<html>`. Then the monitors do not change when the operating system changes.
 
-**Scale.** All sizes are in `rem`. To make the full interface larger, set `html { font-size: 125%; }`. Do not use `zoom`. If you use `zoom` and a root font size together, the interface becomes too large.
+**Scale.** All sizes are in `rem`. To make the full interface larger, set `html { font-size: 130%; }`. Do not use `zoom`. If you use `zoom` and a root font size together, the interface becomes too large.
 
-**Density.** Set `data-density` on `<html>` or on one region. Use `1` for grids and logs, `2` for most pages and `3` for pages that the operator reads. The default is `2`.
+**Density.** Set `data-density` on `<html>` or on one region. Use `1` for grids and logs, `2` for most pages and `3` for pages that the operator reads and for touch panels. The default is `2`.
 
 **Phone layout.** Set `data-bl-layout="phone"` on `<html>`. This removes the minimum page width and puts splits, forms and dialogs in one column.
 
-**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. Thus, use one of these two methods:
+**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. It also sets the font size of `html`. Thus, use one of these two methods:
 
 - Set the values in the page and do not load `prefs.js`.
 - Load `prefs.js` as a classic script in `<head>`, before the style sheets. Then put `<span data-bl-prefs></span>` in a toolbar. The operator selects the values.
 
-**Guarded actions.** Add `data-guard="<what the action does>"` to a button. With `guard.js`, the first press arms the button and shows the text. A second press in 3 seconds does the action. To give more time, set `--bl-guard-window`.
+**Guarded actions.** Add `data-guard="<what the action does>"` to a button. With `guard.js`, the first press arms the button and shows the text. A second press in 3 seconds does the action. A double-click does not do the action. To give more time, set `--bl-guard-window`.
 
 ## Browser support
 
@@ -107,10 +110,11 @@ Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 120, or a later version. T
 
 ## Rules
 
-- **One accent colour.** The accent colour shows selection and focus only. Do not add a second accent colour.
+- **One accent colour.** The accent colour shows focus and the items that the operator selects to act on, for example table rows. Do not add a second accent colour.
+- **Location and values have no colour.** The current tab, page and menu item, and a pressed, checked or on control, are normal states. They use the neutral `--bl-current` and `--bl-latch` tokens.
 - **Six status states.** The states are ok, warn, error, info, override and idle. Always show a status with text or an icon, not with colour only.
 - **Dark cockpit.** A system that is good stays grey. Only states that need the operator have a colour: warn is yellow, error is red, override is blue and idle (no data) is purple. Info uses the accent blue.
-- **Green confirms.** `--bl-confirm` is the colour of `bl-btn--ok`, `bl-field--ok`, `bl-input--valid` and the current routing source.
+- **Green confirms.** `--bl-confirm` is the colour of `bl-btn--ok`, `bl-field--ok` and `bl-input--valid`. Use it also for the current routing source.
 - **Yellow is for changes that are not saved.** `bl-btn--commit` applies changes that the operator made. It has the same yellow as warn. Green `bl-btn--ok` completes a task, for example Done or Unlock. Do not use the two classes on one action.
 - **Red buttons are for actions that you cannot undo.** Use `bl-btn--danger` for these actions only.
 - **Corners come from tokens.** Controls have 8px corners and panels have 10px corners. Only menus, dialogs and toasts have a shadow.
@@ -125,7 +129,7 @@ More than one state can be on at the same time. The frame shows the state with t
 
 | Priority | Class | Frame | Meaning |
 | --- | --- | --- | --- |
-| 1 | `bl-state-offline` | Red, solid, pulses | The link to the device is down. Do not trust the data on the screen. |
+| 1 | `bl-state-offline` | Red, solid, pulses | The link that all data on the screen comes from is down. Do not trust the data on the screen. For one device, use `bl-conn--error`. |
 | 2 | `bl-state-fault` | Red, dashed | The device reports a fault. |
 | 3 | `bl-state-protect` | Teal, solid | The database has write protection. The operator cannot apply changes. |
 | 4 | `bl-state-commit` | Yellow, solid | This session has changes that are not saved. |

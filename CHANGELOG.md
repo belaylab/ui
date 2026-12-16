@@ -4,22 +4,26 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+- The version number starts again at 0.1.0. No release of 1.0.0 came from this repository. Until the trial in three applications ends, a minor release can remove or rename part of the public API. `AGENTS.md` lists the public API.
+- The files come from Belay Lab UI 1.0.0 in the belay-lab repository. The licence is the GNU General Public License, version 3 or later.
+- Each source file has an SPDX licence identifier.
+- `NOTICE.md` lists the licences of the fonts and the icons.
+- `bl-state-offline` is now only for the link that all data on the screen comes from. For one device, use `bl-conn--error` and show the age of its data.
+- `data-agent-secret` and `data-agent-hidden` are labels only. The kit does nothing with them.
+- `js/guard.js`: a double-click does not fire a guarded action. The guard keeps an `aria-describedby` value that the application sets.
+- The scale examples use 130%, a step that `js/prefs.js` gives. `prefs.js` sets the font size of `html`. Do not also set it in your CSS.
+- Dark cockpit for location and values: the current tab, sub tab, vertical tab, menu item, page and sort arrow, and a pressed, checked or on control, are now neutral. They do not use the accent. New tokens `--bl-current`, `--bl-latch`, `--bl-latch-hover`, `--bl-latch-muted` and `--bl-text-on-latch`. Removed: `--bl-accent-tab` and `--bl-accent-subtab`.
+- Status dots are bright lamps. New tokens `--bl-lamp-ok`, `--bl-lamp-warn`, `--bl-lamp-error`, `--bl-lamp-info`, `--bl-lamp-override` and `--bl-lamp-idle`. A rim in the status colour keeps 3:1 contrast on a light surface. `bl-dot` is now 12px. The dot in a `bl-badge` uses the same lamp colour.
+- `bl-dot--pulse` shows a halo around the dot. The dot does not fade.
+- New file `GUIDE.md`. It gives the user-experience rules for applications and lists the gaps in the kit. The release zip contains it.
 - Status colours follow the dark cockpit rule. `--bl-status-ok` is grey, `--bl-status-warn` and `--bl-commit` are yellow, `--bl-status-idle` (no data) is purple and `--bl-protect` is teal. `--bl-status-error` stays red.
 - New status state: override. Use `--bl-status-override` and the `--override` variant of `bl-dot`, `bl-badge`, `bl-alert`, `bl-banner`, `bl-toast`, `bl-icon` and `bl-modal__header`.
-- New token `--bl-confirm` and `--bl-confirm-hover`. These keep the green for `bl-btn--ok`, `bl-field--ok`, `bl-input--valid` and the current routing source.
+- New token `--bl-confirm` and `--bl-confirm-hover`. These keep the green for `bl-btn--ok`, `bl-field--ok` and `bl-input--valid`. No kit class shows the current routing source yet. Use `--bl-confirm` for it.
 - New class `bl-badge--idle`. A `bl-badge` with no state is now neutral grey.
-- `--bl-status-ok-hover`, `--bl-hue-amber`, `--bl-hue-amber-hover`, `--bl-hue-amber-fill` and `--bl-hue-magenta` are old names. They still work. They will go in 2.0.
+- Removed: `--bl-status-ok-hover`, `--bl-hue-amber`, `--bl-hue-amber-hover`, `--bl-hue-amber-fill` and `--bl-hue-magenta`. Use `--bl-confirm-hover`, `--bl-commit`, `--bl-status-warn` and `--bl-status-warn-fill`. `--bl-hue-magenta` has no replacement.
 - Window states: new `bl-state-fault`, `bl-state-warn`, `bl-state-busy` and `bl-state-standby`. Each frame is an inset outline, thus the content does not move. When more than one state is on, the frame shows the state with the highest priority.
 - New optional `js/number.js`. It makes the up and down buttons on a `bl-number-wrap` field operate.
-- A form label column grows to fit its labels. `bl-form__label--after` is an old name. It still works. It will go in 2.0.
+- A form label column grows to fit its labels. Removed: `bl-form__label--after`.
 - On-accent text stays visible when the operator hovers over a commit, ok or danger button.
 - The reference site has no router demo. The log demo is new, and the phone demo shows the reference site at phone size.
 - `bl-alert`, `bl-toast` and `bl-conn--ok`/`--warn` have a full rim in the status colour. They have no coloured bar on the left edge. The icon and the words show the status.
-
-## 1.0.0
-
-The first release from this repository. The files are the same as Belay Lab UI 1.0.0 in the belay-lab repository, with these changes:
-
-- The licence is the GNU General Public License, version 3 or later.
-- Each source file has an SPDX licence identifier.
-- `NOTICE.md` lists the licences of the fonts and the icons.

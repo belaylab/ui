@@ -481,14 +481,14 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-btn--selected,
 .bl-btn[aria-pressed="true"],
 .bl-btn-check:checked + .bl-btn {
-  background-color: var(--bl-accent);
-  color: var(--bl-text-on-accent);
+  background-color: var(--bl-latch);
+  color: var(--bl-text-on-latch);
 }
 
 .bl-btn--selected:hover,
 .bl-btn[aria-pressed="true"]:hover,
 .bl-btn-check:checked + .bl-btn:hover {
-  background-color: var(--bl-accent-hover);
+  background-color: var(--bl-latch-hover);
 }
 
 /* --- Outline: the secondary / cancel action ---------------------------- */
@@ -1020,8 +1020,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-check__input:hover:not(:disabled) { border-color: var(--bl-edge-light); }
 
 .bl-check__input:checked {
-  background-color: var(--bl-accent);
-  border-color: var(--bl-accent);
+  background-color: var(--bl-latch);
+  border-color: var(--bl-latch);
 }
 
 .bl-check__input[type="checkbox"]:checked {
@@ -1029,8 +1029,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-check__input[type="checkbox"]:indeterminate {
-  background-color: var(--bl-accent);
-  border-color: var(--bl-accent);
+  background-color: var(--bl-latch);
+  border-color: var(--bl-latch);
   background-image: var(--bl-glyph-dash);
 }
 
@@ -1045,7 +1045,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   opacity: 0.6;
 }
 
-.bl-check__input:disabled:checked { background-color: var(--bl-accent-muted); }
+.bl-check__input:disabled:checked { background-color: var(--bl-latch-muted); }
 
 .bl-check__label {
   color: var(--bl-text);
@@ -1091,12 +1091,12 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-switch__input:checked {
-  background-color: var(--bl-accent);
-  border-color: var(--bl-accent);
+  background-color: var(--bl-latch);
+  border-color: var(--bl-latch);
 }
 
 .bl-switch__input:checked::after {
-  background: var(--bl-text-on-accent);
+  background: var(--bl-text-on-latch);
   transform: translateX(0.875rem);
 }
 
@@ -1150,12 +1150,6 @@ textarea::-webkit-scrollbar-thumb:hover {
    right-aligned, so the field steps in; padding on the label would not show. */
 .bl-form__label--indent + .bl-form__field { padding-left: var(--bl-space-7); }
 
-/* A left-aligned label. Kept for 1.x applications; remove in 2.0. */
-.bl-form__label--after {
-  justify-self: start;
-  text-align: left;
-}
-
 .bl-fieldset {
   border-radius: var(--bl-radius-panel);
   border: var(--bl-border-w) solid var(--bl-edge-soft);
@@ -1176,7 +1170,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 /* 10  TABS ================================================================ */
 
 /* Tabs are a segmented track: the selected tab is a solid block with a
-   2px accent bar across its top edge. */
+   2px neutral bar across its top edge (dark cockpit: location is normal). */
 .bl-tabs {
   border-radius: var(--bl-radius-panel) var(--bl-radius-panel) 0 0;
   background: var(--bl-surface-sunken);
@@ -1212,8 +1206,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-tab[aria-selected="true"],
 .bl-tab.active {
   background: var(--bl-surface-control);
-  box-shadow: inset 0 2px 0 0 var(--bl-accent);
-  color: var(--bl-accent);
+  box-shadow: inset 0 2px 0 0 var(--bl-current);
+  color: var(--bl-text-strong);
+  font-weight: var(--bl-weight-bold);
 }
 
 .bl-tab:disabled {
@@ -1228,7 +1223,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-tabs--sub .bl-tab[aria-selected="true"],
 .bl-tabs--sub .bl-tab.active {
-  background: var(--bl-accent-subtab);
+  background: var(--bl-surface-control);
 }
 
 /* Vertical tabs, for settings trees with long labels. */
@@ -1242,7 +1237,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: 12.5rem;
 }
 
-/* Square on the bar side, so the accent bar runs straight. */
+/* Square on the bar side, so the bar runs straight. */
 .bl-tabs--vertical .bl-tab {
   border-radius: var(--bl-radius-control) 0 0 var(--bl-radius-control);
   padding: var(--bl-space-4) var(--bl-space-5);
@@ -1251,7 +1246,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-tabs--vertical .bl-tab[aria-selected="true"],
 .bl-tabs--vertical .bl-tab.active {
-  box-shadow: inset calc(-1 * var(--bl-accent-bar-w)) 0 0 0 var(--bl-accent);
+  box-shadow: inset calc(-1 * var(--bl-accent-bar-w)) 0 0 0 var(--bl-current);
 }
 
 .bl-tabpanel { display: none; }
@@ -1299,8 +1294,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-menu__item.active,
 .bl-menu__item[aria-current="true"] {
-  background-color: var(--bl-accent-wash);
-  color: var(--bl-accent);
+  box-shadow: inset var(--bl-accent-bar-w) 0 0 0 var(--bl-current);
+  color: var(--bl-text-strong);
+  font-weight: var(--bl-weight-bold);
 }
 
 .bl-menu__item:disabled,
@@ -1681,12 +1677,12 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-table th[aria-sort="ascending"]::after {
-  border-bottom: 0.3125rem solid var(--bl-accent);
+  border-bottom: 0.3125rem solid var(--bl-current);
   transform: translateY(-60%);
 }
 
 .bl-table th[aria-sort="descending"]::after {
-  border-top: 0.3125rem solid var(--bl-accent);
+  border-top: 0.3125rem solid var(--bl-current);
   transform: translateY(-40%);
 }
 
@@ -1713,28 +1709,38 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* 16  STATUS ============================================================== */
 
-/* A 10px dot. Always next to a word — the dot speeds up a return visit, the
-   word is what makes it legible to someone colour-blind or new. */
+/* A 12px lamp. Always next to a word — the dot speeds up a return visit, the
+   word is what makes it legible to someone colour-blind or new. The inset
+   rim in the text-safe hue keeps a bright fill at 3:1 on a light surface. */
 .bl-dot {
+  --bl-dot-fill: var(--bl-lamp-ok);
+  --bl-dot-rim: var(--bl-status-ok);
+  background: var(--bl-dot-fill);
   border-radius: 50%;
+  box-shadow: inset 0 0 0 var(--bl-border-w) var(--bl-dot-rim);
   display: inline-block;
   flex: 0 0 auto;
-  height: 0.625rem;
-  width: 0.625rem;
+  height: 0.75rem;
+  width: 0.75rem;
 }
 
-.bl-dot--ok    { background: var(--bl-status-ok); }
-.bl-dot--warn  { background: var(--bl-status-warn-fill); }
-.bl-dot--error { background: var(--bl-status-error); }
-.bl-dot--info  { background: var(--bl-status-info); }
-.bl-dot--override { background: var(--bl-status-override); }
-.bl-dot--idle  { background: var(--bl-status-idle); }
+.bl-dot--ok    { --bl-dot-fill: var(--bl-lamp-ok);       --bl-dot-rim: var(--bl-status-ok); }
+.bl-dot--warn  { --bl-dot-fill: var(--bl-lamp-warn);     --bl-dot-rim: var(--bl-status-warn); }
+.bl-dot--error { --bl-dot-fill: var(--bl-lamp-error);    --bl-dot-rim: var(--bl-status-error); }
+.bl-dot--info  { --bl-dot-fill: var(--bl-lamp-info);     --bl-dot-rim: var(--bl-status-info); }
+.bl-dot--override { --bl-dot-fill: var(--bl-lamp-override); --bl-dot-rim: var(--bl-status-override); }
+.bl-dot--idle  { --bl-dot-fill: var(--bl-lamp-idle);     --bl-dot-rim: var(--bl-status-idle); }
 
-/* A pulsing dot, for an active alarm that has not been acknowledged. */
+/* A pulsing dot, for an active alarm that has not been acknowledged. A halo
+   grows around the lamp; the lamp itself never dims, so it reads at full
+   strength in every frame. */
 .bl-dot--pulse { animation: bl-pulse 1.6s var(--bl-ease) infinite; }
 
 @keyframes bl-pulse {
-  50% { opacity: 0.35; }
+  50% {
+    box-shadow: inset 0 0 0 var(--bl-border-w) var(--bl-dot-rim),
+                0 0 0 0.25rem color-mix(in srgb, var(--bl-dot-fill) 45%, transparent);
+  }
 }
 
 .bl-status {
@@ -1764,8 +1770,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-badge::before {
-  background: currentColor;
+  background: var(--bl-badge-lamp, currentColor);
   border-radius: 50%;
+  box-shadow: inset 0 0 0 var(--bl-border-w) currentColor;
   content: "";
   height: 0.375rem;
   width: 0.375rem;
@@ -1773,26 +1780,32 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-badge--ok {
   --bl-badge-c: var(--bl-status-ok);
+  --bl-badge-lamp: var(--bl-lamp-ok);
 }
 
 .bl-badge--warn {
   --bl-badge-c: var(--bl-status-warn);
+  --bl-badge-lamp: var(--bl-lamp-warn);
 }
 
 .bl-badge--error {
   --bl-badge-c: var(--bl-status-error);
+  --bl-badge-lamp: var(--bl-lamp-error);
 }
 
 .bl-badge--info {
   --bl-badge-c: var(--bl-status-info);
+  --bl-badge-lamp: var(--bl-lamp-info);
 }
 
 .bl-badge--override {
   --bl-badge-c: var(--bl-status-override);
+  --bl-badge-lamp: var(--bl-lamp-override);
 }
 
 .bl-badge--idle {
   --bl-badge-c: var(--bl-status-idle);
+  --bl-badge-lamp: var(--bl-lamp-idle);
 }
 
 /* An inline alert. The status shows in the tint, the rim and the title words. */
@@ -1947,8 +1960,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-state-protect { outline-color: var(--bl-protect);      outline-style: solid; }
 .bl-state-fault   { outline-color: var(--bl-status-error); outline-style: dashed; }
 
-/* The link to the device is down: nothing else on screen can be trusted, so
-   it outranks every other state and pulses to be seen across a room. It
+/* The link that all screen data comes from is down: nothing else on
+   screen can be trusted, so it outranks every other state and pulses to be
+   seen across a room. It
    goes steady under reduced motion. */
 .bl-state-offline {
   animation: bl-offline 1.6s ease-in-out infinite;
@@ -2489,11 +2503,11 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-pagination [aria-current="page"] {
-  background-color: var(--bl-accent);
-  color: var(--bl-text-on-accent);
+  background-color: var(--bl-latch);
+  color: var(--bl-text-on-latch);
 }
 
-.bl-pagination [aria-current="page"]:hover { background-color: var(--bl-accent-hover); }
+.bl-pagination [aria-current="page"]:hover { background-color: var(--bl-latch-hover); }
 
 .bl-pagination__gap {
   color: var(--bl-text-muted);

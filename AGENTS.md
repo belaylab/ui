@@ -1,19 +1,41 @@
 # AGENTS.md
 
-Rules for people and coding agents who change this repository. `README.md` tells application developers how to use Belay Lab UI. `llms.txt` tells agents in other repositories how to build with it.
+Rules for people and coding agents who change this repository. `README.md` tells application developers how to use Belay Lab UI. `llms.txt` tells agents in other repositories how to build with it. `GUIDE.md` gives them the user-experience rules.
+
+## Goals
+
+- Belay Lab UI is the user-experience product of Belay Lab. It is for mission-critical broadcast-engineering applications. The CSS is one part. The rules in `GUIDE.md` are the other part.
+- The kit must make human error hard, feel ergonomic, have controls that tell the truth, and give the same keyboard behaviour in each application.
+- Operators need the application to work each time. Appearance is not a goal.
+- Agents in three application repositories will put the kit into those applications. This is a trial. Their feedback decides the next versions. A change that helps an agent build a correct screen comes before polish on the reference site.
+- A separate repository will hold the test suite. It will test the kit, the conformance of applications and operator errors, and it will analyse screenshots.
+- These decisions are open: whether the kit also gives a written keyboard contract next to its scripts, the dictionary template for application repositories, the words for the six status states, and an agent skill for the kit.
+
+### Road to 1.0
+
+- 1.0 contains more than CSS: framework-free behaviour scripts (menus, tabs, dialogs, grids, tooltips), the missing components (`GUIDE.md` lists the gaps) and starter templates for applications.
+- Agents get components the way shadcn/ui gives them: by name, with the markup, the script and the rules together. The form of this (files, a command-line tool or an MCP server) is open.
+- Standards: WCAG 2.2 AA everywhere, and AAA (7:1) for critical values and alarms. Each status stays clear to colour-blind operators and from across a control room. Use the lessons of industrial and aviation interfaces, for example ISA-101 (operator displays), ISA-18.2 (alarm management) and aircraft alert levels.
+- Browsers: current Chromium (Chrome, Edge, kiosks), Safari on macOS and iPadOS, and Firefox.
+- Reference site: keep the component catalogue. Make the demos real applications with real broadcast data. Add stress pages with the worst content (long names, many items, empty states, alarms, old data) for tests and screenshots.
+- Seriousness tiers: an application that shows the state of a coffee machine and one that checks the bit rate of a signal on air need different rules. The kit will define tiers of compliance. Each tier says which rules apply (alarm handling, guards, AAA contrast, stale-data marks). The tiers are not defined yet.
+- Languages: 1.0 supports translation and right-to-left scripts. The CSS does not do this yet. In new CSS, use logical properties (`inline-start`, not `left`). Layouts must survive longer words.
+- Licence: a move from GPL-3.0-or-later to the Unlicense is planned. It waits for confirmation that Belay Lab holds the rights. Until then, the GPL rules below apply. Third-party fonts and icons keep their own licences.
+- `PRODUCT.md` gives the product context in the form that the impeccable skill reads. Keep it true.
 
 ## What this is
 
-Belay Lab UI is a static CSS design system. The release is plain files: `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `VERSION`, `LICENSE` and `NOTICE.md`. There is no build step and no package manager. `index.html` and `demo/` are the reference site, which GitHub Pages serves from `main`.
+Belay Lab UI is a static CSS design system. The release is plain files: `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `GUIDE.md`, `VERSION`, `LICENSE`, `NOTICE.md`, `README.md` and `CHANGELOG.md`. `tools/release.sh` is the list. There is no build step and no package manager. `index.html` and `demo/` are the reference site, which GitHub Pages serves from `main`.
 
 ## Do a check of a change
 
 - Serve the repository over HTTP (`python3 -m http.server`). Do not use `file://`: Chrome then blocks the icon sprite and the fonts.
-- Look at the change in `index.html` and in the four pages in `demo/`. `index.html` has one `<section id>` for each component group, in the order of the numbered sections in `bl.css`. The URL parameters `?theme=dark|light`, `?scale=125`, `?only=id,id` and `?instant` help with screenshots.
-- Look at the two themes, at `prefers-reduced-motion`, and at 125% scale.
+- Look at the change in `index.html` and in the three pages in `demo/`. `index.html` has one `<section id>` for each component group, in the order of the numbered sections in `bl.css`. The URL parameters `?theme=dark|light`, `?scale=130`, `?only=id,id` and `?instant` help with screenshots.
+- Look at the two themes, at `prefers-reduced-motion`, and at 130% scale.
 - `node tools/contrast.mjs` must exit 0. `--dump` prints each resolved token: compare the output before and after a token change. `--worst` gives the ratios that the comments in `bl.tokens.css` quote.
 - `node tools/classes.mjs` must print "All … defined and shown". Each `.bl-*` class in `bl.css` needs an example in `index.html`, and no page can use a class that `bl.css` does not define.
 - CI runs the two checks on each pull request.
+- `review/` holds dated review reports. Each report is a record of one review. Do not update an old report: write a new one. Screenshots stay out of git.
 
 ## Architecture
 
@@ -27,7 +49,8 @@ Belay Lab UI is a static CSS design system. The release is plain files: `css/`, 
 ## Design rules
 
 - Corners come only from radius tokens: 8px controls and inputs, 10px panels and overlays, pill chips, 4px marks. Controls have a 1px rim. Only overlays (menus, dialogs, toasts) have a drop shadow.
-- One accent colour, `--bl-accent`, for selection and focus only.
+- One accent colour, `--bl-accent`, for focus and for items that the operator selects to act on (table rows, chips).
+- Dark cockpit also applies to location and values. The current tab, page and menu item use `--bl-current`. A pressed, checked or on control uses `--bl-latch`. They have no hue.
 - Six status states: ok, warn, error, info, override, idle. Always pair a colour with text or an icon.
 - Dark cockpit: ok (good) is grey and idle (no data) is purple, on purpose. Green is `--bl-confirm` (bl-btn--ok, valid fields, the current source), not a status.
 - `--bl-commit` and `--bl-status-warn` have the same colour but not the same meaning. Commit is changes that the operator has not applied. Warn is device or system state.
@@ -40,6 +63,7 @@ Belay Lab UI is a static CSS design system. The release is plain files: `css/`, 
 
 - Write `README.md`, `CHANGELOG.md` and the prose on the reference site in ASD-STE100 Simplified Technical English: one instruction in each sentence, active voice, simple tenses, 20 words or fewer in an instruction and 25 or fewer in a description.
 - Keep `llms.txt` short and exact. Update it when you add, rename or remove a class, token or attribute.
+- Write `GUIDE.md` in STE. When the kit fills a gap that `GUIDE.md` names, update the gap.
 - Code comments give the reason, a browser quirk or a unit. Do not say what the code does.
 - Each source file starts with `SPDX-License-Identifier: GPL-3.0-or-later`. Third-party files keep their own licence; list them in `NOTICE.md`.
 
@@ -47,5 +71,7 @@ Belay Lab UI is a static CSS design system. The release is plain files: `css/`, 
 
 - Each change goes to `main` through a pull request. Keep one subject in each commit so that the history is easy to audit.
 - Add a line under "Unreleased" in `CHANGELOG.md` for each change that an application can see.
-- Classes, tokens, `data-*` attributes, the required markup, file paths and font family names are the public API. Removing or renaming one is a major release. Additions are minor releases. Visual fixes are patch releases.
+- Classes, tokens, `data-*` attributes, the required markup, file paths and font family names are the public API.
+- The kit is at version 0.x until the trial ends. In 0.x, a minor release can remove or rename part of the public API. Additions and visual fixes are patch releases. Each change still gets a line in `CHANGELOG.md`.
+- From 1.0, removing or renaming part of the public API is a major release. Additions are minor releases. Visual fixes are patch releases.
 - To release, set `VERSION`, move the "Unreleased" lines under the new version, and push a tag `v<VERSION>`. The release workflow then attaches the zip and `SHA256SUMS` to a GitHub release.

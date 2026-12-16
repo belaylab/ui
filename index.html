@@ -112,11 +112,11 @@
       </div>
 
       <section class="demo-sec" id="intro" style="gap: var(--bl-space-4)">
-        <h1 style="margin:0; font-size: var(--bl-text-xl); color: var(--bl-text-strong)">Belay Lab UI <span class="bl-badge bl-badge--info" data-version>1.0.0</span></h1>
+        <h1 style="margin:0; font-size: var(--bl-text-xl); color: var(--bl-text-strong)">Belay Lab UI <span class="bl-badge bl-badge--info" data-version>0.1.0</span></h1>
         <p>Belay Lab UI is a CSS design system for signal-routing and device-control applications. Each example on this page is live. Its markup is below it.</p>
         <p id="reduced-note" class="bl-note bl-note--warn" hidden>Reduced motion is on. Pulses stop. Spinners turn slowly.</p>
         <dl class="demo-rules">
-          <dt>One accent</dt><dd>Blue shows selection and focus only.</dd>
+          <dt>One accent</dt><dd>Blue shows focus and the items that the operator selects to act on. The current tab and a pressed or checked control have no colour.</dd>
           <dt>Dark cockpit</dt><dd>Good is grey. Only states that need the operator have a colour: warn is yellow, error is red, override is blue and no data is purple. Always show a state with text or an icon, not with colour only.</dd>
           <dt>Yellow is unsaved</dt><dd><code>bl-btn--commit</code> and <code>bl-state-commit</code> show changes that are not saved. Green <code>bl-btn--ok</code> confirms and completes a task.</dd>
           <dt>Tokens only</dt><dd>Components use tokens for each colour, size and radius. Page CSS is for layout only.</dd>
@@ -229,7 +229,7 @@
         </div></div>
         <p><strong>Scale</strong> makes the full interface larger for a screen that the operator reads from a distance. All sizes are <code>rem</code>, so the interface follows the root font size: 100, 115, 130 or 150%. The toolbar sets density and scale. <code>js/prefs.js</code> keeps them for each operator.</p>
         <div class="demo-ex"><div class="demo-ex__view">
-<pre><code>html { font-size: 125%; }  /* a control room read from across the room */</code></pre>
+<pre><code>html { font-size: 130%; }  /* a control room read from across the room */</code></pre>
         </div></div>
         <p class="bl-note bl-note--warn">Do not use <code>zoom</code>. If you use <code>zoom</code> and a root font size together, the interface becomes too large. <code>@media</code> breakpoints in <code>rem</code> use the initial font size of the browser, not the font size of <code>html</code>.</p>
       </section>
@@ -741,7 +741,7 @@
         <p>A frame around the full window is the strongest signal. Put the class on the outermost element and also show the state in words. The frame is an inset outline, thus the content does not move when the frame comes on.</p>
         <p>More than one state can be on at the same time. The frame shows the state with the highest priority. The list starts with the highest priority:</p>
         <ol>
-          <li><code>bl-state-offline</code>: the link to the device is down. The frame pulses.</li>
+          <li><code>bl-state-offline</code>: the link that all data on the screen comes from is down. The frame pulses.</li>
           <li><code>bl-state-fault</code>: the device reports a fault.</li>
           <li><code>bl-state-protect</code>: the database has write protection.</li>
           <li><code>bl-state-commit</code>: changes that are not saved.</li>
@@ -790,7 +790,7 @@
             <button class="bl-btn" data-guard="Unavailable while offline." disabled>Disabled</button>
           </div>
         </div>
-        <p><code>data-agent-secret</code> lets an agent fill a field but not read it. <code>data-agent-hidden</code> hides a region from agents. The two attributes do not change the appearance of the page.</p>
+        <p><code>data-agent-secret</code> and <code>data-agent-hidden</code> are labels for agent tools. The kit does nothing with them, and they do not change the appearance of the page.</p>
       </section>
 
       <!-- ============================================================= REFERENCE -->
@@ -861,7 +861,6 @@
             <label class="bl-form__label" for="v-1">Short</label><div class="bl-form__field"><input id="v-1" class="bl-input bl-input--valid bl-w-xs" value="ok"></div>
             <div class="bl-form__gap"></div>
             <label class="bl-form__label bl-form__label--indent" for="v-2">Dependent</label><div class="bl-form__field"><textarea id="v-2" class="bl-textarea bl-textarea--fixed bl-w-lg" rows="1">fixed size</textarea></div>
-            <label class="bl-form__label bl-form__label--after" for="v-3">After</label><div class="bl-form__field"><input id="v-3" class="bl-input bl-w-auto" value="auto width"></div>
             <label class="bl-form__label" for="v-3">Auto</label><div class="bl-form__field"><input id="v-3" class="bl-input bl-w-auto" value="auto width"></div>
           </div>
           <div class="bl-form bl-form--label-lg" style="margin-top: var(--bl-space-5)">
@@ -925,7 +924,7 @@
         </div></div>
       </section>
 
-      <p class="demo-foot">Belay Lab UI <span data-version>1.0.0</span> &middot; <a href="https://github.com/belaylab/ui">Source</a> &middot; GPL-3.0-or-later. Fonts: SIL OFL 1.1. Icons: Lucide, ISC.</p>
+      <p class="demo-foot">Belay Lab UI <span data-version>0.1.0</span> &middot; <a href="https://github.com/belaylab/ui">Source</a> &middot; GPL-3.0-or-later. Fonts: SIL OFL 1.1. Icons: Lucide, ISC.</p>
     </main>
   </div>
 

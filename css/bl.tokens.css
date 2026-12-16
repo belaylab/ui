@@ -4,14 +4,13 @@
    A hard-edged, near-black design system for dense signal-routing and
    device-control UIs.
 
-   This is the ONLY file you should edit to re-skin the system.
-   Every rule in bl.css reads from these custom properties, so
-   changing a value here propagates everywhere. Never hard-code a colour
-   in a component.
+   In this repository, re-skin the system here only: bl.css reads every
+   value from these properties. An application never edits this file; it
+   sets a token again in its own CSS, so a new release can replace the kit.
 
    Scaling: sizes are rem, so the whole UI scales with the root font size.
    To enlarge it (a control-room monitor read from a distance), set
-   html { font-size: 125%; } in page CSS. Do not use `zoom`, and do not
+   html { font-size: 130%; } in page CSS (a prefs.js step). Do not use `zoom`, and do not
    combine the two. Hairlines (borders, rims, bars, scrollbars) stay px so
    they remain crisp; the large scrollbar (bl-scroll--lg) is rem so it
    grows with the UI. @media breakpoints in rem follow the browser's initial
@@ -78,13 +77,15 @@
   --bl-hue-royal:            light-dark(#1d4ed8, #7ea2ff);  /* bluer than periwinkle, so override never reads as selection */
   --bl-hue-purple:           light-dark(#6d28b8, #c59bff);
   --bl-hue-teal:             light-dark(#0f766e, #2dd4bf);
-  /* Old names, kept so an application that reads them still resolves. Remove in 2.0. */
-  --bl-hue-amber:            var(--bl-hue-yellow);
-  --bl-hue-amber-hover:      var(--bl-hue-yellow-hover);
-  --bl-hue-amber-fill:       var(--bl-hue-yellow-fill);
-  --bl-hue-magenta:          light-dark(#b02a78, #d0559b);
   --bl-hue-orange:           light-dark(#c2410c, #e8673c);
   --bl-hue-grey:             light-dark(#454b54, #a9b0ba);
+  /* Lamp fills: saturated, for status dots only. Light-theme lamps can be
+     below 3:1 on white, so each dot gets a rim in its text-safe hue. */
+  --bl-hue-yellow-lamp:      light-dark(#facc15, #ffd60a);
+  --bl-hue-red-lamp:         light-dark(#ef3b3b, #ff5257);
+  --bl-hue-blue-lamp:        light-dark(#0ea5e9, #38bdf8);
+  --bl-hue-royal-lamp:       light-dark(#3b6ff6, #6f95ff);
+  --bl-hue-purple-lamp:      light-dark(#a855f7, #b57bff);
 
 
   /* ----------------------------------------------------------------------
@@ -96,8 +97,15 @@
   --bl-accent-hover:     var(--bl-hue-periwinkle-hover);  /* 8.78:1 dk · 9.28:1 lt */
   --bl-accent-muted:     color-mix(in srgb, var(--bl-accent) 60%, transparent);
   --bl-accent-wash:      light-dark(rgba(7, 84, 120, 0.10), rgba(69, 189, 240, 0.14));
-  --bl-accent-tab:       color-mix(in srgb, var(--bl-accent) 10%, transparent);
-  --bl-accent-subtab:    color-mix(in srgb, var(--bl-accent) 7%, transparent);
+
+  /* Dark cockpit: where the operator is (tab, page, menu item) and what a
+     control is set to (pressed, checked, on) are normal states, so they
+     have no hue. The accent stays for focus and for items selected to act on. */
+  --bl-current:          var(--bl-text-strong);   /* location mark: tab bar, sort arrow */
+  --bl-latch:            var(--bl-text-muted);    /* pressed, checked or on */
+  --bl-latch-hover:      var(--bl-text);
+  --bl-latch-muted:      color-mix(in srgb, var(--bl-latch) 60%, transparent);
+  --bl-text-on-latch:    var(--bl-text-on-accent);  /* same ink as the check glyphs */
 
   --bl-danger-hover:     var(--bl-hue-red-hover);
   --bl-commit:           var(--bl-hue-yellow);  /* unsaved work, shares warn yellow · 10.35:1 dk · 6.76:1 lt */
@@ -108,7 +116,6 @@
      the green. */
   --bl-confirm:          var(--bl-hue-green);  /* 7.69:1 dk · 6.04:1 lt */
   --bl-confirm-hover:    var(--bl-hue-green-hover);
-  --bl-status-ok-hover:  var(--bl-confirm-hover);  /* old name; remove in 2.0 */
   --bl-brand:            #45bdf0;       /* top-level navigation chrome only   */
   /* Routing state on a control surface. view = the destination being looked
      at or staged for change; the current source takes confirm. The idle
@@ -132,6 +139,15 @@
   /* Warn as a fill (progress, dots). Brighter than the text-safe warn in
      light mode; still ≥3:1 against the white track. */
   --bl-status-warn-fill: var(--bl-hue-yellow-fill);
+  /* Status lamps: the dot fill. Dark cockpit makes location and values
+     neutral, so the states that need the operator can be bright. Ok stays
+     grey. The rim (the status token) carries the 3:1 non-text contrast. */
+  --bl-lamp-ok:          var(--bl-status-ok);
+  --bl-lamp-warn:        var(--bl-hue-yellow-lamp);
+  --bl-lamp-error:       var(--bl-hue-red-lamp);
+  --bl-lamp-info:        var(--bl-hue-blue-lamp);
+  --bl-lamp-override:    var(--bl-hue-royal-lamp);
+  --bl-lamp-idle:        var(--bl-hue-purple-lamp);
 
 
   /* ----------------------------------------------------------------------
