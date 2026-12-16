@@ -20,7 +20,7 @@ Rules for people and coding agents who change this repository. `README.md` tells
 - Reference site: keep the component catalogue. Make the demos real applications with real broadcast data. Add stress pages with the worst content (long names, many items, empty states, alarms, old data) for tests and screenshots.
 - Seriousness tiers: an application that shows the state of a coffee machine and one that checks the bit rate of a signal on air need different rules. The kit will define tiers of compliance. Each tier says which rules apply (alarm handling, guards, AAA contrast, stale-data marks). The tiers are not defined yet.
 - Languages: 1.0 supports translation and right-to-left scripts. The CSS does not do this yet. In new CSS, use logical properties (`inline-start`, not `left`). Layouts must survive longer words.
-- Licence: a move from GPL-3.0-or-later to the Unlicense is planned. It waits for confirmation that Belay Lab holds the rights. Until then, the GPL rules below apply. Third-party fonts and icons keep their own licences.
+- Licence: the Unlicense (public domain). Third-party fonts and icons keep their own licences; `NOTICE.md` lists them.
 - `PRODUCT.md` gives the product context in the form that the impeccable skill reads. Keep it true.
 
 ## What this is
@@ -66,7 +66,7 @@ Belay Lab UI is a static CSS design system. The release is plain files: `css/`, 
 - Keep `llms.txt` short and exact. Update it when you add, rename or remove a class, token or attribute.
 - Write `GUIDE.md` in STE. When the kit fills a gap that `GUIDE.md` names, update the gap.
 - Code comments give the reason, a browser quirk or a unit. Do not say what the code does.
-- Each source file starts with `SPDX-License-Identifier: GPL-3.0-or-later`. Third-party files keep their own licence; list them in `NOTICE.md`.
+- Each source file starts with `SPDX-License-Identifier: Unlicense`. Third-party files keep their own licence; list them in `NOTICE.md`.
 
 ## Changes and releases
 

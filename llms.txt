@@ -1,6 +1,6 @@
 # Belay Lab UI CSS — rules for LLMs
 Light/dark CSS for broadcast device-control UIs, in the Belay Lab style. Prefix bl-, BEM (block__el--mod). [x] = optional modifier.
-Reference with live examples: https://belaylab.github.io/ui/ · Source: https://github.com/belaylab/ui (GPL-3.0-or-later).
+Reference with live examples: https://belaylab.github.io/ui/ · Source: https://github.com/belaylab/ui (Unlicense; fonts OFL 1.1, icons ISC).
 Load: <meta name="color-scheme" content="light dark"> → js/prefs.js (optional, classic script, in <head>) → fonts/belay.css (Belay Lab fonts; bl.tokens.css does not load them, and without this link the page falls back to system-ui with no error) → css/bl.tokens.css → css/bl.css → page CSS. Optional js/guard.js and js/number.js at the end of <body>. Vendor the release folder belay-ui/ (css/ fonts/ icons/ js/ llms.txt GUIDE.md VERSION LICENSE NOTICE.md README.md CHANGELOG.md) as is; never edit the copied files; fonts/belay.css loads faces from its own folder. prefs.js owns theme/density/scale: it overwrites data-theme and data-density on <html> and sets the html font size. Pin them or load it, not both.
 Browsers: Chrome 123, Safari 17.5, Firefox 121 or later (light-dark(), :has()).
 

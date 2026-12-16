@@ -182,6 +182,6 @@ node tools/llms.mjs
 
 ## Licence
 
-Belay Lab UI is free software under the GNU General Public License, version 3 or any later version. Refer to `LICENSE`.
+Belay Lab UI is in the public domain under the Unlicense. You can copy, change and use it in open or closed applications. You do not have to give credit. Refer to `LICENSE`.
 
 The fonts and the icons have their own licences. Refer to `NOTICE.md`.

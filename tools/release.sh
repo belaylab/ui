@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: Unlicense
 # Builds dist/belay-lab-ui-<VERSION>.zip, the files an application copies, plus SHA256SUMS.
 # The zip holds one belay-ui/ folder so that it unpacks next to other vendored code.
 set -eu

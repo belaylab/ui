@@ -1,12 +1,10 @@
 # Notices
 
-Belay Lab UI is free software. You can redistribute it and change it under the terms of the GNU General Public License, version 3 or any later version. Refer to `LICENSE` for the full text.
-
-Copyright (C) 2026 the Belay Lab UI authors.
+Belay Lab UI is in the public domain under the Unlicense. Refer to `LICENSE` for the full text.
 
 ## Third-party files
 
-These files have their own licences. The GPL does not apply to them.
+These files have their own licences. The Unlicense does not apply to them.
 
 | Files | Project | Licence | Licence text |
 | --- | --- | --- | --- |
@@ -19,4 +17,4 @@ Keep `fonts/OFL.txt` and `icons/LICENSE` with these files when you copy them.
 
 ## Name and logo
 
-The GPL gives no rights to the Belay Lab name or logo. The logo files in `demo/img/` are for the reference site.
+The Unlicense gives no rights to the Belay Lab name or logo. The logo files in `demo/img/` are for the reference site.
