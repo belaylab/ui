@@ -4,6 +4,7 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+- Drawer content keeps the open width while the drawer moves, so it slides in whole and its text does not wrap again. New tokens `--bl-drawer-w` and `--bl-drawer-w-wide`.
 ## 0.2.0
 
 - New class `bl-menu--end`: the menu opens towards the start, for a trigger near the end of the page.

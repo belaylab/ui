@@ -1569,7 +1569,11 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* An edge panel that slides over content rather than displacing it, so the
    grid behind keeps its scroll position. */
+/* The box grows; its content keeps the open width and stays against the
+   moving edge, so it slides in whole and never wraps or squeezes. */
 .bl-drawer {
+  --bl-drawer-size: var(--bl-drawer-w);
+  align-items: flex-end;
   background: var(--bl-surface-raised);
   border-right: var(--bl-border-w) solid var(--bl-edge-hard);
   bottom: 0;
@@ -1588,9 +1592,15 @@ textarea::-webkit-scrollbar-thumb:hover {
   z-index: var(--bl-z-drawer);
 }
 
-.bl-drawer--open { transition-delay: 0s; visibility: visible; width: 16.5625rem; }
-.bl-drawer--right { border-left: var(--bl-border-w) solid var(--bl-edge-hard); border-right: 0; left: auto; right: 0; }
-.bl-drawer--wide.bl-drawer--open { width: 26.25rem; }
+.bl-drawer--open { transition-delay: 0s; visibility: visible; width: var(--bl-drawer-size); }
+.bl-drawer--right { align-items: flex-start; border-left: var(--bl-border-w) solid var(--bl-edge-hard); border-right: 0; left: auto; right: 0; }
+.bl-drawer--wide { --bl-drawer-size: var(--bl-drawer-w-wide); }
+
+.bl-drawer > * {
+  flex-shrink: 0;
+  max-width: 100vw;
+  width: var(--bl-drawer-size);
+}
 
 .bl-drawer__body {
   flex: 1 1 auto;
