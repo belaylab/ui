@@ -15,6 +15,19 @@ All changes that an application can see are in this file. The version numbers fo
 - Dark cockpit for location and values: the current tab, sub tab, vertical tab, menu item, page and sort arrow, and a pressed, checked or on control, are now neutral. They do not use the accent. New tokens `--bl-current`, `--bl-latch`, `--bl-latch-hover`, `--bl-latch-muted` and `--bl-text-on-latch`. Removed: `--bl-accent-tab` and `--bl-accent-subtab`.
 - Status dots are bright lamps. New tokens `--bl-lamp-ok`, `--bl-lamp-warn`, `--bl-lamp-error`, `--bl-lamp-info`, `--bl-lamp-override` and `--bl-lamp-idle`. A rim in the status colour keeps 3:1 contrast on a light surface. `bl-dot` is now 12px. The dot in a `bl-badge` uses the same lamp colour.
 - `bl-dot--pulse` shows a halo around the dot. The dot does not fade.
+- Put `bl-modal` inside `bl-modal-backdrop`. The backdrop now covers the window, dims the page and centres the dialog. A modal stops at the height of the window, and its body scrolls.
+- Put a floating menu and its trigger in `bl-menu-wrap`. A menu has no list marks, stops at 20rem high and scrolls. New tokens `--bl-menu-max-h`, `--bl-menu-max-w` and `--bl-overlay-margin`.
+- `--bl-z-dropdown` is now 700, below the modal scrim. An open page menu no longer shows over a dialog.
+- Put `data-bl-tip` on a `bl-tip-host` wrapper around the control. A tip on the control itself shows nothing. A tip no longer removes the guard mark, the spinner or the arrow of its control. New token `--bl-tip-max-w`.
+- Light theme: the commit button and warn alerts, banners, toasts and progress bars have a yellow surface with dark text. They no longer look brown. New tokens `--bl-commit-fill`, `--bl-commit-fill-hover`, `--bl-text-on-commit`, `--bl-status-warn-wash` and `--bl-hue-yellow-fill-hover`. `--bl-status-warn-fill` is clear yellow in the light theme.
+- `bl-btn--selected` and `aria-pressed="true"` show on each button variant. A pressed button keeps readable text on each variant.
+- `bl-btn--loading` shows the spinner before the label. The label stays visible, and the button becomes a little wider. Removed: `--bl-loading-ink`.
+- A guarded control shows a shield mark. An armed control has a heavy neutral rim. New tokens `--bl-guard-glyph` and `--bl-guard-delay`. `--bl-guard-mark` is now 1rem.
+- A held key, a double-click or a second press in less than 0.4 seconds does not fire a guarded control. A control with `aria-disabled="true"` never arms. A link with `data-guard` arms on the first click and opens on the second.
+- Buttons, chips, badges, status labels and tabs stop at the width of their container. Put `bl-truncate` on the label text to show an ellipsis. Inline code no longer breaks inside a class name.
+- In the phone layout, a table keeps its content width and the grid scrolls sideways. A status keeps its word.
+- `llms.txt` gives the full `bl-alert` markup, the `.active` rule for `bl-tabpanel`, the width rule for `bl-field`, the icon sprite path and the font link. Firefox 121 is the minimum.
+- New check `node tools/llms.mjs`. It fails when `llms.txt` or `GUIDE.md` names a class, token or attribute that the kit does not define. CI runs it.
 - New file `GUIDE.md`. It gives the user-experience rules for applications and lists the gaps in the kit. The release zip contains it.
 - Status colours follow the dark cockpit rule. `--bl-status-ok` is grey, `--bl-status-warn` and `--bl-commit` are yellow, `--bl-status-idle` (no data) is purple and `--bl-protect` is teal. `--bl-status-error` stays red.
 - New status state: override. Use `--bl-status-override` and the `--override` variant of `bl-dot`, `bl-badge`, `bl-alert`, `bl-banner`, `bl-toast`, `bl-icon` and `bl-modal__header`.
