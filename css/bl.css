@@ -129,9 +129,13 @@ kbd {
   letter-spacing: normal;
   padding: 0 var(--bl-space-2);
   text-transform: none;
-  /* A hyphen is a break point, so a class name split in two lines. A term
-     stays whole; only a block (`pre`) may scroll. */
-  white-space: nowrap;
+  /* A hyphen is a break point, so a class name split in two lines.
+     inline-block moves a term whole to the next line; only a term longer
+     than the line breaks, so nothing overflows a narrow pane. */
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  vertical-align: baseline;
 }
 
 pre code {
@@ -1374,10 +1378,13 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-menu__item.active,
 .bl-menu__item[aria-current="true"] {
-  box-shadow: inset var(--bl-accent-bar-w) 0 0 0 var(--bl-current);
+  box-shadow: inset calc(var(--bl-accent-bar-w) * var(--bl-dir, 1)) 0 0 0 var(--bl-current);
   color: var(--bl-text-strong);
   font-weight: var(--bl-weight-bold);
 }
+
+/* box-shadow and translate have no logical form; -1 mirrors them. */
+:dir(rtl) { --bl-dir: -1; }
 
 .bl-menu__item:disabled,
 .bl-menu__item.disabled {
@@ -2153,7 +2160,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-size: var(--bl-text-xs);
   font-weight: var(--bl-weight-normal);
   inset-block-start: calc(100% + var(--bl-space-2));
-  inset-inline-start: 50%;
+  /* Physical: left 50% with translateX(-50%) centres in either direction. */
+  left: 50%;
   letter-spacing: normal;
   line-height: var(--bl-leading-normal);
   max-width: min(var(--bl-tip-max-w), calc(100vw - var(--bl-overlay-margin) * 2));
@@ -2192,8 +2200,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   inset-block-start: auto;
 }
 
-.bl-tip--start.bl-tip-host::after { inset-inline-start: 0; transform: none; }
-.bl-tip--end.bl-tip-host::after { inset-inline-end: 0; inset-inline-start: auto; transform: none; }
+.bl-tip--start.bl-tip-host::after { left: auto; inset-inline-start: 0; transform: none; }
+.bl-tip--end.bl-tip-host::after { left: auto; inset-inline-end: 0; inset-inline-start: auto; transform: none; }
 
 /* Anchor positioning takes the tip out of the clip of an ancestor with
    overflow: hidden (panels, modals, grids) and flips it at a viewport edge.
@@ -2205,7 +2213,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   .bl-tip-host::after {
     inset: auto;
     inset-block-start: calc(anchor(bottom) + var(--bl-space-2));
-    inset-inline-start: anchor(center);
+    left: anchor(center);
     position: fixed;
     position-anchor: --bl-tip;
     position-try-fallbacks: flip-block;
@@ -2215,8 +2223,8 @@ textarea::-webkit-scrollbar-thumb:hover {
     inset-block-end: calc(anchor(top) + var(--bl-space-2));
     inset-block-start: auto;
   }
-  .bl-tip--start.bl-tip-host::after { inset-inline-start: anchor(start); transform: none; }
-  .bl-tip--end.bl-tip-host::after { inset-inline-end: anchor(end); inset-inline-start: auto; transform: none; }
+  .bl-tip--start.bl-tip-host::after { left: auto; inset-inline-start: anchor(start); transform: none; }
+  .bl-tip--end.bl-tip-host::after { left: auto; inset-inline-end: anchor(end); inset-inline-start: auto; transform: none; }
 }
 
 /* A tip placed by script, for text that was cut off with an ellipsis. */
@@ -2425,7 +2433,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 @keyframes bl-exit {
   to {
     opacity: 0;
-    transform: translateX(var(--bl-space-8));
+    transform: translateX(calc(var(--bl-space-8) * var(--bl-dir, 1)));
   }
 }
 
