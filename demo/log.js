@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Unlicense
 // Communication log demo: mock data, filters, search, uptime strip. Plain JS, no dependencies.
 (() => {
 const $ = (id) => document.getElementById(id);

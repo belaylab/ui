@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* SPDX-License-Identifier: Unlicense */
 /* ==========================================================================
    BELAY LAB UI — Component layer
    Every value here comes from a token in bl.tokens.css; if you need a new colour or size, add a token.
@@ -129,9 +129,13 @@ kbd {
   letter-spacing: normal;
   padding: 0 var(--bl-space-2);
   text-transform: none;
-  /* A hyphen is a break point, so a class name split in two lines. A term
-     stays whole; only a block (`pre`) may scroll. */
-  white-space: nowrap;
+  /* A hyphen is a break point, so a class name split in two lines.
+     inline-block moves a term whole to the next line; only a term longer
+     than the line breaks, so nothing overflows a narrow pane. */
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  vertical-align: baseline;
 }
 
 pre code {
@@ -608,6 +612,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-btn[aria-pressed="true"],
 .bl-btn-check:checked + .bl-btn {
   background-color: var(--bl-latch);
+  border-color: var(--bl-latch);
   color: var(--bl-text-on-latch);
 }
 
@@ -661,13 +666,17 @@ textarea::-webkit-scrollbar-thumb:hover {
   margin: 0;
 }
 
-.bl-btn-group .bl-btn:first-child,
-.bl-btn-group > .bl-btn-check:first-child + .bl-btn {
+/* Child combinators: a button alone in a bl-tip-host is that host's first
+   and last child, and must still lose its inner corners. */
+.bl-btn-group > .bl-btn:first-child,
+.bl-btn-group > .bl-btn-check:first-child + .bl-btn,
+.bl-btn-group > .bl-tip-host:first-child > .bl-btn {
   border-bottom-left-radius: var(--bl-radius-control);
   border-top-left-radius: var(--bl-radius-control);
 }
 
-.bl-btn-group .bl-btn:last-child {
+.bl-btn-group > .bl-btn:last-child,
+.bl-btn-group > .bl-tip-host:last-child > .bl-btn {
   border-bottom-right-radius: var(--bl-radius-control);
   border-top-right-radius: var(--bl-radius-control);
 }
@@ -1338,6 +1347,10 @@ textarea::-webkit-scrollbar-thumb:hover {
   z-index: var(--bl-z-dropdown);
 }
 
+/* A menu under a trigger near the inline end of the page opens towards the
+   start, so it stays in the window. */
+.bl-menu--end { inset-inline-end: 0; inset-inline-start: auto; }
+
 .bl-menu:has(> li > .bl-menu__sub) { overflow: visible; }
 
 .bl-menu__item {
@@ -1365,10 +1378,13 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-menu__item.active,
 .bl-menu__item[aria-current="true"] {
-  box-shadow: inset var(--bl-accent-bar-w) 0 0 0 var(--bl-current);
+  box-shadow: inset calc(var(--bl-accent-bar-w) * var(--bl-dir, 1)) 0 0 0 var(--bl-current);
   color: var(--bl-text-strong);
   font-weight: var(--bl-weight-bold);
 }
+
+/* box-shadow and translate have no logical form; -1 mirrors them. */
+:dir(rtl) { --bl-dir: -1; }
 
 .bl-menu__item:disabled,
 .bl-menu__item.disabled {
@@ -2144,7 +2160,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-size: var(--bl-text-xs);
   font-weight: var(--bl-weight-normal);
   inset-block-start: calc(100% + var(--bl-space-2));
-  inset-inline-start: 50%;
+  /* Physical: left 50% with translateX(-50%) centres in either direction. */
+  left: 50%;
   letter-spacing: normal;
   line-height: var(--bl-leading-normal);
   max-width: min(var(--bl-tip-max-w), calc(100vw - var(--bl-overlay-margin) * 2));
@@ -2183,8 +2200,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   inset-block-start: auto;
 }
 
-.bl-tip--start.bl-tip-host::after { inset-inline-start: 0; transform: none; }
-.bl-tip--end.bl-tip-host::after { inset-inline-end: 0; inset-inline-start: auto; transform: none; }
+.bl-tip--start.bl-tip-host::after { left: auto; inset-inline-start: 0; transform: none; }
+.bl-tip--end.bl-tip-host::after { left: auto; inset-inline-end: 0; inset-inline-start: auto; transform: none; }
 
 /* Anchor positioning takes the tip out of the clip of an ancestor with
    overflow: hidden (panels, modals, grids) and flips it at a viewport edge.
@@ -2196,7 +2213,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   .bl-tip-host::after {
     inset: auto;
     inset-block-start: calc(anchor(bottom) + var(--bl-space-2));
-    inset-inline-start: anchor(center);
+    left: anchor(center);
     position: fixed;
     position-anchor: --bl-tip;
     position-try-fallbacks: flip-block;
@@ -2206,8 +2223,8 @@ textarea::-webkit-scrollbar-thumb:hover {
     inset-block-end: calc(anchor(top) + var(--bl-space-2));
     inset-block-start: auto;
   }
-  .bl-tip--start.bl-tip-host::after { inset-inline-start: anchor(start); transform: none; }
-  .bl-tip--end.bl-tip-host::after { inset-inline-end: anchor(end); inset-inline-start: auto; transform: none; }
+  .bl-tip--start.bl-tip-host::after { left: auto; inset-inline-start: anchor(start); transform: none; }
+  .bl-tip--end.bl-tip-host::after { left: auto; inset-inline-end: anchor(end); inset-inline-start: auto; transform: none; }
 }
 
 /* A tip placed by script, for text that was cut off with an ellipsis. */
@@ -2416,7 +2433,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 @keyframes bl-exit {
   to {
     opacity: 0;
-    transform: translateX(var(--bl-space-8));
+    transform: translateX(calc(var(--bl-space-8) * var(--bl-dir, 1)));
   }
 }
 
@@ -2723,13 +2740,19 @@ textarea::-webkit-scrollbar-thumb:hover {
 /* REDUCED MOTION ==========================================================
    Transition durations are zeroed in the tokens; looping decoration stops
    here. Spinners and the indeterminate bar slow down (in the tokens) but keep
-   moving, because they are the only signal that work is happening. A pulsing alarm dot goes steady and
-   relies on the text beside it, which it must always have. */
+   moving, because they are the only signal that work is happening. A pulsing alarm dot keeps a still halo,
+   and the text beside it, which it must always have. */
 
 @media (prefers-reduced-motion: reduce) {
   .bl-dot--pulse,
   .bl-state-offline,
   .bl-skeleton { animation: none; }
+
+  /* Unacknowledged must still differ from acknowledged: keep the halo still. */
+  .bl-dot--pulse {
+    box-shadow: inset 0 0 0 var(--bl-border-w) var(--bl-dot-rim),
+                0 0 0 0.25rem color-mix(in srgb, var(--bl-dot-fill) 45%, transparent);
+  }
 }
 
 
@@ -2768,9 +2791,16 @@ textarea::-webkit-scrollbar-thumb:hover {
 
   /* Selection is a fill, which forced colours repaint to the button face,
      so "is it on?" needs the system highlight instead. */
-  .bl-btn--selected,
+  /* Same specificity as the latch rules above, :hover and :active included. */
+  .bl-btn.bl-btn--selected,
+  .bl-btn.bl-btn--selected:hover,
+  .bl-btn.bl-btn--selected:active,
   .bl-btn[aria-pressed="true"],
+  .bl-btn[aria-pressed="true"]:hover,
+  .bl-btn[aria-pressed="true"]:active,
   .bl-btn-check:checked + .bl-btn,
+  .bl-btn-check:checked + .bl-btn:hover,
+  .bl-btn-check:checked + .bl-btn:active,
   .bl-chip--selected,
   .bl-chip[aria-pressed="true"] {
     background-color: var(--bl-forced-select);

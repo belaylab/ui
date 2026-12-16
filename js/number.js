@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Unlicense
 // Steps a .bl-number-wrap field when its drawn up/down pair is pressed, with
 // hold-to-repeat. Keys and the wheel stay native. Load at the end of <body>;
 // without it bl.css shows the native spinner instead of the drawn pair.

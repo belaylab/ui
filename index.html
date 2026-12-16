@@ -112,7 +112,7 @@
       </div>
 
       <section class="demo-sec demo-gap-4" id="intro">
-        <h1 class="demo-title">Belay Lab UI <span class="bl-badge bl-badge--info" data-version>0.1.0</span></h1>
+        <h1 class="demo-title">Belay Lab UI <span class="bl-badge bl-badge--info" data-version>0.2.0</span></h1>
         <p>Belay Lab UI is a CSS design system for signal-routing and device-control applications. Each example on this page is live. Its markup is below it.</p>
         <p id="reduced-note" class="bl-note bl-note--warn" hidden>Reduced motion is on. Pulses stop. Spinners turn slowly.</p>
         <dl class="demo-rules">
@@ -458,14 +458,21 @@
       <section class="demo-sec" id="menus">
         <h2>Menus</h2>
         <p>Use <code>role=menu</code> on the list, <code>role=menuitem</code> on each item and <code>role=none</code> on each list item. Your JavaScript must operate the keyboard.</p>
-        <p>A floating menu needs a wrapper: put the trigger and the menu inside <code>bl-menu-wrap</code>. The menu opens under the trigger. It stops at 20rem high and scrolls. A menu with a submenu does not scroll. The examples below are static, so they use <code>position: static</code>.</p>
+        <p>A floating menu needs a wrapper: put the trigger and the menu inside <code>bl-menu-wrap</code>. The menu opens under the trigger. It stops at 20rem high and scrolls. A menu with a submenu does not scroll. For a trigger near the end of the page, add <code>bl-menu--end</code>: the menu then opens towards the start. A menu always shows. To close it, set <code>hidden</code> on it. The examples below are static, so they use <code>position: static</code>.</p>
         <div class="demo-ex">
-          <div class="demo-ex__view demo-ex__view--sunken demo-minh-11">
+          <div class="demo-ex__view demo-ex__view--sunken demo-minh-11 bl-row">
             <div class="bl-menu-wrap">
               <button class="bl-btn" aria-haspopup="menu" aria-expanded="true">Crosspoint</button>
               <ul class="bl-menu" role="menu" aria-label="Crosspoint actions">
                 <li role="none"><button class="bl-menu__item" role="menuitem">Route</button></li>
                 <li role="none"><button class="bl-menu__item" role="menuitem">Lock</button></li>
+              </ul>
+            </div>
+            <div class="bl-menu-wrap bl-push">
+              <button class="bl-btn" aria-haspopup="menu" aria-expanded="true">View</button>
+              <ul class="bl-menu bl-menu--end" role="menu" aria-label="View options">
+                <li role="none"><button class="bl-menu__item" role="menuitem">Compact rows</button></li>
+                <li role="none"><button class="bl-menu__item" role="menuitem">Show tie-lines</button></li>
               </ul>
             </div>
           </div>
@@ -966,7 +973,7 @@
         </div></div>
       </section>
 
-      <p class="demo-foot">Belay Lab UI <span data-version>0.1.0</span> &middot; <a href="https://github.com/belaylab/ui">Source</a> &middot; GPL-3.0-or-later. Fonts: SIL OFL 1.1. Icons: Lucide, ISC.</p>
+      <p class="demo-foot">Belay Lab UI <span data-version>0.2.0</span> &middot; <a href="https://github.com/belaylab/ui">Source</a> &middot; Unlicense. Fonts: SIL OFL 1.1. Icons: Lucide, ISC.</p>
     </main>
   </div>
 

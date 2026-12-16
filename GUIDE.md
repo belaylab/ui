@@ -126,8 +126,8 @@ Kit version 1.0 will give scripts that make menus, tabs, dialogs and grids respo
 ## 9. Fit the control room
 
 - Support the dark and the light theme. Do not write rules for one theme.
-- Let the operator set density and scale. Load `js/prefs.js` and put `<span data-bl-prefs></span>` in a toolbar.
-- When you load `prefs.js`, do not set `data-theme` or `data-density` on `<html>`. Do not set a font size on `html` in your CSS. `prefs.js` sets these values.
+- Let the operator set density, scale and scrollbars. Load `js/prefs.js` and put `<span data-bl-prefs></span>` in a toolbar.
+- When you load `prefs.js`, do not set `data-theme`, `data-density` or `data-scrollbars` on `<html>`. Do not set a font size on `html` in your CSS. `prefs.js` sets these values.
 - Make each touch target at least 24 by 24 px.
 - On a touch panel, use density 3. Controls are then 44 px high. Without `prefs.js`, set `data-density="3"` on `<html>`. With `prefs.js`, set `data-density="3"` on the main element of the page.
 - Use `bl-loading` while a pane loads for the first time.
@@ -146,11 +146,12 @@ Gaps:
 
 Three applications will use the kit first, as a trial. The feedback from the trial decides the next versions of the kit.
 
-Keep a file `KIT-FEEDBACK.md` in your application repository. Add an entry for each of these:
+Keep a file `KIT-FEEDBACK.md` in your application repository. Copy it from `templates/app/KIT-FEEDBACK.md`, which gives the form of an entry. Add an entry for each of these:
 
 - a rule in this guide or in `llms.txt` that is wrong or not clear
 - a gap that you had to fill with your own code
 - a component that broke with real data, for example a long name or a long list
-- a place where an agent did the wrong thing because of the kit.
+- a place where an agent did the wrong thing because of the kit
+- a screen that is hard to read or to operate, for example because of spacing, contrast or a small target.
 
 A person reads the file and reports the entries as issues on the `belaylab/ui` repository. An agent must not report issues itself.

@@ -4,6 +4,18 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+## 0.2.0
+
+- New class `bl-menu--end`: the menu opens towards the start, for a trigger near the end of the page.
+- A button in a `bl-tip-host` inside `bl-btn-group` loses its inner corners.
+- `js/guard.js`: a second press after 0.4 seconds fires, also when the operating system counts it as a double-click. A held Tab or arrow key moves past a guarded control.
+- A latched commit button has no yellow rim. In forced colours, a latched button shows the system highlight on hover too.
+- With reduced motion, `bl-dot--pulse` keeps a still halo, so an alarm that is not acknowledged still looks different.
+- Inline `code` goes to the next line whole, and breaks only when it is longer than the line.
+- Right-to-left: tooltips stay centred, and the current menu item and the toast exit mirror.
+- New folder `templates/app/` in the release. `AGENTS-kit-section.md` is a section for the `AGENTS.md` of an application. `KIT-FEEDBACK.md` is the file for feedback from the trial.
+- The licence is now the Unlicense. The kit is in the public domain, and closed-source applications can use it. The fonts (SIL OFL 1.1) and the icons (ISC and MIT) keep their own licences. Each source file has `SPDX-License-Identifier: Unlicense`.
+
 ## 0.1.0
 
 - The version number starts again at 0.1.0. No release of 1.0.0 came from this repository. Until the trial in three applications ends, a minor release can remove or rename part of the public API. `AGENTS.md` lists the public API.
@@ -12,15 +24,15 @@ All changes that an application can see are in this file. The version numbers fo
 - `NOTICE.md` lists the licences of the fonts and the icons.
 - `bl-state-offline` is now only for the link that all data on the screen comes from. For one device, use `bl-conn--error` and show the age of its data.
 - `data-agent-secret` and `data-agent-hidden` are labels only. The kit does nothing with them.
-- `js/guard.js`: a double-click does not fire a guarded action. The guard keeps an `aria-describedby` value that the application sets.
+- `js/guard.js` keeps an `aria-describedby` value that the application sets.
 - The scale examples use 130%, a step that `js/prefs.js` gives. `prefs.js` sets the font size of `html`. Do not also set it in your CSS.
-- Dark cockpit for location and values: the current tab, sub tab, vertical tab, menu item, page and sort arrow, and a pressed, checked or on control, are now neutral. They do not use the accent. New tokens `--bl-current`, `--bl-latch`, `--bl-latch-hover`, `--bl-latch-muted` and `--bl-text-on-latch`. Removed: `--bl-accent-tab` and `--bl-accent-subtab`.
+- Dark cockpit for location and values: the current tab, sub tab, vertical tab, menu item, page and sort arrow, and a pressed, checked or on control, are now neutral. The current tab and menu item also use bold text. They do not use the accent. New tokens `--bl-current`, `--bl-latch`, `--bl-latch-hover`, `--bl-latch-muted` and `--bl-text-on-latch`. Removed: `--bl-accent-tab` and `--bl-accent-subtab`.
 - Status dots are bright lamps. New tokens `--bl-lamp-ok`, `--bl-lamp-warn`, `--bl-lamp-error`, `--bl-lamp-info`, `--bl-lamp-override` and `--bl-lamp-idle`. A rim in the status colour keeps 3:1 contrast on a light surface. `bl-dot` is now 12px. The dot in a `bl-badge` uses the same lamp colour.
 - `bl-dot--pulse` shows a halo around the dot. The dot does not fade.
 - Put `bl-modal` inside `bl-modal-backdrop`. The backdrop now covers the window, dims the page and centres the dialog. A modal stops at the height of the window, and its body scrolls.
-- Put a floating menu and its trigger in `bl-menu-wrap`. A menu has no list marks, stops at 20rem high and scrolls. New tokens `--bl-menu-max-h`, `--bl-menu-max-w` and `--bl-overlay-margin`.
+- Put a floating menu and its trigger in `bl-menu-wrap`. A `bl-menu` is now absolutely positioned: outside `bl-menu-wrap`, it leaves the page flow. A menu has no list marks, stops at 20rem high and scrolls. New tokens `--bl-menu-max-h`, `--bl-menu-max-w` and `--bl-overlay-margin`.
 - `--bl-z-dropdown` is now 700, below the modal scrim. An open page menu no longer shows over a dialog.
-- Put `data-bl-tip` on a `bl-tip-host` wrapper around the control. A tip on the control itself shows nothing. A tip no longer removes the guard mark, the spinner or the arrow of its control. New token `--bl-tip-max-w`.
+- Put `data-bl-tip` on a `bl-tip-host` wrapper around the control. A tip on the control itself shows nothing. The tip text wraps at `--bl-tip-max-w`. A tip no longer removes the guard mark, the spinner or the arrow of its control. New token `--bl-tip-max-w`.
 - Light theme: the commit button and warn alerts, banners, toasts and progress bars have a yellow surface with dark text. They no longer look brown. New tokens `--bl-commit-fill`, `--bl-commit-fill-hover`, `--bl-text-on-commit`, `--bl-status-warn-wash` and `--bl-hue-yellow-fill-hover`. `--bl-status-warn-fill` is clear yellow in the light theme.
 - `bl-btn--selected` and `aria-pressed="true"` show on each button variant. A pressed button keeps readable text on each variant.
 - `bl-btn--loading` shows the spinner before the label. The label stays visible, and the button becomes a little wider. Removed: `--bl-loading-ink`.

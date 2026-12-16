@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Unlicense
 // Documentation drift check. Reads llms.txt and GUIDE.md, expands the
 // shorthand they use, and fails when a bl- class, --bl- token or data-
 // attribute that they name is not defined by the CSS or the scripts.

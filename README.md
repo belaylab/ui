@@ -21,6 +21,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 | `js/number.js` | Optional. Makes the up and down buttons on a `bl-number-wrap` field operate. Without it, the browser shows its own buttons. |
 | `llms.txt` | Rules and a class list for AI coding agents. |
 | `GUIDE.md` | The user-experience rules for applications, and the gaps in the kit. |
+| `templates/app/` | A section for the `AGENTS.md` of an application, and a `KIT-FEEDBACK.md` file to copy. |
 | `VERSION` | The release number. |
 | `index.html`, `demo/` | The reference site. Do not copy these into your application. |
 | `tools/` | The contrast check, the class check, the documentation check and the release script. |
@@ -33,8 +34,10 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 4. Put the `belay-ui/` folder in your application, for example at `vendor/belay-ui/`. Do not change the names of the folders in it.
 5. Add the links in the order that the example page shows.
 6. Serve the application over HTTP. Do not open it as a `file://` page, because the browser then blocks the icons and the fonts.
+7. If an AI agent writes code in your application, paste `templates/app/AGENTS-kit-section.md` into the `AGENTS.md` of your repository. Replace the placeholders in it.
+8. Copy `templates/app/KIT-FEEDBACK.md` to the root of your repository.
 
-The `belay-ui/` folder contains `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `GUIDE.md`, `VERSION`, the licence files and the changelog. `js/` is optional. Keep `llms.txt` and `GUIDE.md` if an AI agent writes code in your application.
+The `belay-ui/` folder contains `css/`, `fonts/`, `icons/`, `js/`, `templates/`, `llms.txt`, `GUIDE.md`, `VERSION`, the licence files and the changelog. `js/` is optional. Keep `llms.txt` and `GUIDE.md` if an AI agent writes code in your application.
 
 Do not change the copied files. To change a value, set the token again in the CSS of your application. When the kit has no class for a need, `GUIDE.md` tells you what to do.
 
@@ -80,7 +83,7 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 2. Open the network panel of the developer tools.
 3. Make sure that no request to `vendor/belay-ui/` fails.
 4. Make sure that the page links `fonts/belay.css`. `bl.tokens.css` does not load the fonts. Without the link, the page shows system-ui and gives no error.
-5. Make sure that the text shows in Atkinson Hyperlegible, not in a system font.
+5. Make sure that the text shows in Atkinson Hyperlegible, not in a system font. In the developer tools, the computed font family starts with `AH`.
 6. Make sure that the icons show. The `href` of `<use>` is relative to the page, not to the CSS. Write the path to your vendored sprite.
 
 ### Install a new release
@@ -182,6 +185,6 @@ node tools/llms.mjs
 
 ## Licence
 
-Belay Lab UI is free software under the GNU General Public License, version 3 or any later version. Refer to `LICENSE`.
+Belay Lab UI is in the public domain under the Unlicense. You can copy, change and use it in open or closed applications. You do not have to give credit. Refer to `LICENSE`.
 
 The fonts and the icons have their own licences. Refer to `NOTICE.md`.

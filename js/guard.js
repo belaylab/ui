@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Unlicense
 // Arm-then-fire for [data-guard] (and its alias [data-agent-confirm]).
 // The first press arms the control and says what it does; a second press
 // within --bl-guard-window fires it. Escape, blur or a press elsewhere
@@ -101,8 +101,10 @@
       return;
     }
     if (armed && armed.el === el) {
-      // A double-click, a key repeat or a fast second tap is not a deliberate second press.
-      if (e.detail > 1 || performance.now() - armed.at < delayMs(el)) {
+      // A double-click, a key repeat or a fast second tap is not a deliberate
+      // second press. Time alone decides: the OS counts a click 0.4 to 0.5 s
+      // later as a double-click (detail 2), and that press is deliberate.
+      if (performance.now() - armed.at < delayMs(el)) {
         e.preventDefault();
         e.stopImmediatePropagation();
         return;
@@ -116,10 +118,10 @@
   }, true);
 
   // Enter on a button or link clicks on every repeat. Stopping the repeat
-  // keydown stops that click.
+  // keydown stops that click. Only Enter: a held Tab or arrow must still move.
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") disarm();
-    else if (e.repeat && e.target.closest?.(SELECTOR)) { e.preventDefault(); e.stopImmediatePropagation(); }
+    else if (e.repeat && e.key === "Enter" && e.target.closest?.(SELECTOR)) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
   document.addEventListener("focusout", (e) => { if (armed && e.target === armed.el) disarm(); });
   addEventListener("scroll", () => armed && place(armed.msg, armed.el), true);

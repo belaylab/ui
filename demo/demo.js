@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Unlicense
 // Behaviour for the demo site only. The system's own scripts are in js/;
 // everything here is the "app JS" the README says you supply (tabs, toasts),
 // plus the documentation chrome (snippets, TOC). Preferences live in js/prefs.js.
@@ -161,9 +161,8 @@ function toast(kind, copy) {
 
 function dismissToast(el) {
   if (el.classList.contains("bl-toast--leaving")) return;
+  el.addEventListener("animationend", () => el.remove(), { once: true });
   el.classList.add("bl-toast--leaving");
-  const ms = parseFloat(getComputedStyle(root).getPropertyValue("--bl-motion-exit")) || 0;
-  setTimeout(() => el.remove(), ms);
 }
 
 const iconBase = document.body.dataset.iconBase || "";
