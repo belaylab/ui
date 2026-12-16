@@ -4,6 +4,7 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+- The current tab and menu item no longer use bold text, because bold text made them wider. The bar and the strong text colour show them.
 - Drawer content keeps the open width while the drawer moves, so it slides in whole and its text does not wrap again. New tokens `--bl-drawer-w` and `--bl-drawer-w-wide`.
 ## 0.2.0
 

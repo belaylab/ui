@@ -1271,7 +1271,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   background: var(--bl-surface-control);
   box-shadow: inset 0 2px 0 0 var(--bl-current);
   color: var(--bl-text-strong);
-  font-weight: var(--bl-weight-bold);
 }
 
 .bl-tab:disabled {
@@ -1380,7 +1379,6 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-menu__item[aria-current="true"] {
   box-shadow: inset calc(var(--bl-accent-bar-w) * var(--bl-dir, 1)) 0 0 0 var(--bl-current);
   color: var(--bl-text-strong);
-  font-weight: var(--bl-weight-bold);
 }
 
 /* box-shadow and translate have no logical form; -1 mirrors them. */
