@@ -49,5 +49,7 @@ Belay Lab UI is a static CSS design system. The release is plain files: `css/`, 
 
 - Each change goes to `main` through a pull request. Keep one subject in each commit so that the history is easy to audit.
 - Add a line under "Unreleased" in `CHANGELOG.md` for each change that an application can see.
-- Classes, tokens, `data-*` attributes, the required markup, file paths and font family names are the public API. Removing or renaming one is a major release. Additions are minor releases. Visual fixes are patch releases.
+- Classes, tokens, `data-*` attributes, the required markup, file paths and font family names are the public API.
+- The kit is at version 0.x until the trial ends. In 0.x, a minor release can remove or rename part of the public API. Additions and visual fixes are patch releases. Each change still gets a line in `CHANGELOG.md`.
+- From 1.0, removing or renaming part of the public API is a major release. Additions are minor releases. Visual fixes are patch releases.
 - To release, set `VERSION`, move the "Unreleased" lines under the new version, and push a tag `v<VERSION>`. The release workflow then attaches the zip and `SHA256SUMS` to a GitHub release.
