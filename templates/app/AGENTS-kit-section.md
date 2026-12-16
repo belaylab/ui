@@ -15,7 +15,7 @@ Before you write or change a screen, read these files:
 1. `vendor/belay-ui/llms.txt`: the classes, tokens, attributes and markup.
 2. `vendor/belay-ui/GUIDE.md`: the rules for the operator. Each rule has a "Gap" line when the kit does not support it yet.
 
-Copy markup from `llms.txt`. Do not guess a class name. When `llms.txt` and `GUIDE.md` do not agree, stop and record the problem in `KIT-FEEDBACK.md`.
+Copy markup from `llms.txt`. Do not guess a class name. When `llms.txt` and `GUIDE.md` do not agree, obey `GUIDE.md`. Record the problem in `KIT-FEEDBACK.md`.
 
 ### Do not change the kit
 
@@ -38,14 +38,16 @@ In `<head>`, in this sequence:
 <link href="vendor/belay-ui/css/bl.css" rel="stylesheet">
 ```
 
-At the end of `<body>`, load `vendor/belay-ui/js/guard.js` and `vendor/belay-ui/js/number.js`. Put `<span data-bl-prefs></span>` in the top toolbar. With `prefs.js`, do not set `data-theme`, `data-density` or a font size on `<html>`.
+At the end of `<body>`, load `vendor/belay-ui/js/guard.js` and `vendor/belay-ui/js/number.js`. Put `<span data-bl-prefs></span>` in the top toolbar. With `prefs.js`, do not set `data-theme`, `data-density`, `data-scrollbars` or a font size on `<html>`.
 
 Icon paths in `<use href>` are relative to the page: write `vendor/belay-ui/icons/lucide.svg#name`. Use only icon ids that are in the sprite.
 
 ### Rules that agents break most
 
 - A control shows device state, not the state that the operator asked for. Keep the old state and set `aria-busy="true"` until the device confirms.
-- Put `data-guard="<what the action does>"` on each action that changes air, routing or a device and that you cannot undo.
+- Put `data-guard="<what the action does>"` on each action that is dangerous or that you cannot undo. Examples are: take a source to a destination on air, delete a preset, restart a device, and remove a lock.
+- Do not apply a change to a device when the operator edits a field. Collect the edits, show them with `bl-state-commit` and a `bl-savebar`, and apply them with a `bl-btn--commit` button.
+- The kit gives no keyboard scripts for menus, tabs, dialogs or grids yet. Write them in the application. Follow the WAI-ARIA Authoring Practices.
 - Blue (`--bl-accent`) is only for focus and for items that the operator selects to act on. Location and values have no colour.
 - "OK" is grey and "no data" is purple. Green is for a confirm button, not a status.
 - Always show a status with a word or an icon, not with colour only.
@@ -60,7 +62,8 @@ Look at the screen in a browser over HTTP, not `file://`. Make sure of each item
 - The screen works in the dark theme and in the light theme.
 - The screen works at 130% scale and with reduced motion.
 - On a touch panel, the screen works at density 3.
-- No request to `vendor/belay-ui/` fails, and the text uses Atkinson Hyperlegible.
+- No request to `vendor/belay-ui/` fails.
+- The text uses Atkinson Hyperlegible. In the developer tools, the computed font family starts with `AH`.
 - A long device name, a long list and an empty list do not break the layout.
 - Each control works with the keyboard, and the focus outline shows.
 
@@ -72,6 +75,7 @@ Add an entry to `KIT-FEEDBACK.md` when one of these occurs:
 - You wrote `<app>-` CSS to fill a gap in the kit.
 - A kit component broke with real data.
 - You did the wrong thing because of the kit, and a person corrected you.
+- A screen is hard to read or to operate, for example because of spacing, contrast or a small target.
 
 Do not open issues on `belaylab/ui`. A person reads `KIT-FEEDBACK.md` and reports the entries.
 
@@ -80,6 +84,7 @@ Do not open issues on `belaylab/ui`. A person reads `KIT-FEEDBACK.md` and report
 Do this only when a person asks:
 
 1. Delete `vendor/belay-ui/`.
-2. Unzip the new release into `vendor/belay-ui/`.
-3. Read `vendor/belay-ui/CHANGELOG.md` and fix each change that has an effect on this application.
-4. Change <version> in this section.
+2. Unzip the new release into `vendor/`. The zip holds one `belay-ui/` folder.
+3. Read `vendor/belay-ui/CHANGELOG.md`.
+4. Fix each change that has an effect on this application.
+5. Change the kit version in this section.

@@ -2,7 +2,7 @@
 
 Feedback on Belay Lab UI from this application. Agents and people add entries. A person reads this file and reports the entries as issues on `belaylab/ui`. Agents do not open issues.
 
-Add the newest entry at the top. Copy the template. Keep each entry short and give a file and line.
+Add the newest entry at the top. Copy the template for each entry. Keep each entry short. Give a file and a line.
 
 ## Entry template
 

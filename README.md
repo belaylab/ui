@@ -83,7 +83,7 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 2. Open the network panel of the developer tools.
 3. Make sure that no request to `vendor/belay-ui/` fails.
 4. Make sure that the page links `fonts/belay.css`. `bl.tokens.css` does not load the fonts. Without the link, the page shows system-ui and gives no error.
-5. Make sure that the text shows in Atkinson Hyperlegible, not in a system font.
+5. Make sure that the text shows in Atkinson Hyperlegible, not in a system font. In the developer tools, the computed font family starts with `AH`.
 6. Make sure that the icons show. The `href` of `<use>` is relative to the page, not to the CSS. Write the path to your vendored sprite.
 
 ### Install a new release

@@ -161,9 +161,8 @@ function toast(kind, copy) {
 
 function dismissToast(el) {
   if (el.classList.contains("bl-toast--leaving")) return;
+  el.addEventListener("animationend", () => el.remove(), { once: true });
   el.classList.add("bl-toast--leaving");
-  const ms = parseFloat(getComputedStyle(root).getPropertyValue("--bl-motion-exit")) || 0;
-  setTimeout(() => el.remove(), ms);
 }
 
 const iconBase = document.body.dataset.iconBase || "";

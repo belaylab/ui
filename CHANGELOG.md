@@ -22,11 +22,13 @@ All changes that an application can see are in this file. The version numbers fo
 - `NOTICE.md` lists the licences of the fonts and the icons.
 - `bl-state-offline` is now only for the link that all data on the screen comes from. For one device, use `bl-conn--error` and show the age of its data.
 - `data-agent-secret` and `data-agent-hidden` are labels only. The kit does nothing with them.
+- `js/guard.js` keeps an `aria-describedby` value that the application sets.
 - The scale examples use 130%, a step that `js/prefs.js` gives. `prefs.js` sets the font size of `html`. Do not also set it in your CSS.
 - Dark cockpit for location and values: the current tab, sub tab, vertical tab, menu item, page and sort arrow, and a pressed, checked or on control, are now neutral. The current tab and menu item also use bold text. They do not use the accent. New tokens `--bl-current`, `--bl-latch`, `--bl-latch-hover`, `--bl-latch-muted` and `--bl-text-on-latch`. Removed: `--bl-accent-tab` and `--bl-accent-subtab`.
 - Status dots are bright lamps. New tokens `--bl-lamp-ok`, `--bl-lamp-warn`, `--bl-lamp-error`, `--bl-lamp-info`, `--bl-lamp-override` and `--bl-lamp-idle`. A rim in the status colour keeps 3:1 contrast on a light surface. `bl-dot` is now 12px. The dot in a `bl-badge` uses the same lamp colour.
 - `bl-dot--pulse` shows a halo around the dot. The dot does not fade.
 - Put `bl-modal` inside `bl-modal-backdrop`. The backdrop now covers the window, dims the page and centres the dialog. A modal stops at the height of the window, and its body scrolls.
+- Put a floating menu and its trigger in `bl-menu-wrap`. A `bl-menu` is now absolutely positioned: outside `bl-menu-wrap`, it leaves the page flow. A menu has no list marks, stops at 20rem high and scrolls. New tokens `--bl-menu-max-h`, `--bl-menu-max-w` and `--bl-overlay-margin`.
 - `--bl-z-dropdown` is now 700, below the modal scrim. An open page menu no longer shows over a dialog.
 - Put `data-bl-tip` on a `bl-tip-host` wrapper around the control. A tip on the control itself shows nothing. The tip text wraps at `--bl-tip-max-w`. A tip no longer removes the guard mark, the spinner or the arrow of its control. New token `--bl-tip-max-w`.
 - Light theme: the commit button and warn alerts, banners, toasts and progress bars have a yellow surface with dark text. They no longer look brown. New tokens `--bl-commit-fill`, `--bl-commit-fill-hover`, `--bl-text-on-commit`, `--bl-status-warn-wash` and `--bl-hue-yellow-fill-hover`. `--bl-status-warn-fill` is clear yellow in the light theme.
