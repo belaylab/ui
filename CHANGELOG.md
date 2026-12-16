@@ -31,6 +31,7 @@ All changes that an application can see are in this file. The version numbers fo
 - `bl-chip__remove` holds an `<svg class="bl-icon">` with the `x` icon, not a "×" character. The icon centres on the chip label.
 - New class `bl-check-group` for a row of check boxes, radios or switches. The space between two items is wider than the space between a box and its label.
 - Hover fills, rims and text colours fade in over `--bl-motion-fast` (0.1 seconds). With reduced motion, they change at once.
+- New `prefs.js` setting "Scrollbars": Auto or Always (`?scrollbars=always`). Always sets `data-scrollbars="always"` on `<html>`, and each scroller then shows a full bar that does not cover text.
 - New file `GUIDE.md`. It gives the user-experience rules for applications and lists the gaps in the kit. The release zip contains it.
 - Status colours follow the dark cockpit rule. `--bl-status-ok` is grey, `--bl-status-warn` and `--bl-commit` are yellow, `--bl-status-idle` (no data) is purple and `--bl-protect` is teal. `--bl-status-error` stays red.
 - New status state: override. Use `--bl-status-override` and the `--override` variant of `bl-dot`, `bl-badge`, `bl-alert`, `bl-banner`, `bl-toast`, `bl-icon` and `bl-modal__header`.

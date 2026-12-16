@@ -16,7 +16,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 | `css/bl.css` | The components. This file reads values from the tokens only. |
 | `fonts/` | `belay.css` and the fonts that it loads: Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono and Inter. |
 | `icons/lucide.svg` | The Lucide icon sprite, version 0.460.0. |
-| `js/prefs.js` | Optional. Keeps the theme, density and scale that the operator selects. |
+| `js/prefs.js` | Optional. Keeps the theme, density, scale and scrollbar setting that the operator selects. |
 | `js/guard.js` | Optional. Makes a `data-guard` button operate on the second press only. |
 | `js/number.js` | Optional. Makes the up and down buttons on a `bl-number-wrap` field operate. Without it, the browser shows its own buttons. |
 | `llms.txt` | Rules and a class list for AI coding agents. |
@@ -99,7 +99,7 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 
 **Phone layout.** Set `data-bl-layout="phone"` on `<html>`. This removes the minimum page width and puts splits, forms and dialogs in one column.
 
-**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. It also sets the font size of `html`. Thus, use one of these two methods:
+**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. It also sets the font size of `html`. The scrollbar setting "Always" sets `data-scrollbars="always"` on `<html>`. Then each scroller shows a full bar, and no bar covers text. Use one of these two methods:
 
 - Set the values in the page and do not load `prefs.js`.
 - Load `prefs.js` as a classic script in `<head>`, before the style sheets. Then put `<span data-bl-prefs></span>` in a toolbar. The operator selects the values.
