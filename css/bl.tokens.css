@@ -66,10 +66,10 @@
      ---------------------------------------------------------------------- */
   --bl-hue-periwinkle:       light-dark(#075478, #45bdf0);
   --bl-hue-periwinkle-hover: light-dark(#05405c, #7dd1f5);
-  --bl-hue-yellow:           light-dark(#7e5e01, #f5d60a);
-  --bl-hue-yellow-hover:     light-dark(#624800, #f8e25c);
-  --bl-hue-yellow-fill:      light-dark(#facc15, #f5d60a);  /* clear yellow, fills only; text uses -yellow */
-  --bl-hue-yellow-fill-hover: light-dark(#eab308, #f8e25c);
+  --bl-hue-yellow:           light-dark(#7e5e01, #facc15);
+  --bl-hue-yellow-hover:     light-dark(#624800, #fcd34d);
+  --bl-hue-yellow-fill:      light-dark(#facc15, #facc15);  /* clear yellow, fills only; text uses -yellow */
+  --bl-hue-yellow-fill-hover: light-dark(#eab308, #fcd34d);
   --bl-hue-red:              light-dark(#8c1d18, #ff7b7f);
   --bl-hue-red-hover:        light-dark(#701712, #ff9a9d);
   --bl-hue-green:            light-dark(#11643b, #5ccf8f);
@@ -82,7 +82,7 @@
   --bl-hue-grey:             light-dark(#454b54, #a9b0ba);
   /* Lamp fills: saturated, for status dots only. Light-theme lamps can be
      below 3:1 on white, so each dot gets a rim in its text-safe hue. */
-  --bl-hue-yellow-lamp:      light-dark(#facc15, #ffd60a);
+  --bl-hue-yellow-lamp:      light-dark(#facc15, #facc15);
   --bl-hue-red-lamp:         light-dark(#ef3b3b, #ff5257);
   --bl-hue-blue-lamp:        light-dark(#0ea5e9, #38bdf8);
   --bl-hue-royal-lamp:       light-dark(#3b6ff6, #6f95ff);
@@ -109,8 +109,8 @@
   --bl-text-on-latch:    var(--bl-text-on-accent);  /* same ink as the check glyphs */
 
   --bl-danger-hover:     var(--bl-hue-red-hover);
-  --bl-commit:           var(--bl-hue-yellow);  /* unsaved work, shares warn yellow · 10.35:1 dk · 5.04:1 lt */
-  --bl-commit-hover:     var(--bl-hue-yellow-hover);  /* 11.43:1 dk · 7.19:1 lt */
+  --bl-commit:           var(--bl-hue-yellow);  /* unsaved work, shares warn yellow · 9.78:1 dk · 5.04:1 lt */
+  --bl-commit-hover:     var(--bl-hue-yellow-hover);  /* 10.39:1 dk · 7.19:1 lt */
   /* Commit as a surface: yellow with dark ink. --bl-commit is the text-safe
      value (and the button rim); a fill made from it reads as olive in light. */
   --bl-commit-fill:      var(--bl-hue-yellow-fill);
@@ -137,7 +137,7 @@
      system is grey, so only states that need the operator draw the eye.
      ---------------------------------------------------------------------- */
   --bl-status-ok:        var(--bl-hue-grey);  /* good · 6.85:1 dk · 7.36:1 lt */
-  --bl-status-warn:      var(--bl-hue-yellow);  /* 8.82:1 dk (on the warn wash) · 5.04:1 lt */
+  --bl-status-warn:      var(--bl-hue-yellow);  /* 8.39:1 dk (on the warn wash) · 5.04:1 lt */
   --bl-status-error:     var(--bl-hue-red);  /* fault · 5.99:1 dk · 7.63:1 lt */
   --bl-status-info:      var(--bl-hue-blue);  /* 6.99:1 dk · 6.90:1 lt */
   --bl-status-override:  var(--bl-hue-royal);  /* operator override in force · 6.06:1 dk · 5.61:1 lt */
