@@ -4,6 +4,11 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+- New class `bl-btn--async`. Put it on each button that can show `bl-btn--loading`: the button keeps room for the spinner at rest, so it does not change size and its label does not move. A guarded button keeps its size without it.
+- The current tab and menu item no longer use bold text, because bold text made them wider. The bar and the strong text colour show them.
+- Drawer content keeps the open width while the drawer moves, so it slides in whole and its text does not wrap again. New tokens `--bl-drawer-w` and `--bl-drawer-w-wide`.
+- `GUIDE.md` rule 2: a control keeps its size, and panels move whole.
+
 ## 0.2.0
 
 - New class `bl-menu--end`: the menu opens towards the start, for a trigger near the end of the page.

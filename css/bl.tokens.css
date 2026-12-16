@@ -314,6 +314,8 @@
      it is a safety window, not decoration. */
   --bl-guard-window:   3s;
   --bl-guard-delay:    400ms;   /* least time between arm and fire */
+  --bl-drawer-w:       16.5625rem;
+  --bl-drawer-w-wide:  26.25rem;
   --bl-guard-mark:     1rem;    /* shield mark on a guarded control; 14px or more */
   /* Lucide shield-alert, used as a mask so the mark takes the label colour. */
   --bl-guard-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
