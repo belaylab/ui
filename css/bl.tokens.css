@@ -10,7 +10,7 @@
 
    Scaling: sizes are rem, so the whole UI scales with the root font size.
    To enlarge it (a control-room monitor read from a distance), set
-   html { font-size: 125%; } in page CSS. Do not use `zoom`, and do not
+   html { font-size: 130%; } in page CSS (a prefs.js step). Do not use `zoom`, and do not
    combine the two. Hairlines (borders, rims, bars, scrollbars) stay px so
    they remain crisp; the large scrollbar (bl-scroll--lg) is rem so it
    grows with the UI. @media breakpoints in rem follow the browser's initial

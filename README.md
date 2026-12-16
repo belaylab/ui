@@ -12,7 +12,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 
 | Path | Contents |
 | --- | --- |
-| `css/bl.tokens.css` | The design tokens: colour, type, space, size and motion. To change the appearance, change this file only. |
+| `css/bl.tokens.css` | The design tokens: colour, type, space, size and motion. Do not change it. To change a value, set the token again in the CSS of your application. |
 | `css/bl.css` | The components. This file reads values from the tokens only. |
 | `fonts/` | `belay.css` and the fonts that it loads: Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono and Inter. |
 | `icons/lucide.svg` | The Lucide icon sprite, version 0.460.0. |
@@ -91,18 +91,18 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 
 **Theme.** Without `data-theme`, the page uses the theme of the operating system. For a control room, set `data-theme="dark"` on `<html>`. Then the monitors do not change when the operating system changes.
 
-**Scale.** All sizes are in `rem`. To make the full interface larger, set `html { font-size: 125%; }`. Do not use `zoom`. If you use `zoom` and a root font size together, the interface becomes too large.
+**Scale.** All sizes are in `rem`. To make the full interface larger, set `html { font-size: 130%; }`. Do not use `zoom`. If you use `zoom` and a root font size together, the interface becomes too large.
 
-**Density.** Set `data-density` on `<html>` or on one region. Use `1` for grids and logs, `2` for most pages and `3` for pages that the operator reads. The default is `2`.
+**Density.** Set `data-density` on `<html>` or on one region. Use `1` for grids and logs, `2` for most pages and `3` for pages that the operator reads and for touch panels. The default is `2`.
 
 **Phone layout.** Set `data-bl-layout="phone"` on `<html>`. This removes the minimum page width and puts splits, forms and dialogs in one column.
 
-**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. Thus, use one of these two methods:
+**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. It also sets the font size of `html`. Thus, use one of these two methods:
 
 - Set the values in the page and do not load `prefs.js`.
 - Load `prefs.js` as a classic script in `<head>`, before the style sheets. Then put `<span data-bl-prefs></span>` in a toolbar. The operator selects the values.
 
-**Guarded actions.** Add `data-guard="<what the action does>"` to a button. With `guard.js`, the first press arms the button and shows the text. A second press in 3 seconds does the action. To give more time, set `--bl-guard-window`.
+**Guarded actions.** Add `data-guard="<what the action does>"` to a button. With `guard.js`, the first press arms the button and shows the text. A second press in 3 seconds does the action. A double-click does not do the action. To give more time, set `--bl-guard-window`.
 
 ## Browser support
 

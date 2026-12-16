@@ -1941,8 +1941,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-state-protect { outline-color: var(--bl-protect);      outline-style: solid; }
 .bl-state-fault   { outline-color: var(--bl-status-error); outline-style: dashed; }
 
-/* The link to the device is down: nothing else on screen can be trusted, so
-   it outranks every other state and pulses to be seen across a room. It
+/* The link that all screen data comes from is down: nothing else on
+   screen can be trusted, so it outranks every other state and pulses to be
+   seen across a room. It
    goes steady under reduced motion. */
 .bl-state-offline {
   animation: bl-offline 1.6s ease-in-out infinite;

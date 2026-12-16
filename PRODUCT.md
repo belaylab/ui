@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Primary users are developers, and the coding agents working for them, who build device-control apps for broadcast and AV signal routing. They vendor `css/`, `fonts/`, `icons/`, `js/` and `VERSION` into an app and compose screens from `bl-` classes, using `index.html` and `llms.txt` as the reference.
+Primary users are developers, and the coding agents working for them, who build device-control apps for broadcast and AV signal routing. They vendor the release folder (`css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `GUIDE.md`, `VERSION`, the licence files, `README.md` and `CHANGELOG.md`) into an app and compose screens from `bl-` classes, using `index.html` and `llms.txt` as the reference.
 
 The people who use those apps are broadcast engineers and shift operators in mission-critical broadcast engineering. They route sources to destinations, change device settings and watch device state, often under time pressure on live output. They work in dark control rooms with many screens read from a distance, and on rack touch panels, tablets and phones. They need the app to work every time. None of them care whether it is pretty.
 
@@ -29,7 +29,7 @@ Belay Lab UI encodes routing-domain meaning in its classes: source, destination 
 ## Operating Context
 
 - Apps often run on closed networks, so fonts and icons ship with the page and nothing loads from a CDN.
-- Control-room deployments usually pin `data-theme="dark"` so monitors don't follow an OS setting, and scale the UI with `html { font-size: 125% }` for reading at distance.
+- Control-room deployments usually pin `data-theme="dark"` so monitors don't follow an OS setting, and scale the UI with `html { font-size: 130% }` for reading at distance.
 - Phone layouts opt in with `<html data-bl-layout="phone">`.
 - Developers verify changes against `index.html`, the mock apps in `demo/`, `node tools/contrast.mjs` and `node tools/classes.mjs`.
 - Apps copy `VERSION` when they vendor a release.

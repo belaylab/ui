@@ -229,7 +229,7 @@
         </div></div>
         <p><strong>Scale</strong> makes the full interface larger for a screen that the operator reads from a distance. All sizes are <code>rem</code>, so the interface follows the root font size: 100, 115, 130 or 150%. The toolbar sets density and scale. <code>js/prefs.js</code> keeps them for each operator.</p>
         <div class="demo-ex"><div class="demo-ex__view">
-<pre><code>html { font-size: 125%; }  /* a control room read from across the room */</code></pre>
+<pre><code>html { font-size: 130%; }  /* a control room read from across the room */</code></pre>
         </div></div>
         <p class="bl-note bl-note--warn">Do not use <code>zoom</code>. If you use <code>zoom</code> and a root font size together, the interface becomes too large. <code>@media</code> breakpoints in <code>rem</code> use the initial font size of the browser, not the font size of <code>html</code>.</p>
       </section>
@@ -741,7 +741,7 @@
         <p>A frame around the full window is the strongest signal. Put the class on the outermost element and also show the state in words. The frame is an inset outline, thus the content does not move when the frame comes on.</p>
         <p>More than one state can be on at the same time. The frame shows the state with the highest priority. The list starts with the highest priority:</p>
         <ol>
-          <li><code>bl-state-offline</code>: the link to the device is down. The frame pulses.</li>
+          <li><code>bl-state-offline</code>: the link that all data on the screen comes from is down. The frame pulses.</li>
           <li><code>bl-state-fault</code>: the device reports a fault.</li>
           <li><code>bl-state-protect</code>: the database has write protection.</li>
           <li><code>bl-state-commit</code>: changes that are not saved.</li>
@@ -790,7 +790,7 @@
             <button class="bl-btn" data-guard="Unavailable while offline." disabled>Disabled</button>
           </div>
         </div>
-        <p><code>data-agent-secret</code> lets an agent fill a field but not read it. <code>data-agent-hidden</code> hides a region from agents. The two attributes do not change the appearance of the page.</p>
+        <p><code>data-agent-secret</code> and <code>data-agent-hidden</code> are labels for agent tools. The kit does nothing with them, and they do not change the appearance of the page.</p>
       </section>
 
       <!-- ============================================================= REFERENCE -->
