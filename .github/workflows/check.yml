@@ -23,5 +23,6 @@ jobs:
           node-version: 22
       - run: node tools/contrast.mjs
       - run: node tools/classes.mjs
+      - run: node tools/llms.mjs
       - name: Build the release zip
         run: tools/release.sh

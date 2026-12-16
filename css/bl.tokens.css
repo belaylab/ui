@@ -68,7 +68,8 @@
   --bl-hue-periwinkle-hover: light-dark(#05405c, #7dd1f5);
   --bl-hue-yellow:           light-dark(#5c5000, #f5d60a);
   --bl-hue-yellow-hover:     light-dark(#463d00, #f8e25c);
-  --bl-hue-yellow-fill:      light-dark(#8f7d00, #f5d60a);  /* fills only; text uses -yellow */
+  --bl-hue-yellow-fill:      light-dark(#facc15, #f5d60a);  /* clear yellow, fills only; text uses -yellow */
+  --bl-hue-yellow-fill-hover: light-dark(#eab308, #f8e25c);
   --bl-hue-red:              light-dark(#8c1d18, #ff7b7f);
   --bl-hue-red-hover:        light-dark(#701712, #ff9a9d);
   --bl-hue-green:            light-dark(#11643b, #5ccf8f);
@@ -110,6 +111,11 @@
   --bl-danger-hover:     var(--bl-hue-red-hover);
   --bl-commit:           var(--bl-hue-yellow);  /* unsaved work, shares warn yellow · 10.35:1 dk · 6.76:1 lt */
   --bl-commit-hover:     var(--bl-hue-yellow-hover);  /* 11.43:1 dk · 9.12:1 lt */
+  /* Commit as a surface: yellow with dark ink. --bl-commit is the text-safe
+     value (and the button rim); a fill made from it reads as olive in light. */
+  --bl-commit-fill:      var(--bl-hue-yellow-fill);
+  --bl-commit-fill-hover: var(--bl-hue-yellow-fill-hover);
+  --bl-text-on-commit:   #17191c;  /* dark in both themes; the fill is light in both */
   --bl-protect:          var(--bl-hue-teal);          /* write-protected / locked; off the status hues */
   /* A positive action or confirmed result: bl-btn--ok, a valid field, the
      current routing source. Status ok is grey (dark cockpit), so this keeps
@@ -131,14 +137,21 @@
      system is grey, so only states that need the operator draw the eye.
      ---------------------------------------------------------------------- */
   --bl-status-ok:        var(--bl-hue-grey);  /* good · 6.85:1 dk · 7.36:1 lt */
-  --bl-status-warn:      var(--bl-hue-yellow);  /* 10.35:1 dk · 6.76:1 lt */
+  --bl-status-warn:      var(--bl-hue-yellow);  /* 8.82:1 dk (on the warn wash) · 6.76:1 lt */
   --bl-status-error:     var(--bl-hue-red);  /* fault · 5.99:1 dk · 7.63:1 lt */
   --bl-status-info:      var(--bl-hue-blue);  /* 6.99:1 dk · 6.90:1 lt */
   --bl-status-override:  var(--bl-hue-royal);  /* operator override in force · 6.06:1 dk · 5.61:1 lt */
   --bl-status-idle:      var(--bl-hue-purple);  /* no data · 6.78:1 dk · 6.65:1 lt */
-  /* Warn as a fill (progress, dots). Brighter than the text-safe warn in
-     light mode; still ≥3:1 against the white track. */
+  /* Warn as a surface (progress bar, alert and banner wash). Clear yellow,
+     far lighter than the text-safe warn in light mode, so a bar needs a rim
+     in --bl-status-warn to reach 3:1 on the track. Dark text sits on the
+     wash. Dark theme keeps its 14% tint. */
   --bl-status-warn-fill: var(--bl-hue-yellow-fill);
+  --bl-status-warn-wash: light-dark(
+    color-mix(in srgb, var(--bl-status-warn-fill) 32%, var(--bl-surface-raised)),
+    color-mix(in srgb, var(--bl-status-warn) 14%, var(--bl-surface-raised)));
+  /* Error as a surface: the error toast, alert and banner. */
+  --bl-status-error-wash: color-mix(in srgb, var(--bl-status-error) 14%, var(--bl-surface-raised));
   /* Status lamps: the dot fill. Dark cockpit makes location and values
      neutral, so the states that need the operator can be bright. Ok stays
      grey. The rim (the status token) carries the 3:1 non-text contrast. */
@@ -293,26 +306,39 @@
   --bl-motion-drawer:  220ms;
   --bl-motion-theme:   400ms;  /* light/dark crossfade */
   --bl-motion-enter:   400ms;  /* a new row or card arriving */
+  --bl-motion-exit:    200ms;  /* a toast leaving; shorter than enter so a dismiss feels prompt */
   --bl-ease:           cubic-bezier(0.25, 0.1, 0.25, 1);
   --bl-motion-spin:    0.9s;   /* one spinner turn */
   --bl-motion-sweep:   1.4s;   /* one indeterminate bar pass */
   /* How long a guarded control stays armed. Not zeroed under reduced motion:
      it is a safety window, not decoration. */
   --bl-guard-window:   3s;
-  --bl-guard-mark:     0.5rem;  /* cut-corner size on a guarded control */
+  --bl-guard-delay:    400ms;   /* least time between arm and fire */
+  --bl-guard-mark:     1rem;    /* shield mark on a guarded control; 14px or more */
+  /* Lucide shield-alert, used as a mask so the mark takes the label colour. */
+  --bl-guard-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
 
 
   /* ----------------------------------------------------------------------
      Z-INDEX
+     A menu sits below the modal scrim: an open page menu must not paint over
+     a dialog. A menu inside a modal or drawer stacks within that layer.
      ---------------------------------------------------------------------- */
   --bl-z-sticky:   100;
   --bl-z-summary:  300;
   --bl-z-drawer:   500;
+  --bl-z-dropdown: 700;
   --bl-z-scrim:    900;
   --bl-z-modal:   1000;
-  --bl-z-dropdown:1100;
   --bl-z-tooltip: 1200;
   --bl-z-toast:   1300;
+
+  /* Overlay limits. The margin keeps a capped modal or menu off the
+     viewport edge. */
+  --bl-overlay-margin: 1.25rem;
+  --bl-menu-max-h:     20rem;
+  --bl-menu-max-w:     24rem;
+  --bl-tip-max-w:      20rem;
 
 
 }
@@ -433,6 +459,7 @@
     --bl-motion-drawer: 0ms;
     --bl-motion-theme:  0ms;
     --bl-motion-enter:  0ms;
+    --bl-motion-exit:   0ms;
     /* Slowed, not stopped: the motion is the only sign of work. */
     --bl-motion-spin:   3s;
     --bl-motion-sweep:  4.2s;

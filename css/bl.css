@@ -57,6 +57,16 @@ fieldset { border: 0; margin: 0; min-width: 0; padding: 0; }
 legend { padding: 0; }
 a { color: var(--bl-accent); }
 a:hover { color: var(--bl-accent-hover); }
+
+/* Hover fills fade in over --bl-motion-fast (zero under reduced motion).
+   :where() keeps this at zero specificity, so a component's own transition
+   list replaces it. */
+:where(a, button, .bl-chip, .bl-tab, .bl-menu__item, .bl-table tr, .bl-table th, .bl-xpt, .bl-split-handle, .bl-check__input) {
+  transition: background-color var(--bl-motion-fast) var(--bl-ease),
+              border-color var(--bl-motion-fast) var(--bl-ease),
+              color var(--bl-motion-fast) var(--bl-ease),
+              opacity var(--bl-motion-fast) var(--bl-ease);
+}
 b, strong { font-weight: var(--bl-weight-bold); }
 hr { border: 0; border-top: var(--bl-border-w) solid var(--bl-edge-soft); margin: var(--bl-space-5) 0; }
 [hidden] { display: none !important; }
@@ -119,12 +129,16 @@ kbd {
   letter-spacing: normal;
   padding: 0 var(--bl-space-2);
   text-transform: none;
+  /* A hyphen is a break point, so a class name split in two lines. A term
+     stays whole; only a block (`pre`) may scroll. */
+  white-space: nowrap;
 }
 
 pre code {
   background: none;
   border: 0;
   padding: 0;
+  white-space: inherit;
 }
 
 
@@ -135,7 +149,11 @@ pre code {
    than as overlay bars. They skip all of it on an element whose
    scrollbar-width or scrollbar-color is not auto, inherited included, so
    the standard properties go only to browsers without the pseudo (Firefox).
-   <html class="bl-scroll"> styles the page's own bar. Firefox keeps
+   Every scroller, the page included, gets this full bar, so no bar is an
+   overlay that hides text or shows only on hover. <html
+   data-scrollbars="auto"> (a prefs.js choice) leaves other scrollers to the
+   OS; bl-scroll, bl-pane, bl-grid-body and textarea keep it. Firefox follows
+   the OS setting for overlay bars; CSS cannot change that. Firefox keeps
    scrollbar-width: auto, because a thin thumb is too small a target. */
 @supports not selector(::-webkit-scrollbar) {
   .bl-scroll,
@@ -150,6 +168,7 @@ pre code {
   }
 }
 
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar,
 .bl-scroll::-webkit-scrollbar,
 .bl-pane::-webkit-scrollbar,
 .bl-grid-body::-webkit-scrollbar,
@@ -158,6 +177,7 @@ textarea::-webkit-scrollbar {
   height: var(--bl-scroll-w);
 }
 
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-track,
 .bl-scroll::-webkit-scrollbar-track,
 .bl-pane::-webkit-scrollbar-track,
 .bl-grid-body::-webkit-scrollbar-track,
@@ -167,6 +187,7 @@ textarea::-webkit-scrollbar-track {
 
 /* padding-box: the border is the inset, and a transparent track would
    otherwise show the thumb's own colour through it. */
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-thumb,
 .bl-scroll::-webkit-scrollbar-thumb,
 .bl-pane::-webkit-scrollbar-thumb,
 .bl-grid-body::-webkit-scrollbar-thumb,
@@ -177,6 +198,7 @@ textarea::-webkit-scrollbar-thumb {
   border-radius: var(--bl-radius-pill);
 }
 
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-thumb:vertical,
 .bl-scroll::-webkit-scrollbar-thumb:vertical,
 .bl-pane::-webkit-scrollbar-thumb:vertical,
 .bl-grid-body::-webkit-scrollbar-thumb:vertical,
@@ -184,6 +206,7 @@ textarea::-webkit-scrollbar-thumb:vertical {
   min-height: var(--bl-scroll-thumb-min);
 }
 
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-thumb:horizontal,
 .bl-scroll::-webkit-scrollbar-thumb:horizontal,
 .bl-pane::-webkit-scrollbar-thumb:horizontal,
 .bl-grid-body::-webkit-scrollbar-thumb:horizontal,
@@ -191,6 +214,7 @@ textarea::-webkit-scrollbar-thumb:horizontal {
   min-width: var(--bl-scroll-thumb-min);
 }
 
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-thumb:hover,
 .bl-scroll::-webkit-scrollbar-thumb:hover,
 .bl-pane::-webkit-scrollbar-thumb:hover,
 .bl-grid-body::-webkit-scrollbar-thumb:hover,
@@ -198,6 +222,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   background-color: var(--bl-scroll-thumb-hover);
 }
 
+:where(:root:not([data-scrollbars="auto"]), :root:not([data-scrollbars="auto"]) *)::-webkit-scrollbar-corner,
 .bl-scroll::-webkit-scrollbar-corner,
 .bl-pane::-webkit-scrollbar-corner,
 .bl-grid-body::-webkit-scrollbar-corner {
@@ -447,12 +472,16 @@ textarea::-webkit-scrollbar-thumb:hover {
   letter-spacing: var(--bl-tracking-button);
   line-height: 1;
   margin: 0;
+  /* A long label ends at the container edge; the label span shows the dots. */
+  max-width: 100%;
   min-width: var(--bl-target-min);
   overflow: hidden;
   padding: 0 var(--bl-space-5);
   text-overflow: ellipsis;
   text-decoration: none;
-  transition: background-color var(--bl-motion-fast) var(--bl-ease);
+  transition: background-color var(--bl-motion-fast) var(--bl-ease),
+              border-color var(--bl-motion-fast) var(--bl-ease),
+              color var(--bl-motion-fast) var(--bl-ease);
   white-space: nowrap;
 }
 
@@ -475,22 +504,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   opacity: 0.55;
 }
 
-/* --- Selected / latched -------------------------------------------------
-   A control that reflects state, not an action. This is the single most
-   important button variant in a console UI: it answers "is it on?". */
-.bl-btn--selected,
-.bl-btn[aria-pressed="true"],
-.bl-btn-check:checked + .bl-btn {
-  background-color: var(--bl-latch);
-  color: var(--bl-text-on-latch);
-}
-
-.bl-btn--selected:hover,
-.bl-btn[aria-pressed="true"]:hover,
-.bl-btn-check:checked + .bl-btn:hover {
-  background-color: var(--bl-latch-hover);
-}
-
 /* --- Outline: the secondary / cancel action ---------------------------- */
 .bl-btn--outline {
   background-color: transparent;
@@ -502,6 +515,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   background-color: var(--bl-overlay-hover);
   border-color: var(--bl-surface-hover);
 }
+
+.bl-btn--outline:active { background-color: var(--bl-overlay-hover); }
 
 .bl-btn--outline:disabled,
 .bl-btn--outline.disabled {
@@ -533,11 +548,13 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* --- Commit: unsaved changes exist ------------------------------------- */
 .bl-btn--commit {
-  background-color: var(--bl-commit);
-  color: var(--bl-text-on-accent);
+  background-color: var(--bl-commit-fill);
+  border-color: var(--bl-commit);
+  color: var(--bl-text-on-commit);
 }
 
-.bl-btn--commit:hover { background-color: var(--bl-commit-hover); color: var(--bl-text-on-accent); }
+.bl-btn--commit:hover,
+.bl-btn--commit:active { background-color: var(--bl-commit-fill-hover); color: var(--bl-text-on-commit); }
 
 /* --- Ok: a positive terminal action ------------------------------------
    Done, Unlock, or Save once nothing is left unresolved. Commit means "there
@@ -548,7 +565,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--bl-text-on-accent);
 }
 
-.bl-btn--ok:hover { background-color: var(--bl-confirm-hover); color: var(--bl-text-on-accent); }
+.bl-btn--ok:hover,
+.bl-btn--ok:active { background-color: var(--bl-confirm-hover); color: var(--bl-text-on-accent); }
 
 /* --- Danger: irreversible ---------------------------------------------- */
 .bl-btn--danger {
@@ -556,39 +574,51 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--bl-text-on-accent);
 }
 
-.bl-btn--danger:hover { background-color: var(--bl-danger-hover); color: var(--bl-text-on-accent); }
+.bl-btn--danger:hover,
+.bl-btn--danger:active { background-color: var(--bl-danger-hover); color: var(--bl-text-on-accent); }
 
 /* --- Loading: waiting on the device ------------------------------------
-   Keeps the button's width, hides its label and shows a spinner. Pair with
-   aria-busy="true" and leave the button in place so focus is not lost. */
-.bl-btn--loading {
-  --bl-loading-ink: var(--bl-text);
-  color: transparent;
-  pointer-events: none;
-  position: relative;
-}
+   The spinner sits before the label, so the operator still reads what is
+   pending. The label keeps its own colour, which is already safe on every
+   variant. Pair with aria-busy="true" and leave the button in place so
+   focus is not lost. An icon-only button has no label: its glyph gives way
+   to the spinner, and it keeps its width. */
+.bl-btn--loading { pointer-events: none; }
 
-.bl-btn--selected.bl-btn--loading,
-.bl-btn[aria-pressed="true"].bl-btn--loading,
-.bl-btn--commit.bl-btn--loading,
-.bl-btn--ok.bl-btn--loading,
-.bl-btn--danger.bl-btn--loading { --bl-loading-ink: var(--bl-text-on-accent); }
-
-.bl-btn--loading > * { visibility: hidden; }
-
-.bl-btn--loading::after {
+.bl-btn--loading::before {
   animation: bl-spin var(--bl-motion-spin) linear infinite;
-  border: 2px solid transparent;
-  border-top-color: var(--bl-loading-ink);
-  border-right-color: var(--bl-loading-ink);
-  border-bottom-color: var(--bl-loading-ink);
+  border: 2px solid currentColor;
+  border-left-color: transparent;
   border-radius: 50%;
   content: "";
+  flex: 0 0 auto;
   height: var(--bl-icon-size-sm);
-  inset: 0;
-  margin: auto;
-  position: absolute;
   width: var(--bl-icon-size-sm);
+}
+
+.bl-btn--icon.bl-btn--loading > *,
+.bl-btn--icon-lg.bl-btn--loading > * { display: none; }
+
+/* --- Selected / latched -------------------------------------------------
+   A control that reflects state, not an action. This is the single most
+   important button variant in a console UI: it answers "is it on?".
+   Last in the button section, with .bl-btn doubled in, so it beats every
+   variant and every :hover and :active rule above. */
+.bl-btn.bl-btn--selected,
+.bl-btn[aria-pressed="true"],
+.bl-btn-check:checked + .bl-btn {
+  background-color: var(--bl-latch);
+  color: var(--bl-text-on-latch);
+}
+
+.bl-btn.bl-btn--selected:hover,
+.bl-btn.bl-btn--selected:active,
+.bl-btn[aria-pressed="true"]:hover,
+.bl-btn[aria-pressed="true"]:active,
+.bl-btn-check:checked + .bl-btn:hover,
+.bl-btn-check:checked + .bl-btn:active {
+  background-color: var(--bl-latch-hover);
+  color: var(--bl-text-on-latch);
 }
 
 /* --- Sizes ------------------------------------------------------------- */
@@ -660,6 +690,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-weight: var(--bl-weight-normal);
   gap: var(--bl-space-1);
   line-height: 0.875rem;
+  max-width: 100%;
+  min-width: 0;
   padding: var(--bl-space-1) var(--bl-space-4);
 }
 
@@ -679,21 +711,27 @@ textarea::-webkit-scrollbar-thumb:hover {
   cursor: default;
 }
 
+/* Holds an <svg class="bl-icon">, not a "×" character: a glyph sits on the
+   text baseline, so it never centres on the label's x-height. */
 .bl-chip__remove {
   align-items: center;
+  align-self: center;
   background: transparent;
   border: 0;
+  border-radius: var(--bl-radius-pill);
   color: inherit;
   cursor: pointer;
   display: inline-flex;
-  font-size: var(--bl-text-md);
+  flex: 0 0 auto;
   justify-content: center;
-  line-height: 1;
+  margin-inline-end: calc(var(--bl-space-2) * -1);
   opacity: 0.75;
-  padding: 0 0 0 var(--bl-space-1);
+  padding: var(--bl-space-1);
 }
 
-.bl-chip__remove:hover { opacity: 1; }
+.bl-chip__remove > .bl-icon { height: 1em; width: 1em; }
+
+.bl-chip__remove:hover { background-color: var(--bl-overlay-hover); opacity: 1; }
 
 /* A text field that holds chips. contenteditable in practice. */
 .bl-chip-input {
@@ -998,6 +1036,16 @@ textarea::-webkit-scrollbar-thumb:hover {
   min-height: var(--bl-control-h);
 }
 
+/* A row of checks, radios or switches. The gap between items is wider than
+   the gap between a box and its own label, so each label reads as its box's. */
+.bl-check-group {
+  align-items: center;
+  column-gap: var(--bl-space-9);
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--bl-space-2);
+}
+
 .bl-check__input {
   appearance: none;
   -webkit-appearance: none;
@@ -1010,7 +1058,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   flex: 0 0 auto;
   height: 1.125rem;
   margin: 0;
-  transition: background-color var(--bl-motion-fast) var(--bl-ease);
+  transition: background-color var(--bl-motion-fast) var(--bl-ease),
+              border-color var(--bl-motion-fast) var(--bl-ease);
   width: 1.125rem;
 }
 
@@ -1195,7 +1244,12 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-family: inherit;
   font-size: var(--bl-text-sm);
   font-weight: var(--bl-weight-medium);
+  /* One long tab ends at the bar edge; the others keep their size and the
+     bar scrolls. A button is a block, so a bare text label gets the dots. */
+  max-width: 100%;
+  overflow: hidden;
   padding: var(--bl-space-3) var(--bl-space-7);
+  text-overflow: ellipsis;
   transition: background-color var(--bl-motion-fast) var(--bl-ease),
               color var(--bl-motion-fast) var(--bl-ease);
   white-space: nowrap;
@@ -1257,17 +1311,34 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* A floating slab with a 1px rim and a hard offset shadow. Depth comes
    from the offset, so an open menu separates from a busy grid behind it. */
+/* Position the menu inside a bl-menu-wrap (position: relative) that holds
+   its trigger. Without a wrapper the menu anchors to the page. The menu
+   scrolls past --bl-menu-max-h. A menu that holds a submenu cannot scroll,
+   because overflow would clip the submenu. */
+.bl-menu-wrap { display: inline-block; position: relative; }
+
 .bl-menu {
   background-color: var(--bl-surface-overlay);
   border: 0;
   border-radius: var(--bl-radius-overlay);
   box-shadow: var(--bl-shadow-overlay);
+  inset-block-start: calc(100% + var(--bl-space-2));
+  inset-inline-start: 0;
+  list-style: none;
   margin: 0;
+  max-height: min(var(--bl-menu-max-h), calc(100dvh - var(--bl-overlay-margin) * 2));
+  max-width: min(var(--bl-menu-max-w), calc(100vw - var(--bl-overlay-margin) * 2));
   min-width: 12.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--bl-space-2);
+  position: absolute;
   width: max-content;
   z-index: var(--bl-z-dropdown);
 }
+
+.bl-menu:has(> li > .bl-menu__sub) { overflow: visible; }
 
 .bl-menu__item {
   align-items: center;
@@ -1365,7 +1436,22 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* 12  MODALS ============================================================== */
 
-.bl-modal-backdrop,
+/* The backdrop wraps the modal: it dims the page and centres the dialog.
+   An inline bl-modal-demo turns it into a static frame. */
+.bl-modal-backdrop {
+  align-items: center;
+  background-color: var(--bl-overlay-scrim);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: var(--bl-overlay-margin);
+  position: fixed;
+  z-index: var(--bl-z-scrim);
+}
+
+.bl-modal-backdrop > .bl-modal { z-index: var(--bl-z-modal); }
+
+/* Bootstrap markup brings its own layout. */
 .modal-backdrop.show {
   background-color: var(--bl-overlay-scrim);
   opacity: 1;
@@ -1379,9 +1465,11 @@ textarea::-webkit-scrollbar-thumb:hover {
   box-shadow: var(--bl-shadow-overlay);
   display: flex;
   flex-direction: column;
+  max-height: 100%;
   max-width: 100%;
   min-width: fit-content;
   overflow: hidden;
+  position: relative;
 }
 
 .bl-modal__header {
@@ -1454,6 +1542,12 @@ textarea::-webkit-scrollbar-thumb:hover {
   padding: var(--bl-space-8) var(--bl-space-5);
 }
 
+.bl-modal-demo > .bl-modal-backdrop {
+  flex: 1 1 auto;
+  inset: auto;
+  position: static;
+}
+
 
 /* 13  DRAWERS ============================================================= */
 
@@ -1520,7 +1614,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-progress__bar--ok    { background-color: var(--bl-status-ok); }
-.bl-progress__bar--warn  { background-color: var(--bl-status-warn-fill); }
+.bl-progress__bar--warn  { background-color: var(--bl-status-warn-fill); box-shadow: inset 0 0 0 var(--bl-border-w) var(--bl-status-warn); }
 .bl-progress__bar--error { background-color: var(--bl-status-error); }
 
 @keyframes bl-indeterminate {
@@ -1747,6 +1841,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   align-items: center;
   display: inline-flex;
   gap: var(--bl-space-3);
+  max-width: 100%;
+  min-width: 0;
   white-space: nowrap;
 }
 
@@ -1764,6 +1860,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-weight: var(--bl-weight-medium);
   gap: var(--bl-space-3);
   line-height: 1;
+  max-width: 100%;
+  min-width: 0;
   padding: var(--bl-space-2) var(--bl-space-4);
   vertical-align: middle;
   white-space: nowrap;
@@ -1774,6 +1872,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   border-radius: 50%;
   box-shadow: inset 0 0 0 var(--bl-border-w) currentColor;
   content: "";
+  flex: 0 0 auto;
   height: 0.375rem;
   width: 0.375rem;
 }
@@ -1827,10 +1926,12 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-alert--warn {
   --bl-alert-c: var(--bl-status-warn);
+  background: var(--bl-status-warn-wash);
 }
 
 .bl-alert--error {
   --bl-alert-c: var(--bl-status-error);
+  background: var(--bl-status-error-wash);
 }
 
 .bl-alert--override {
@@ -2002,7 +2103,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-text-num      { font-family: var(--bl-font-num); font-variant-numeric: tabular-nums; }
 .bl-num           { font-family: var(--bl-font-num); font-variant-numeric: tabular-nums; }
 .bl-text-mono     { font-family: var(--bl-font-mono); }
-.bl-truncate      { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* min-width: 0 lets a flex item (a button or chip label) shrink below its text. */
+.bl-truncate      { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bl-clamp-2       { -webkit-box-orient: vertical; -webkit-line-clamp: 2; display: -webkit-box; line-clamp: 2; overflow: hidden; }
 .bl-clamp-3       { -webkit-box-orient: vertical; -webkit-line-clamp: 3; display: -webkit-box; line-clamp: 3; overflow: hidden; }
 
@@ -2023,15 +2125,16 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* 21  TOOLTIPS =========================================================== */
 
-/* Put data-bl-tip on a button or wrapper (not on a replaced element such as
-   <input>). It shows on hover and on keyboard focus. The text is decoration:
-   a focusable trigger still needs its own accessible name, or
-   aria-describedby pointing at the same words. */
-[data-bl-tip] { position: relative; }
+/* Put the tip on a wrapper: <span class="bl-tip-host" data-bl-tip="text">
+   around the control. The wrapper owns the ::after, so the control keeps its
+   own pseudo-elements (guard mark, loading spinner, select arrow, protected
+   mark). No other rule in this file styles .bl-tip-host. It shows on hover and
+   on keyboard focus inside. The text is decoration: a focusable control still
+   needs its own accessible name, or aria-describedby pointing at the same
+   words. */
+.bl-tip-host { display: inline-flex; position: relative; }
 
-.bl-btn[data-bl-tip] { overflow: visible; }  /* bl-btn clips; the tip sits outside */
-
-[data-bl-tip]::after {
+.bl-tip-host::after {
   background: var(--bl-surface-overlay);
   border-radius: var(--bl-radius-control);
   box-shadow: var(--bl-shadow-overlay);
@@ -2040,43 +2143,72 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-family: var(--bl-font);
   font-size: var(--bl-text-xs);
   font-weight: var(--bl-weight-normal);
-  left: 50%;
+  inset-block-start: calc(100% + var(--bl-space-2));
+  inset-inline-start: 50%;
   letter-spacing: normal;
+  line-height: var(--bl-leading-normal);
+  max-width: min(var(--bl-tip-max-w), calc(100vw - var(--bl-overlay-margin) * 2));
   opacity: 0;
+  overflow-wrap: anywhere;
   padding: var(--bl-space-2) var(--bl-space-4);
   pointer-events: none;
   position: absolute;
+  text-align: start;
   text-transform: none;
-  top: calc(100% + var(--bl-space-2));
   transform: translateX(-50%);
   transition: opacity var(--bl-motion-fast) var(--bl-ease);
   visibility: hidden;
-  white-space: nowrap;
+  white-space: normal;
+  width: max-content;
   z-index: var(--bl-z-tooltip);
 }
 
-[data-bl-tip]:hover::after,
-[data-bl-tip]:focus-visible::after {
+.bl-tip-host:hover::after,
+.bl-tip-host:has(:focus-visible)::after {
   opacity: 1;
   visibility: visible;
 }
 
-/* A tap leaves :hover on the button, so the tip would stay over it after the
+/* A tap leaves :hover on the control, so the tip would stay over it after the
    press. Keyboard focus still shows it. */
 @media (hover: none) {
-  [data-bl-tip]:hover:not(:focus-visible)::after {
+  .bl-tip-host:hover:not(:has(:focus-visible))::after {
     opacity: 0;
     visibility: hidden;
   }
 }
 
-.bl-tip--top[data-bl-tip]::after {
-  bottom: calc(100% + var(--bl-space-2));
-  top: auto;
+.bl-tip--top.bl-tip-host::after {
+  inset-block-end: calc(100% + var(--bl-space-2));
+  inset-block-start: auto;
 }
 
-.bl-tip--start[data-bl-tip]::after { left: 0; transform: none; }
-.bl-tip--end[data-bl-tip]::after { left: auto; right: 0; transform: none; }
+.bl-tip--start.bl-tip-host::after { inset-inline-start: 0; transform: none; }
+.bl-tip--end.bl-tip-host::after { inset-inline-end: 0; inset-inline-start: auto; transform: none; }
+
+/* Anchor positioning takes the tip out of the clip of an ancestor with
+   overflow: hidden (panels, modals, grids) and flips it at a viewport edge.
+   The host names itself as the anchor, because a pseudo-element has no
+   implicit anchor in every engine. Older browsers keep the absolute tip
+   above, which an ancestor can clip. */
+@supports (top: anchor(bottom)) and (anchor-scope: --a) {
+  .bl-tip-host { anchor-name: --bl-tip; anchor-scope: --bl-tip; }
+  .bl-tip-host::after {
+    inset: auto;
+    inset-block-start: calc(anchor(bottom) + var(--bl-space-2));
+    inset-inline-start: anchor(center);
+    position: fixed;
+    position-anchor: --bl-tip;
+    position-try-fallbacks: flip-block;
+    transform: translateX(-50%);
+  }
+  .bl-tip--top.bl-tip-host::after {
+    inset-block-end: calc(anchor(top) + var(--bl-space-2));
+    inset-block-start: auto;
+  }
+  .bl-tip--start.bl-tip-host::after { inset-inline-start: anchor(start); transform: none; }
+  .bl-tip--end.bl-tip-host::after { inset-inline-end: anchor(end); inset-inline-start: auto; transform: none; }
+}
 
 /* A tip placed by script, for text that was cut off with an ellipsis. */
 .bl-tip {
@@ -2246,8 +2378,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-banner--ok    { background: color-mix(in srgb, var(--bl-status-ok) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-ok); }
-.bl-banner--warn  { background: color-mix(in srgb, var(--bl-status-warn) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-warn); }
-.bl-banner--error { background: color-mix(in srgb, var(--bl-status-error) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-error); }
+.bl-banner--warn  { background: var(--bl-status-warn-wash); border-bottom-color: var(--bl-status-warn); }
+.bl-banner--error { background: var(--bl-status-error-wash); border-bottom-color: var(--bl-status-error); }
 .bl-banner--info  { background: color-mix(in srgb, var(--bl-status-info) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-info); }
 .bl-banner--override { background: color-mix(in srgb, var(--bl-status-override) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-override); }
 
@@ -2256,7 +2388,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* <html data-bl-layout="phone">: drop the grid floor and let the dense
    layouts reflow. The routing matrix still scrolls inside its own pane. */
-[data-bl-layout="phone"] .bl-grid-body > .bl-table { min-width: 0; }
+[data-bl-layout="phone"] .bl-grid-body > .bl-table { min-width: 100%; width: max-content; }
 [data-bl-layout="phone"] .bl-split { flex-direction: column; }
 [data-bl-layout="phone"] .bl-form { grid-template-columns: 1fr; }
 [data-bl-layout="phone"] .bl-form__label {
@@ -2280,6 +2412,13 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-enter { animation: bl-enter var(--bl-motion-enter) var(--bl-ease); }
+
+@keyframes bl-exit {
+  to {
+    opacity: 0;
+    transform: translateX(var(--bl-space-8));
+  }
+}
 
 /* Fixed to the bottom right. Give the stack aria-live="polite"; an error
    toast sets role="alert" itself. Dismiss with a bl-btn--ghost bl-btn--icon
@@ -2315,8 +2454,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-toast--ok    { --bl-toast-role: var(--bl-status-ok); }
-.bl-toast--warn  { --bl-toast-role: var(--bl-status-warn); }
-.bl-toast--error { --bl-toast-role: var(--bl-status-error); }
+.bl-toast--warn  { --bl-toast-role: var(--bl-status-warn); background: var(--bl-status-warn-wash); }
+.bl-toast--error { --bl-toast-role: var(--bl-status-error); background: var(--bl-status-error-wash); }
 .bl-toast--info  { --bl-toast-role: var(--bl-status-info); }
 .bl-toast--override { --bl-toast-role: var(--bl-status-override); }
 
@@ -2330,6 +2469,13 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-toast__msg { color: var(--bl-text-muted); }
+
+/* Dismiss: add --leaving, then remove the toast after --bl-motion-exit
+   (zero under reduced motion, so remove it at once there). */
+.bl-toast--leaving {
+  animation: bl-exit var(--bl-motion-exit) var(--bl-ease) forwards;
+  pointer-events: none;
+}
 
 .bl-toast__close {
   flex: 0 0 auto;
@@ -2632,12 +2778,10 @@ textarea::-webkit-scrollbar-thumb:hover {
     forced-color-adjust: none;
   }
 
-  /* Forced colours repaint a transparent label, so hide it by hand. */
   .bl-btn--loading {
-    --bl-loading-ink: var(--bl-forced-button);
     background-color: var(--bl-forced-face);
     border-color: var(--bl-forced-button);
-    color: transparent;
+    color: var(--bl-forced-button);
     forced-color-adjust: none;
   }
 }
@@ -2646,25 +2790,47 @@ textarea::-webkit-scrollbar-thumb:hover {
 /* 32  GUARDED CONTROLS ==================================================== */
 
 /* data-guard="<what it does>" marks an action that needs a person, such as
-   a take to air. At rest a cut corner in the text colour shows the guard on
-   any fill. js/guard.js adds arm-then-fire: the first press arms, a second
-   press within --bl-guard-window fires. data-agent-confirm is an alias. */
-:is([data-guard], [data-agent-confirm]) {
-  background-image: linear-gradient(225deg, currentColor 0 var(--bl-guard-mark), transparent var(--bl-guard-mark));
-  background-repeat: no-repeat;
-  position: relative;
+   a take to air. At rest a shield mark in the label colour shows the guard
+   on any fill. js/guard.js adds arm-then-fire: the first press arms, a second
+   press after --bl-guard-delay and within --bl-guard-window fires.
+   data-agent-confirm is an alias. The mark and the loading spinner share
+   ::before, so a loading button drops the mark: the spinner says more. */
+:is([data-guard], [data-agent-confirm]) { position: relative; }
+
+:is([data-guard], [data-agent-confirm]):not(.bl-btn--loading)::before {
+  background-color: currentColor;
+  content: "";
+  display: inline-block;
+  flex: none;
+  height: var(--bl-guard-mark);
+  margin-inline-end: var(--bl-space-2);
+  -webkit-mask: var(--bl-guard-glyph) center / contain no-repeat;
+  mask: var(--bl-guard-glyph) center / contain no-repeat;
+  vertical-align: -0.2em;
+  width: var(--bl-guard-mark);
 }
 
-:is([data-guard], [data-agent-confirm]):disabled { background-image: none; }
+/* A button already spaces its children with gap. */
+.bl-btn:is([data-guard], [data-agent-confirm]):not(.bl-btn--loading)::before { margin-inline-end: 0; }
 
+/* No room beside an icon: the mark sits in the top corner. */
+:is(.bl-btn--icon, .bl-btn--icon-lg):is([data-guard], [data-agent-confirm]):not(.bl-btn--loading)::before {
+  inset-block-start: var(--bl-border-w);
+  inset-inline-end: var(--bl-border-w);
+  position: absolute;
+}
+
+:is([data-guard], [data-agent-confirm]):is(:disabled, [aria-disabled="true"]):not(.bl-btn--loading)::before { display: none; }
+
+/* Armed: a heavy rim in the strong text colour. It is neutral on purpose:
+   the accent means selection and focus, red means the action's own danger. */
 [data-guard-armed] {
-  outline: var(--bl-state-border-w) solid var(--bl-status-error);
+  outline: var(--bl-state-border-w) solid var(--bl-text-strong);
   outline-offset: 2px;
 }
 
 /* Countdown: drains over the armed window. Reduced motion keeps it full.
-   Drawn in the label colour: a red bar vanishes on a danger fill, and the
-   red outline already says "armed". */
+   Drawn in the label colour: a red bar vanishes on a danger fill. */
 [data-guard-bar] {
   animation: bl-guard-drain var(--bl-guard-window) linear forwards;
   background: currentColor;
@@ -2687,4 +2853,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 @media (forced-colors: active) {
   [data-guard-armed] { outline-color: var(--bl-forced-select); }
+  /* A mask paints nothing from a forced background, so keep the author colour. */
+  :is([data-guard], [data-agent-confirm]):not(.bl-btn--loading)::before {
+    background-color: var(--bl-forced-button);
+    forced-color-adjust: none;
+  }
 }

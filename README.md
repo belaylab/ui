@@ -16,14 +16,14 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 | `css/bl.css` | The components. This file reads values from the tokens only. |
 | `fonts/` | `belay.css` and the fonts that it loads: Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono and Inter. |
 | `icons/lucide.svg` | The Lucide icon sprite, version 0.460.0. |
-| `js/prefs.js` | Optional. Keeps the theme, density and scale that the operator selects. |
+| `js/prefs.js` | Optional. Keeps the theme, density, scale and scrollbar setting that the operator selects. |
 | `js/guard.js` | Optional. Makes a `data-guard` button operate on the second press only. |
 | `js/number.js` | Optional. Makes the up and down buttons on a `bl-number-wrap` field operate. Without it, the browser shows its own buttons. |
 | `llms.txt` | Rules and a class list for AI coding agents. |
 | `GUIDE.md` | The user-experience rules for applications, and the gaps in the kit. |
 | `VERSION` | The release number. |
 | `index.html`, `demo/` | The reference site. Do not copy these into your application. |
-| `tools/` | The contrast check, the class check and the release script. |
+| `tools/` | The contrast check, the class check, the documentation check and the release script. |
 
 ## Add Belay Lab UI to an application
 
@@ -79,7 +79,9 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 1. Open the page in a browser over HTTP.
 2. Open the network panel of the developer tools.
 3. Make sure that no request to `vendor/belay-ui/` fails.
-4. Make sure that the text shows in Atkinson Hyperlegible, not in a system font.
+4. Make sure that the page links `fonts/belay.css`. `bl.tokens.css` does not load the fonts. Without the link, the page shows system-ui and gives no error.
+5. Make sure that the text shows in Atkinson Hyperlegible, not in a system font.
+6. Make sure that the icons show. The `href` of `<use>` is relative to the page, not to the CSS. Write the path to your vendored sprite.
 
 ### Install a new release
 
@@ -97,16 +99,16 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 
 **Phone layout.** Set `data-bl-layout="phone"` on `<html>`. This removes the minimum page width and puts splits, forms and dialogs in one column.
 
-**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. It also sets the font size of `html`. Thus, use one of these two methods:
+**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. It also sets the font size of `html`. By default each scroller shows a full bar, and no bar covers text. The scrollbar setting "Auto" sets `data-scrollbars="auto"` on `<html>` and gives other scrollers back to the operating system. Use one of these two methods:
 
 - Set the values in the page and do not load `prefs.js`.
 - Load `prefs.js` as a classic script in `<head>`, before the style sheets. Then put `<span data-bl-prefs></span>` in a toolbar. The operator selects the values.
 
-**Guarded actions.** Add `data-guard="<what the action does>"` to a button. With `guard.js`, the first press arms the button and shows the text. A second press in 3 seconds does the action. A double-click does not do the action. To give more time, set `--bl-guard-window`.
+**Guarded actions.** Add `data-guard="<what the action does>"` to a button. With `guard.js`, the first press arms the button and shows the text. A second press does the action. It must come after 0.4 seconds and within 3 seconds. A held key or a double-click does not count. A disabled or `aria-disabled` control never arms. A link with `data-guard` arms on the first click and opens on the second. To give more time, set `--bl-guard-window`.
 
 ## Browser support
 
-Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 120, or a later version. The tokens use `light-dark()`. Labels of disabled controls use `:has()` to dim, which needs Firefox 121.
+Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 121, or a later version. The tokens use `light-dark()`. Submenus and the dimmed labels of disabled controls use `:has()`, which needs Firefox 121.
 
 ## Rules
 
@@ -114,7 +116,7 @@ Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 120, or a later version. T
 - **Location and values have no colour.** The current tab, page and menu item, and a pressed, checked or on control, are normal states. They use the neutral `--bl-current` and `--bl-latch` tokens.
 - **Six status states.** The states are ok, warn, error, info, override and idle. Always show a status with text or an icon, not with colour only.
 - **Dark cockpit.** A system that is good stays grey. Only states that need the operator have a colour: warn is yellow, error is red, override is blue and idle (no data) is purple. Info uses the accent blue.
-- **Green confirms.** `--bl-confirm` is the colour of `bl-btn--ok`, `bl-field--ok` and `bl-input--valid`. Use it also for the current routing source.
+- **Green confirms.** `--bl-confirm` is the colour of `bl-btn--ok`, `bl-field--ok` and `bl-input--valid`. Use it also for the current routing source. The kit has no class for that yet, so write your own class.
 - **Yellow is for changes that are not saved.** `bl-btn--commit` applies changes that the operator made. It has the same yellow as warn. Green `bl-btn--ok` completes a task, for example Done or Unlock. Do not use the two classes on one action.
 - **Red buttons are for actions that you cannot undo.** Use `bl-btn--danger` for these actions only.
 - **Corners come from tokens.** Controls have 8px corners and panels have 10px corners. Only menus, dialogs and toasts have a shadow.
@@ -155,7 +157,7 @@ Your application must also do these tasks:
 - Connect each `bl-form__label` to its control with `for` and `id`.
 - Give a text alternative to each status dot, colour sample and icon button.
 - Add the ARIA roles and the keyboard operation for tabs, menus and dialogs. The reference site shows the roles. Your JavaScript must move the focus.
-- Give each tooltip trigger its own accessible name. Screen readers do not read `data-bl-tip` text.
+- Put `data-bl-tip` on a `bl-tip-host` wrapper around the control, not on the control. Give the control its own accessible name. Screen readers do not read `data-bl-tip` text.
 - Give a toast stack `aria-live="polite"`. Give an error toast `role="alert"`.
 
 ## Development
@@ -166,14 +168,15 @@ Serve the repository over HTTP and open the reference site:
 python3 -m http.server
 ```
 
-Before you push a change, do the two checks. Each check stops with an error if it finds a problem.
+Before you push a change, do the three checks. Each check stops with an error if it finds a problem.
 
 ```sh
 node tools/contrast.mjs
 node tools/classes.mjs
+node tools/llms.mjs
 ```
 
-`contrast.mjs` calculates the contrast of each documented colour pair in the two themes. `classes.mjs` makes sure that the reference site shows each class in `bl.css` and uses no class that `bl.css` does not have.
+`contrast.mjs` calculates the contrast of each documented colour pair in the two themes. `classes.mjs` makes sure that the reference site shows each class in `bl.css` and uses no class that `bl.css` does not have. `llms.mjs` makes sure that each class, token and `data-` attribute in `llms.txt` and `GUIDE.md` exists in the CSS or the scripts.
 
 `AGENTS.md` has the rules for changes to this repository.
 

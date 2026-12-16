@@ -28,7 +28,9 @@ Do not change the files that you copy from the kit. Do not make a new `bl-` clas
 ## 1. Make human error hard
 
 - Put a guard on each action that is dangerous or that you cannot undo. Examples are: take a source to a destination on air, delete a preset, restart a device, and remove a lock.
-- To add a guard, set `data-guard="<what it does>"` on the button and load `js/guard.js`. The operator must then press the button two times. A double-click does not fire the action. Without `js/guard.js`, the first press fires the action.
+- To add a guard, set `data-guard="<what it does>"` on the button and load `js/guard.js`. A shield mark shows that the button has a guard. The operator must then press the button two times. The second press must come after 0.4 seconds and within 3 seconds. A held key or a double-click does not fire the action. Without `js/guard.js`, the first press fires the action.
+- A disabled or `aria-disabled="true"` control with a guard never arms. A link with a guard opens on the second click.
+- Give a guarded icon button a visible text label or a `bl-btn` with words. The shield mark covers part of a small icon.
 - Use a guard when the button does one known action. Use a `bl-modal` when the operator must read details or make a choice first.
 - Use `bl-btn--danger` only for an action that you cannot undo.
 - Do not apply a change to a device when the operator edits a field. Collect the edits, show them with `bl-state-commit` and a `bl-savebar`, and apply them with a `bl-btn--commit` button.
@@ -52,10 +54,9 @@ Gaps:
 
 - The kit has no state for "requested but not confirmed" on a latched button, a switch or a crosspoint.
 - The kit gives no default time limit for a command.
-- `bl-btn--loading` hides the label, so the operator cannot see what is pending.
-- `bl-btn--selected` does not show on a `bl-btn--ghost`, `--outline`, `--commit`, `--ok` or `--danger` button. Use `aria-pressed="true"`.
 - The kit has no pattern that shows the reason for a disabled control.
 - The kit has no class for the current routing source. Use the `--bl-confirm` token in your own class.
+- The kit has no class for a viewed or staged destination. The tokens `--bl-view`, `--bl-view-idle` and `--bl-current-idle` are for your own classes. No kit class reads them.
 - For a locked value that the operator must read, use a `readonly` input. The kit shows it as plain text. Do not use a disabled input, because disabled text has low contrast.
 - The kit has no style for a locked value that is not an input.
 
@@ -104,9 +105,9 @@ Gap: the kit itself uses more than one word for some states (Good and OK, Alarm 
 - Use a tooltip to give the full name of a shortened label, or to explain a control in one sentence.
 - Do not put information that the operator needs only in a tooltip. Touch screens do not show tooltips.
 - Give each focusable control its own name. The tooltip text is not the name.
-- Screen readers do not read `data-bl-tip` text. To give the text to a screen reader, put it in a `<span class="bl-sr-only" id="…">`. Then set `aria-describedby` on the control to that id.
+- Put `data-bl-tip` on a `bl-tip-host` wrapper, never on the control. Screen readers do not read `data-bl-tip` text. To give the text to a screen reader, put it in a `<span class="bl-sr-only" id="…">`. Then set `aria-describedby` on the control to that id.
 
-Gap: the operator cannot close a `data-bl-tip` tooltip with Escape. The operator also cannot move the pointer onto the tooltip.
+Gap: the operator cannot close a `data-bl-tip` tooltip with Escape. The operator also cannot move the pointer onto the tooltip. In a browser without CSS anchor positioning (older Firefox), a parent with `overflow: hidden` can clip the tip. Put the tip host outside such a parent, or use a script-placed `bl-tip`.
 
 ## 7. Help works offline
 
@@ -132,6 +133,8 @@ Kit version 1.0 will give scripts that make menus, tabs, dialogs and grids respo
 - Use `bl-loading` while a pane loads for the first time.
 - Use `bl-skeleton` while rows load.
 - Use `bl-empty` when there is no data. The empty pane must say why it is empty.
+- Expect long device and source names. A control must not grow past its container. Put `bl-truncate` on the label text of a button, chip, badge or status. Give the full text in `title`, or in a `bl-tip-host` wrapper around the control.
+- Never cut a status word. In a narrow pane, let the table scroll sideways.
 
 Gaps:
 
