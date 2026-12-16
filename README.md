@@ -102,7 +102,7 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 - Set the values in the page and do not load `prefs.js`.
 - Load `prefs.js` as a classic script in `<head>`, before the style sheets. Then put `<span data-bl-prefs></span>` in a toolbar. The operator selects the values.
 
-**Guarded actions.** Add `data-guard="<what the action does>"` to a button. With `guard.js`, the first press arms the button and shows the text. A second press in 3 seconds does the action. A double-click does not do the action. To give more time, set `--bl-guard-window`.
+**Guarded actions.** Add `data-guard="<what the action does>"` to a button. With `guard.js`, the first press arms the button and shows the text. A second press does the action. It must come after 0.4 seconds and within 3 seconds. A held key or a double-click does not count. A disabled or `aria-disabled` control never arms. A link with `data-guard` arms on the first click and opens on the second. To give more time, set `--bl-guard-window`.
 
 ## Browser support
 

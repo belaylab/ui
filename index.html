@@ -781,13 +781,16 @@
 
       <section class="demo-sec" id="guards">
         <h2>Guarded controls</h2>
-        <p><code>data-guard=&quot;&lt;what it does&gt;&quot;</code> marks an action that a person must confirm. A cut corner shows the guard. With <code>js/guard.js</code>, the first press arms the control and shows what it does. A second press in 3 seconds does the action. Escape, or a press on a different item, disarms it. Agents read the same mark as "ask the person".</p>
+        <p><code>data-guard=&quot;&lt;what it does&gt;&quot;</code> marks an action that a person must confirm. A shield mark shows the guard. With <code>js/guard.js</code>, the first press arms the control. An armed control has a heavy rim and a bar that drains, and a message says what it does. A second press does the action. It must come after 0.4 seconds and within 3 seconds. A held key, a double-click and a disabled or <code>aria-disabled</code> control never fire it. Escape, or a press on a different item, disarms it. A link arms on the first click and opens on the second. Agents read the same mark as "ask the person".</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap" style="padding-block: var(--bl-space-10)">
             <button class="bl-btn" data-guard="Puts CAM 2 on AIR." data-toast="ok">Take to AIR</button>
             <button class="bl-btn bl-btn--danger" data-guard="Deletes salvo 4 and its 16 routes." data-toast="error">Delete salvo</button>
             <button class="bl-btn" data-guard="Restarts the router. Outputs freeze for about 20 seconds." data-toast="warn">Restart router</button>
+            <a class="bl-btn" href="#guards" data-guard="Opens the router page.">Link</a>
             <button class="bl-btn" data-guard="Unavailable while offline." disabled>Disabled</button>
+            <button class="bl-btn" data-guard="Unavailable while offline." aria-disabled="true">Aria-disabled</button>
+            <button class="bl-btn bl-btn--icon" data-guard="Resets the frame sync." aria-label="Reset sync"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#rotate-ccw"/></svg></button>
           </div>
         </div>
         <p><code>data-agent-secret</code> and <code>data-agent-hidden</code> are labels for agent tools. The kit does nothing with them, and they do not change the appearance of the page.</p>
