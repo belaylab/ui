@@ -44,6 +44,7 @@ Inputs: bl-input[--invalid] (native invalid shows after editing, via :user-inval
   bl-input-group > bl-input + bl-input-group__addon
 Check/radio: <label class="bl-check"><input type=checkbox|radio class="bl-check__input"><span class="bl-check__label">Text</span></label>
 Switch: identical but <input type=checkbox role=switch class="bl-switch__input">.
+Put a row of checks, radios or switches in bl-check-group: it spaces the items wider than a box and its label.
 Form: bl-form[--label-sm|--label-lg] > pairs of bl-form__label + bl-form__field; bl-form__full spans both; bl-form__gap spacer; bl-form__label--indent dependent row. bl-fieldset + legend.
 Tabs: bl-tabs[--sub|--vertical] > bl-tab (aria-selected=true or .active styles the tab); bl-tabpanel shows only with .active, so move .active with the selection. hidden and aria-selected never show a panel.
 Menu: bl-menu-wrap (position:relative, holds trigger + menu) > bl-menu (absolute under the trigger, scrolls past 20rem, no scroll if it holds a submenu) > bl-menu__item (.active/aria-current) + __hint __divider __section __label; submenu bl-menu__sub[--left] inside li (opens on hover or keyboard focus).

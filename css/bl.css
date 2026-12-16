@@ -1013,6 +1013,16 @@ textarea::-webkit-scrollbar-thumb:hover {
   min-height: var(--bl-control-h);
 }
 
+/* A row of checks, radios or switches. The gap between items is wider than
+   the gap between a box and its own label, so each label reads as its box's. */
+.bl-check-group {
+  align-items: center;
+  column-gap: var(--bl-space-9);
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--bl-space-2);
+}
+
 .bl-check__input {
   appearance: none;
   -webkit-appearance: none;
