@@ -458,9 +458,21 @@
       <section class="demo-sec" id="menus">
         <h2>Menus</h2>
         <p>Use <code>role=menu</code> on the list, <code>role=menuitem</code> on each item and <code>role=none</code> on each list item. Your JavaScript must operate the keyboard.</p>
+        <p>A floating menu needs a wrapper: put the trigger and the menu inside <code>bl-menu-wrap</code>. The menu opens under the trigger. It stops at 20rem high and scrolls. A menu with a submenu does not scroll. The examples below are static, so they use <code>position: static</code>.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--sunken" style="min-height: 11rem">
+            <div class="bl-menu-wrap">
+              <button class="bl-btn" aria-haspopup="menu" aria-expanded="true">Crosspoint</button>
+              <ul class="bl-menu" role="menu" aria-label="Crosspoint actions">
+                <li role="none"><button class="bl-menu__item" role="menuitem">Route</button></li>
+                <li role="none"><button class="bl-menu__item" role="menuitem">Lock</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--sunken">
-            <ul class="bl-menu" role="menu" aria-label="Crosspoint" style="list-style: none; display: inline-block; position: static">
+            <ul class="bl-menu" role="menu" aria-label="Crosspoint" style="display: inline-block; position: static">
               <li role="none"><button class="bl-menu__item" role="menuitem">Route <span class="bl-menu__hint">R</span></button></li>
               <li role="none"><button class="bl-menu__item active" role="menuitem" aria-current="true">Lock <span class="bl-menu__hint">L</span></button></li>
               <li role="separator"><div class="bl-menu__divider"></div></li>
@@ -472,7 +484,7 @@
 
       <section class="demo-sec" id="modals">
         <h2>Modals</h2>
-        <p>Put Cancel on the left and the confirm button on the right. The header shows the severity: <code>--info</code>, <code>--warn</code>, <code>--error</code> or <code>--ok</code>. Put <code>bl-modal-backdrop</code> behind a real dialog.</p>
+        <p>Put Cancel on the left and the confirm button on the right. The header shows the severity: <code>--info</code>, <code>--warn</code>, <code>--error</code> or <code>--ok</code>. Put the dialog inside <code>bl-modal-backdrop</code>. The backdrop dims the page and centres the dialog. The dialog stops at the height of the window, and its body scrolls. <code>bl-modal-demo</code> shows a dialog in flow on this page only.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--sunken">
             <div class="bl-modal-demo" style="gap: var(--bl-space-9); flex-wrap: wrap; align-items: flex-start">
@@ -508,15 +520,16 @@
 
       <section class="demo-sec" id="tooltips">
         <h2>Tooltips</h2>
-        <p>Put <code>data-bl-tip</code> on a button or a wrapper. The tip shows on hover and on keyboard focus. Screen readers do not read the tip, so give the trigger its own name or <code>aria-describedby</code>. <code>bl-tip--top|start|end</code> move the tip. <code>bl-tip</code> is a tip that your script puts next to cut text.</p>
+        <p>Wrap the control in <code>&lt;span class="bl-tip-host" data-bl-tip="text"&gt;</code>. Do not put <code>data-bl-tip</code> on the control: the tip would replace its guard mark, spinner or arrow. The tip shows on hover and on keyboard focus. Screen readers do not read the tip, so give the trigger its own name or <code>aria-describedby</code>. <code>bl-tip--top|start|end</code> on the wrapper move the tip. In a browser with anchor positioning, a panel with <code>overflow: hidden</code> does not clip the tip. <code>bl-tip</code> is a tip that your script puts next to cut text.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap" style="overflow-x: clip; padding: var(--bl-space-10)">
-            <button class="bl-btn" data-bl-tip="Take the selected route" aria-describedby="tip-take">Take</button>
+            <span class="bl-tip-host" data-bl-tip="Take the selected route"><button class="bl-btn" aria-describedby="tip-take">Take</button></span>
             <span id="tip-take" class="bl-sr-only">Take the selected route</span>
-            <button class="bl-btn bl-tip--top" data-bl-tip="Appears above">Above</button>
-            <button class="bl-btn bl-tip--start" data-bl-tip="Aligned to the start edge">Start</button>
-            <button class="bl-btn bl-tip--end" data-bl-tip="Aligned to the end edge">End</button>
-            <button class="bl-btn bl-btn--icon" aria-label="Lock" data-bl-tip="Lock"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#lock"/></svg></button>
+            <span class="bl-tip-host bl-tip--top" data-bl-tip="Appears above"><button class="bl-btn">Above</button></span>
+            <span class="bl-tip-host bl-tip--start" data-bl-tip="Aligned to the start edge"><button class="bl-btn">Start</button></span>
+            <span class="bl-tip-host bl-tip--end" data-bl-tip="Aligned to the end edge"><button class="bl-btn">End</button></span>
+            <span class="bl-tip-host" data-bl-tip="Lock"><button class="bl-btn bl-btn--icon" aria-label="Lock"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#lock"/></svg></button></span>
+            <span class="bl-tip-host" data-bl-tip="Tip on a loading button"><button class="bl-btn bl-btn--loading" aria-busy="true">Saving</button></span>
           </div>
         </div>
       </section>
@@ -898,7 +911,7 @@
 
         <h3>Menus</h3>
         <div class="demo-ex"><div class="demo-ex__view demo-ex__view--sunken" style="align-items: flex-start; display: flex; flex-wrap: wrap; gap: var(--bl-space-9); min-height: 12rem">
-          <ul class="bl-menu bl-menu--scroll" role="menu" aria-label="Long list" style="list-style: none; display: block; width: max-content; position: static; max-height: 7rem">
+          <ul class="bl-menu bl-menu--scroll" role="menu" aria-label="Long list" style="display: block; position: static; max-height: 7rem">
             <li role="none"><div class="bl-menu__label"><code>bl-menu--scroll</code></div></li>
             <li role="none"><button class="bl-menu__item" role="menuitem">VTR 1</button></li>
             <li role="none"><button class="bl-menu__item" role="menuitem">VTR 2</button></li>
@@ -906,14 +919,14 @@
             <li role="none"><button class="bl-menu__item" role="menuitem">VTR 4</button></li>
             <li role="none"><button class="bl-menu__item" role="menuitem">VTR 5</button></li>
           </ul>
-          <ul class="bl-menu bl-menu__sub--left" role="menu" aria-label="Left-opening" style="list-style: none; display: inline-block; position: static"><li role="none"><button class="bl-menu__item" role="menuitem">Opens left (<code>--left</code>)</button></li></ul>
-          <ul class="bl-menu" role="menu" aria-label="Output" style="list-style: none; display: inline-block; position: static">
+          <ul class="bl-menu bl-menu__sub--left" role="menu" aria-label="Left-opening" style="display: inline-block; position: static"><li role="none"><button class="bl-menu__item" role="menuitem">Opens left (<code>--left</code>)</button></li></ul>
+          <ul class="bl-menu" role="menu" aria-label="Output" style="display: inline-block; position: static">
             <li role="none"><div class="bl-menu__label">Outputs</div></li>
             <li role="none"><button class="bl-menu__item" role="menuitem">Monitor wall</button></li>
             <li role="separator"><div class="bl-menu__section"></div></li>
             <li role="none"><button class="bl-menu__item" role="menuitem">REC A</button></li>
             <li role="none" style="position: relative"><button class="bl-menu__item" role="menuitem" aria-haspopup="true">More&hellip;</button>
-              <ul class="bl-menu bl-menu__sub" role="menu" aria-label="More" style="list-style: none"><li role="none"><button class="bl-menu__item" role="menuitem">Opens right on hover or Tab</button></li></ul></li>
+              <ul class="bl-menu bl-menu__sub" role="menu" aria-label="More"><li role="none"><button class="bl-menu__item" role="menuitem">Opens right on hover or Tab</button></li></ul></li>
           </ul>
         </div></div>
 
@@ -923,8 +936,8 @@
           <div class="bl-modal bl-modal--md" role="dialog" aria-labelledby="vm-2"><div class="bl-modal__header bl-modal__header--ok"><span class="bl-modal__title" id="vm-2">Saved, md</span></div><div class="bl-modal__body">Footer buttons all sit to the right with <code>--end</code>.</div><div class="bl-modal__footer bl-modal__footer--end"><button class="bl-btn bl-btn--ok">Done</button></div></div>
           <div class="bl-modal bl-modal--xs" role="dialog" aria-labelledby="vm-5"><div class="bl-modal__header bl-modal__header--override"><span class="bl-modal__title" id="vm-5">Override, xs</span></div><div class="bl-modal__body">MON 3 is held.</div></div>
           <div class="bl-modal bl-modal--fit bl-modal--resize" role="dialog" aria-labelledby="vm-3"><div class="bl-modal__header"><span class="bl-modal__title" id="vm-3">Fit and resizable</span></div><div class="bl-modal__body">Drag the corner.</div></div>
-          <div class="bl-modal bl-modal--lg" role="dialog" aria-labelledby="vm-4"><div class="bl-modal__header"><span class="bl-modal__title" id="vm-4">Large (<code>bl-modal--lg</code>)</span></div><div class="bl-modal__body">The page behind a live modal gets a <code>bl-modal-backdrop</code> sibling.</div></div>
-          <div class="bl-modal-backdrop" style="position: static; height: 3rem" aria-hidden="true"></div>
+          <div class="bl-modal bl-modal--lg" role="dialog" aria-labelledby="vm-4"><div class="bl-modal__header"><span class="bl-modal__title" id="vm-4">Large (<code>bl-modal--lg</code>)</span></div><div class="bl-modal__body">A live modal sits inside <code>bl-modal-backdrop</code>.</div></div>
+          <div class="bl-modal-demo"><div class="bl-modal-backdrop"><div class="bl-modal bl-modal--xs" role="dialog" aria-labelledby="vm-6"><div class="bl-modal__header"><span class="bl-modal__title" id="vm-6">In a backdrop</span></div><div class="bl-modal__body">A real dialog sits in <code>bl-modal-backdrop</code>.</div></div></div></div>
         </div></div>
 
         <h3>Drawer, table cells and alerts</h3>

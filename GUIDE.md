@@ -104,9 +104,9 @@ Gap: the kit itself uses more than one word for some states (Good and OK, Alarm 
 - Use a tooltip to give the full name of a shortened label, or to explain a control in one sentence.
 - Do not put information that the operator needs only in a tooltip. Touch screens do not show tooltips.
 - Give each focusable control its own name. The tooltip text is not the name.
-- Screen readers do not read `data-bl-tip` text. To give the text to a screen reader, put it in a `<span class="bl-sr-only" id="…">`. Then set `aria-describedby` on the control to that id.
+- Put `data-bl-tip` on a `bl-tip-host` wrapper, never on the control. Screen readers do not read `data-bl-tip` text. To give the text to a screen reader, put it in a `<span class="bl-sr-only" id="…">`. Then set `aria-describedby` on the control to that id.
 
-Gap: the operator cannot close a `data-bl-tip` tooltip with Escape. The operator also cannot move the pointer onto the tooltip.
+Gap: the operator cannot close a `data-bl-tip` tooltip with Escape. The operator also cannot move the pointer onto the tooltip. In a browser without CSS anchor positioning (older Firefox), a parent with `overflow: hidden` can clip the tip. Put the tip host outside such a parent, or use a script-placed `bl-tip`.
 
 ## 7. Help works offline
 
