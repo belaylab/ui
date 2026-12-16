@@ -1,26 +1,27 @@
 # Belay Lab UI CSS — rules for LLMs
 Light/dark CSS for broadcast device-control UIs, in the Belay Lab style. Prefix bl-, BEM (block__el--mod). [x] = optional modifier.
 Reference with live examples: https://belaylab.github.io/ui/ · Source: https://github.com/belaylab/ui (GPL-3.0-or-later).
-Load: <meta name="color-scheme" content="light dark"> → js/prefs.js (optional, classic script, in <head>) → fonts/belay.css (Belay Lab fonts) → css/bl.tokens.css → css/bl.css → page CSS. Optional js/guard.js and js/number.js at the end of <body>. Vendor css/ fonts/ icons/ js/ VERSION NOTICE.md into one folder; fonts/belay.css loads faces from its own folder. prefs.js owns theme/density/scale and overwrites data-theme and data-density on <html>: pin them or load it, not both.
+Load: <meta name="color-scheme" content="light dark"> → js/prefs.js (optional, classic script, in <head>) → fonts/belay.css (Belay Lab fonts) → css/bl.tokens.css → css/bl.css → page CSS. Optional js/guard.js and js/number.js at the end of <body>. Vendor the release folder (css/ fonts/ icons/ js/ llms.txt GUIDE.md VERSION NOTICE.md) as is; never edit the copied files; fonts/belay.css loads faces from its own folder. prefs.js owns theme/density/scale and overwrites data-theme and data-density on <html>: pin them or load it, not both.
 
 Read GUIDE.md too: it gives the UX rules (error-proofing, controls that tell the truth, stale data, dark cockpit, one meaning per word) and the gaps the kit has not filled yet.
+In an app: never add a bl- class or edit kit files. A gap → app CSS under the app's own prefix, reading only --bl-* tokens, and an entry in the app's KIT-FEEDBACK.md (GUIDE.md, Report problems).
 
 ## Rules
-- Never hard-code colour/size/radius/shadow; use var(--bl-*). New value → new token in bl.tokens.css.
-- Page CSS = layout only. New component → new bl- section in bl.css, tokens only.
+- Never hard-code colour/size/radius/shadow; use var(--bl-*). Override a token in app CSS, never in the kit files.
+- Page CSS = layout, plus app-prefixed classes for kit gaps (tokens only).
 - Corners come from --bl-radius-* tokens (8px controls, 10px panels, pill chips). Overlays get a 1px rim and a soft shadow. Never remove focus outlines.
 - Density: data-density="1|2|3" on <html> or a region (2 default; 1 grids/logs, 3 reading). Scale: html font-size 100/115/130/150%. <span data-bl-prefs></span> in a toolbar mounts saved theme/density/scale controls.
-- Guarded action: data-guard="<what it does>" (cut-corner mark). Load js/guard.js for arm-then-fire (2nd press within --bl-guard-window). data-agent-confirm is an alias; data-agent-secret = agent may fill, never read; data-agent-hidden = hidden from agents.
+- Guarded action: data-guard="<what it does>" (cut-corner mark). Load js/guard.js for arm-then-fire (2nd press within --bl-guard-window). data-agent-confirm is an alias. data-agent-secret and data-agent-hidden are labels only; the kit does nothing with them.
 - One accent (--bl-accent) = selection/focus only.
-- Status = ok|warn|error|info|override|idle only, always with text, never colour alone. Dark cockpit: ok (good) grey, warn yellow, error (fault) red, override blue, idle (no data) purple. Green is --bl-confirm (bl-btn--ok, bl-field--ok, current source), not a status.
+- Status = ok|warn|error|info|override|idle only, always with text, never colour alone. Dark cockpit: ok (good) grey, warn yellow, error (fault) red, override blue, idle (no data) purple. Info uses the accent blue. Green is --bl-confirm (bl-btn--ok, bl-field--ok, bl-input--valid; no kit class for the current source yet), not a status.
 - --bl-commit and --bl-status-warn share a colour but not a meaning: commit = unsaved user edits (bl-btn--commit for Apply/Save); warn = device/system state.
-- bl-btn--danger = irreversible only. Switch = instant effect; needs Apply → checkbox.
+- bl-btn--danger = irreversible only. Switch = instant effect, and it shows device state: keep the old position, aria-busy=true until the device confirms (app JS). Needs Apply → checkbox.
 - Theme follows OS; force with <html data-theme="dark|light">. Never style per theme (tokens use light-dark()).
 - Sizes are rem. Scale the whole UI with html{font-size:125%}; never use zoom, never both. Hairlines (border-w, rims, bars, default scrollbar) stay px; bl-scroll--lg is rem. @media rem follows the browser's initial size, not html's.
 - Read --bl-* semantic tokens only; --bl-hue-* are primitives the semantic ones point at. Numbers use --bl-font-num (default mono; an app wanting Sans digits sets only --bl-font-num: var(--bl-font)).
 - bl-btn--commit (yellow, same hue as warn) = unsaved edits exist and this applies them. bl-btn--ok (green) = a positive finish: Done, Unlock. Not both for one action.
 - bl-w-* widths go on the wrapper (select-wrap, number-wrap, input-group), not the inner control.
-- Tooltip text is decoration: a focusable trigger needs its own name or aria-describedby. Toast stack aria-live=polite; error toast role=alert.
+- Tooltip text is decoration: a focusable trigger needs its own name. To give the tip to screen readers, repeat it in <span class=bl-sr-only id=x> and set aria-describedby=x. Toast stack aria-live=polite; error toast role=alert.
 
 ## A11y markup
 - label for↔id on each bl-form__label; label for a group of controls → <span id> + role=group aria-labelledby.
@@ -29,7 +30,7 @@ Read GUIDE.md too: it gives the UX rules (error-proofing, controls that tell the
 - Menu role=menu, li role=none, item role=menuitem. Modal role=dialog aria-labelledby. Switch input role=switch.
 - Progress role=progressbar aria-valuenow/min/max aria-label. Spinner role=status aria-label.
 - Dots aria-hidden=true. Icon-only buttons aria-label. Swatch rows role=img aria-label.
-- Keyboard handling (arrows, focus trap) is app JS.
+- Keyboard handling (arrows, focus trap) is app JS until 1.0; follow WAI-ARIA Authoring Practices.
 
 ## Components
 Layout: bl-page > bl-split[--vertical] > bl-pane[--divided] (+bl-split-handle: role=separator tabindex=0 aria-valuenow, drag and arrow-key JS yours). bl-panel[--flush] > bl-header[--sm] (+bl-header__actions) + bl-body[--flush]. bl-divider[--hard|--vertical], bl-note[--error|--warn], bl-scroll[ bl-scroll--lg] (large bar on a visible track; <html class=bl-scroll> styles the page bar; never set scrollbar-color/-width on an ancestor, it turns the Chrome/Safari rules off).
@@ -54,7 +55,7 @@ Fields (stacked form): bl-fields > bl-field (label | bl-field__label, control, b
 Savebar: bl-savebar > bl-savebar__row (sticky bottom, status text left, buttons right).
 Tooltip: data-bl-tip="text" on a button/wrapper (not <input>), shows on hover+focus (not after a tap on touch screens); bl-tip--top|start|end on the trigger. bl-tip = script-placed tip for truncated text (position:fixed, you set left/top).
 Toast: bl-toast-stack[aria-live=polite] > bl-toast[--ok|warn|error|info|override] > __icon __body(__title __msg) __close(bl-btn bl-btn--ghost bl-btn--icon bl-btn--sm). bl-enter = arrival animation (zero under reduced motion).
-Banner: bl-banner[--ok|warn|error|info|override] full-width strip. Conn chip: bl-conn[--ok|warn|error] with a bl-dot + words. Offline: bl-state-offline on the outermost element (pulses; steady under reduced motion).
+Banner: bl-banner[--ok|warn|error|info|override] full-width strip. Conn chip: bl-conn[--ok|warn|error] with a bl-dot + words. Offline: bl-state-offline on the outermost element only when the link that all screen data comes from is lost (pulses; steady under reduced motion). One device lost → bl-conn--error + data age on its values, not bl-state-offline.
 Role bar: bl-rolebar--source|dest|tieline|error (left bar, --bl-rolebar-w).
 KV: dl.bl-kv[--inline] > div.bl-kv__item > dt.bl-kv__key + dd.bl-kv__val. Empty: bl-empty > __title __msg __actions (+icon). Skeleton: bl-skeleton--text|heading|row, region aria-busy=true.
 Breadcrumbs: nav > ol.bl-breadcrumbs, last li aria-current=page. Pagination: nav > ul.bl-pagination of bl-btn bl-btn--sm; aria-current=page; bl-pagination__gap.
@@ -63,7 +64,7 @@ Status: <span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden=true
 Reduced motion: pulse stops; spinners keep turning. Text must carry meaning.
 Routing: bl-btn bl-xpt bl-xpt--source|dest|tieline [+--locked|--protected]. bl-level bl-level--video|01…16 swatch.
 Summary: bl-summary > bl-summary__item > __key + __val; clickable child needs data-interactive.
-Window state, on the outermost element, in priority order (several may be on; the highest shows): bl-state-offline (link lost; pulses) > bl-state-fault (device fault) > bl-state-protect (locked DB) > bl-state-commit (unsaved edits) > bl-state-warn (device warning) > bl-state-busy (applying/syncing) > bl-state-standby (standby/maintenance). Solid = this session, dashed = device state. Inset outline: no layout shift. Always say it in words too.
+Window state, on the outermost element, in priority order (several may be on; the highest shows): bl-state-offline (link all data depends on lost; pulses) > bl-state-fault (device fault) > bl-state-protect (locked DB) > bl-state-commit (unsaved edits) > bl-state-warn (device warning) > bl-state-busy (applying/syncing) > bl-state-standby (standby/maintenance). Solid = this session, dashed = device state. Inset outline: no layout shift. Always say it in words too.
 Icons: Lucide sprite at icons/lucide.svg. Never write path data. Use only ids that exist (check: grep 'id="name"' icons/lucide.svg):
   <svg class="bl-icon" viewBox="0 0 24 24" aria-hidden=true><use href="icons/lucide.svg#name"/></svg>
   viewBox is required (symbols have none). CSS sets 18px, 1.6 stroke, currentColor. [--sm|--lg|--filled|--ok|--warn|--error|--info|--override]. External <use> needs http(s), not file://.
@@ -71,7 +72,7 @@ Utils: bl-row[--tight|--wrap] bl-col bl-grow bl-push bl-text-strong|muted|disabl
 Theme crossfade: wrap the data-theme change in document.startViewTransition(); fallback: add bl-theme-transition to <html>, set data-theme, remove after --bl-motion-theme.
 
 ## Tokens (--bl-*)
-hue-* (primitives; don't read directly) · surface-sunken|base|raised|overlay|high|control|hover · edge-hard|edge|edge-soft|edge-light · accent[-hover|-muted|-wash] · commit · confirm[-hover] · protect · view[-idle]|current-idle (routing state: viewed/staged destination, muted idle tints) · status-ok|warn|error|info|override|idle · status-warn-fill · source|dest|tieline[-hover] · signal-video|01–16 · text[-strong|-muted|-disabled|-on-accent] · font-num · text-2xs|xs|sm(13px)|md|lg|xl (rem) · weight-normal|medium|bold · space-1…10 = 2,4,6,8,12,14,16,20,24,32px · control-h(30)[-sm|-lg] · rolebar-w · page-min-w · touch-text(16px) · target-min(24px, least button width) · field-text-min · scroll-w|inset|thumb|thumb-hover|thumb-min|track|w-lg|inset-lg · row-h · toolbar-h · shadow-overlay (rim + 6px block; block is lifted grey in dark) · radius-control|input(8px) · radius-panel|overlay(10px) · radius-chip|pill(99px) · radius-mark(4px) · motion-fast|normal|drawer|theme|enter · z-sticky|summary|drawer|scrim|modal|dropdown|tooltip|toast
+hue-* (primitives; don't read directly) · surface-sunken|base|raised|overlay|high|control|hover · edge-hard|edge|edge-soft|edge-light · accent[-hover|-muted|-wash] · commit · confirm[-hover] · protect · view[-idle]|current-idle (routing state: viewed/staged destination, muted idle tints) · status-ok|warn|error|info|override|idle · status-warn-fill · source|dest|tieline[-hover] · signal-video|01–16 · text[-strong|-muted|-disabled|-on-accent] · font-num · text-2xs|xs|sm|md|lg|xl (rem; sm = 13/14/16px at density 1/2/3) · weight-normal|medium|bold · space-1…10 (density 2: 2,4,7,9,14,16,18,22,28,38px) · control-h[-sm|-lg] (30/36/44px at density 1/2/3) · rolebar-w · page-min-w · touch-text(16px) · target-min(24px, least button width) · field-text-min · scroll-w|inset|thumb|thumb-hover|thumb-min|track|w-lg|inset-lg · row-h · toolbar-h · shadow-overlay (rim + 6px block; block is lifted grey in dark) · radius-control|input(8px) · radius-panel|overlay(10px) · radius-chip|pill(99px) · radius-mark(4px) · motion-fast|normal|drawer|theme|enter · z-sticky|summary|drawer|scrim|modal|dropdown|tooltip|toast
 
 ## Example
 <div class="bl-panel"><div class="bl-header">Output</div><div class="bl-body"><div class="bl-form">

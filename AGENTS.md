@@ -7,9 +7,9 @@ Rules for people and coding agents who change this repository. `README.md` tells
 - Belay Lab UI is the user-experience product of Belay Lab. It is for mission-critical broadcast-engineering applications. The CSS is one part. The rules in `GUIDE.md` are the other part.
 - The kit must make human error hard, feel ergonomic, have controls that tell the truth, and give the same keyboard behaviour in each application.
 - Operators need the application to work each time. Appearance is not a goal.
-- Agents in three application repositories put the kit into those applications now. This is a trial. Their feedback decides the next versions. A change that helps an agent build a correct screen comes before polish on the reference site.
+- Agents in three application repositories will put the kit into those applications. This is a trial. Their feedback decides the next versions. A change that helps an agent build a correct screen comes before polish on the reference site.
 - A separate repository will hold the test suite. It will test the kit, the conformance of applications and operator errors, and it will analyse screenshots.
-- These decisions are open: how the kit gives keyboard behaviour (a written contract, scripts, or the two), the dictionary template for application repositories, and an agent skill for the kit.
+- These decisions are open: whether the kit also gives a written keyboard contract next to its scripts, the dictionary template for application repositories, the words for the six status states, and an agent skill for the kit.
 
 ### Road to 1.0
 
@@ -19,7 +19,7 @@ Rules for people and coding agents who change this repository. `README.md` tells
 - Browsers: current Chromium (Chrome, Edge, kiosks), Safari on macOS and iPadOS, and Firefox.
 - Reference site: keep the component catalogue. Make the demos real applications with real broadcast data. Add stress pages with the worst content (long names, many items, empty states, alarms, old data) for tests and screenshots.
 - Seriousness tiers: an application that shows the state of a coffee machine and one that checks the bit rate of a signal on air need different rules. The kit will define tiers of compliance. Each tier says which rules apply (alarm handling, guards, AAA contrast, stale-data marks). The tiers are not defined yet.
-- Languages: the kit supports translation and right-to-left scripts. Use logical CSS properties (`inline-start`, not `left`). Layouts must survive longer words.
+- Languages: 1.0 supports translation and right-to-left scripts. The CSS does not do this yet. In new CSS, use logical properties (`inline-start`, not `left`). Layouts must survive longer words.
 - Licence: a move from GPL-3.0-or-later to the Unlicense is planned. It waits for confirmation that Belay Lab holds the rights. Until then, the GPL rules below apply. Third-party fonts and icons keep their own licences.
 - `PRODUCT.md` gives the product context in the form that the impeccable skill reads. Keep it true.
 
@@ -30,11 +30,12 @@ Belay Lab UI is a static CSS design system. The release is plain files: `css/`, 
 ## Do a check of a change
 
 - Serve the repository over HTTP (`python3 -m http.server`). Do not use `file://`: Chrome then blocks the icon sprite and the fonts.
-- Look at the change in `index.html` and in the four pages in `demo/`. `index.html` has one `<section id>` for each component group, in the order of the numbered sections in `bl.css`. The URL parameters `?theme=dark|light`, `?scale=125`, `?only=id,id` and `?instant` help with screenshots.
-- Look at the two themes, at `prefers-reduced-motion`, and at 125% scale.
+- Look at the change in `index.html` and in the three pages in `demo/`. `index.html` has one `<section id>` for each component group, in the order of the numbered sections in `bl.css`. The URL parameters `?theme=dark|light`, `?scale=130`, `?only=id,id` and `?instant` help with screenshots.
+- Look at the two themes, at `prefers-reduced-motion`, and at 130% scale.
 - `node tools/contrast.mjs` must exit 0. `--dump` prints each resolved token: compare the output before and after a token change. `--worst` gives the ratios that the comments in `bl.tokens.css` quote.
 - `node tools/classes.mjs` must print "All … defined and shown". Each `.bl-*` class in `bl.css` needs an example in `index.html`, and no page can use a class that `bl.css` does not define.
 - CI runs the two checks on each pull request.
+- `review/` holds dated review reports. Each report is a record of one review. Do not update an old report: write a new one. Screenshots stay out of git.
 
 ## Architecture
 

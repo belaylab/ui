@@ -4,10 +4,9 @@
    A hard-edged, near-black design system for dense signal-routing and
    device-control UIs.
 
-   This is the ONLY file you should edit to re-skin the system.
-   Every rule in bl.css reads from these custom properties, so
-   changing a value here propagates everywhere. Never hard-code a colour
-   in a component.
+   In this repository, re-skin the system here only: bl.css reads every
+   value from these properties. An application never edits this file; it
+   sets a token again in its own CSS, so a new release can replace the kit.
 
    Scaling: sizes are rem, so the whole UI scales with the root font size.
    To enlarge it (a control-room monitor read from a distance), set

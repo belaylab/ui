@@ -20,7 +20,7 @@ Belay Lab UI is the user-experience product of Belay Lab, not only a CSS kit. `G
 
 Success means human error is hard, the app feels ergonomic, controls never lie, and the keyboard works the same in every app. An app built only from Belay Lab UI classes and page layout CSS is legible across a control room, never relies on colour alone, and keeps unsaved edits, device state and selection visibly distinct. Coding agents build correct screens from it, and the apps look like one family.
 
-The kit is at 0.x. Three apps are adopting it now, built by coding agents, as a trial. Their feedback decides what 1.0 contains.
+The kit is at 0.x. Three apps will adopt it next, built by coding agents, as a trial. Their feedback decides what 1.0 contains.
 
 ## Positioning
 
@@ -37,11 +37,11 @@ Belay Lab UI encodes routing-domain meaning in its classes: source, destination 
 ## Capabilities and Constraints
 
 - Plain files only: `css/bl.tokens.css` and `css/bl.css`. No package manager or build step. A separate repository will hold the test suite (kit tests, app conformance, operator-error scenarios, screenshot analysis).
-- Tokens hold every value. Components read only semantic tokens. Colours use `light-dark()`, so themes switch on `color-scheme`. Supports current Chromium (Chrome, Edge, kiosks), Safari on macOS and iPadOS, and Firefox.
+- Tokens hold every value. Components read only semantic tokens. Colours use `light-dark()`, so themes switch on `color-scheme`. Needs Chrome 123, Safari 17.5 or Firefox 120 today. The 1.0 target is current Chromium (Chrome, Edge, kiosks), Safari on macOS and iPadOS, and Firefox.
 - Sizes are rem, except hairlines and the default scrollbar, which stay px.
 - One accent colour for selection and focus. Exactly six status states: ok (grey), warn (yellow), error (red), info, override (blue), idle (no data, purple). Corners come from radius tokens (8px controls, 10px panels and overlays, pill chips, 4px marks). Controls have a hard 1px rim; only overlays get a drop shadow. Focus outlines stay.
 - Icons come only from the bundled Lucide v0.460.0 sprite. Type is self-hosted Atkinson Hyperlegible Next and Mono, with Inter for headings, all in `fonts/`.
-- Keyboard behaviour for tabs, menus and dialogs (arrow keys, focus trapping) is the consuming app's job today. 1.0 moves it into the kit as framework-free behaviour scripts, so every app responds to keys the same way.
+- Keyboard behaviour for tabs, menus and dialogs (arrow keys, focus trapping) is the consuming app's job today. 1.0 moves it into the kit as framework-free behaviour scripts, so every app responds to keys the same way. Whether the kit also publishes a written key contract is open.
 - 1.0 also adds the missing components and app templates, and gives them to agents by name, with markup, script and rules together, in the way shadcn/ui does.
 - `llms.txt` must stay in sync with classes and tokens, because agents build from it.
 
@@ -72,4 +72,4 @@ Belay Lab UI encodes routing-domain meaning in its classes: source, destination 
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA in both themes: text at least 4.5:1, non-text at least 3:1. AAA (7:1) for critical values and alarms. Each status stays distinct for colour-blind operators and readable at a distance. The rules draw on industrial and aviation practice (ISA-101 displays, ISA-18.2 alarm management, aircraft alert levels). Visible focus on `:focus-visible` everywhere. `prefers-reduced-motion` stops looping decoration and slows spinners rather than stopping them. Windows forced-colours mode keeps focus, selection and control glyphs visible. Touch fields stay at least 16px. The README's Accessibility section lists what consuming apps still owe.
+WCAG 2.2 AA in both themes: text at least 4.5:1, non-text at least 3:1. The 1.0 targets add AAA (7:1) for critical values and alarms, status that stays distinct for colour-blind operators, readability at a distance, and right-to-left layouts. The rules draw on industrial and aviation practice (ISA-101 displays, ISA-18.2 alarm management, aircraft alert levels). Visible focus on `:focus-visible` everywhere. `prefers-reduced-motion` stops looping decoration and slows spinners rather than stopping them. Windows forced-colours mode keeps focus, selection and control glyphs visible. Touch fields stay at least 16px. The README's Accessibility section lists what consuming apps still owe.

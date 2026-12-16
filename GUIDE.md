@@ -17,50 +17,67 @@ The operator needs the application to work each time. A good appearance does not
 
 ## How to read each rule
 
-Each rule tells you what the kit gives you today. Some rules have no kit support yet. For those rules, the guide says so. If you add your own solution for a gap, record it in the feedback for the kit (see "Report problems"). Do not make a new `bl-` class in your application.
+Each rule tells you what the kit gives you today. Some rules have no kit support yet. For those rules, the guide says so in a "Gap" line.
+
+Do not change the files that you copy from the kit. Do not make a new `bl-` class. When the kit has no class for a need, do these steps:
+
+1. Write the CSS in your application. Use the prefix of your application, for example `app-`, not `bl-`.
+2. Read only `--bl-*` tokens in that CSS. Do not write a colour, size, radius or shadow.
+3. Record the gap and your solution in your feedback file (see "Report problems").
 
 ## 1. Make human error hard
 
-- Put a guard on each action that is dangerous or that you cannot undo. Use `data-guard="<what it does>"` and load `js/guard.js`. The operator then presses the button two times.
+- Put a guard on each action that is dangerous or that you cannot undo. Examples are: take a source to a destination on air, delete a preset, restart a device, and remove a lock. Use `data-guard="<what it does>"` and load `js/guard.js`. The operator then presses the button two times.
+- Use a guard for one action that the operator presses. Use a `bl-modal` when the operator must read details or make a choice before the action.
 - Use `bl-btn--danger` only for an action that you cannot undo.
-- Do not apply a change to a device when the operator edits a field. Collect the edits, show them with `bl-state-commit` and a `bl-savebar`, and apply them with a `bl-btn--commit` button. Use a switch only when the effect is immediate.
+- Do not apply a change to a device when the operator edits a field. Collect the edits, show them with `bl-state-commit` and a `bl-savebar`, and apply them with a `bl-btn--commit` button.
+- Use a switch only when the change goes to the device immediately. The switch must show the device state, not the press (see rule 2).
 - Give each action one button. Do not put two buttons that do the same thing on one screen.
+
+Gap: `js/guard.js` has known bugs. A fast double-click can fire the action, and the guard replaces an `aria-describedby` that you set.
 
 ## 2. Controls tell the truth
 
 A control must never show a state that the device has not confirmed.
 
 - **The label is the action.** Write the verb and the object, for example "Apply levels" or "Take source". Do not use "OK", "Submit" or "Yes".
-- **Selected shows device state.** Show a latched or selected control (`aria-pressed`, `bl-btn--selected`, the current source) only after the device confirms it. Do not show a guess.
-- **Pending is visible.** Between the press and the confirmation, show `bl-btn--loading` with `aria-busy="true"` on the button, or `bl-state-busy` on the window. If no confirmation arrives in time, show an error (`bl-alert--error` or a `bl-toast--error`) and show the old state again.
-- **Disabled tells why.** An unavailable control tells the operator the reason and how to fix it.
+- **Selected shows device state.** Show a latched or selected control (`aria-pressed`, `bl-btn--selected`, a checked switch, the current source) only after the device confirms it. Do not show a guess.
+- **A switch waits for the device.** When the operator presses a switch, keep the old position. Set `aria-busy="true"` on the switch and show the request in words. When the device confirms, set the new position. Your JavaScript does this.
+- **Pending is visible.** Between the press and the confirmation, show `bl-btn--loading` with `aria-busy="true"` on the button, or `bl-state-busy` on the window.
+- **No confirmation is an error.** Set a time limit for each command. When the limit ends with no confirmation, show `bl-alert--error` or a `bl-toast--error`, and show the old state again.
+- **Disabled tells why.** An unavailable control tells the operator the reason and how to fix it. Until the kit has a pattern, put a `bl-hint` with the reason below the control.
 
-Gaps in the kit:
+Gaps:
 
-- The kit has no state for "requested but not confirmed" on a latched button or a crosspoint.
+- The kit has no state for "requested but not confirmed" on a latched button, a switch or a crosspoint.
+- The kit gives no default time limit for a command.
+- `bl-btn--loading` hides the label, so the operator cannot see what is pending.
 - The kit has no pattern that shows the reason for a disabled control.
-- The kit does not separate a locked value that the operator must read from a disabled control. Disabled text has low contrast, so it is not good for a value that the operator must read.
+- The kit has no class for the current routing source. Use the `--bl-confirm` token in your own class.
+- For a locked value that the operator must read, use a `readonly` input. The kit shows it as plain text. Do not use a disabled input for this, because disabled text has low contrast. The kit has no style for a locked value that is not an input.
 
 ## 3. Show what you know and what you do not know
 
 Do not hide data that is missing, old or uncertain.
 
 - Show "no data" as idle: `bl-dot--idle` and `bl-badge--idle` (purple). Do not show it as ok.
-- When the link to a device or server stops, put `bl-state-offline` on the outermost element and say so in words.
-- Show old data as old. Write the age of the data next to the value, for example "Last update 14:02:10".
+- Show old data as old. Write the age of the data next to the value, for example "Updated 14:02:10" or "Updated 2 min ago".
+- When the link to one device stops, show `bl-conn--error` with words for that device. Show the age of its values, or show them as idle.
+- Use `bl-state-offline` only when the link stops that all data on the screen comes from, for example the link to the server. Put it on the outermost element and say so in words. It tells the operator not to trust anything on the screen.
 
-Gap in the kit: the kit has no style for one stale value or one stale panel. `bl-state-offline` applies to the full window only.
+Gap: the kit has no style for one stale value or one stale panel.
 
 ## 4. Dark cockpit: show only what needs the operator
 
 - A normal state has no colour. Ok is grey on purpose.
-- Only states that need the operator have a colour: warn is yellow, error is red, override is blue, idle is purple.
+- Only states that need the operator have a colour: warn is yellow, error is red, override is blue and idle is purple. Info uses the accent blue.
 - Green is `--bl-confirm`. Use it for a positive finish (`bl-btn--ok`), a valid field and the current source. Green is not a status.
 - Always put text or an icon next to a colour.
-- Show a critical state immediately, at the top of the screen. Use `bl-banner--error` or `bl-alert--error` with `role="alert"`. Use `bl-dot--pulse` for an alarm that the operator has not acknowledged.
+- Show a critical state immediately. Put a `bl-banner--error` across the top of the window for a state that affects the full application. Put a `bl-alert--error` in the panel that has the problem. Give each one `role="alert"`.
+- Use `bl-dot--pulse` for an alarm that the operator has not acknowledged.
 - When more than one window state is on, the kit shows the state with the highest priority. `llms.txt` gives the order.
 
-Gap in the kit: the kit has no alarm list that sorts many alarms by priority.
+Gap: the kit has no alarm list that sorts many alarms by priority. The pulse fades the alarm dot too much in the current version.
 
 ## 5. One meaning for each word
 
@@ -74,19 +91,22 @@ For example, do not label a state "Good" in one place and "OK" in another place.
 
 Each application repository can keep its own dictionary of approved terms. A dictionary template for this is planned. It is not in the kit yet.
 
+Gap: the kit itself uses more than one word for some states (Good and OK, Alarm and Error, Idle and No data). The words for the six states are not decided yet.
+
 ## 6. Tooltips are quick and helpful
 
 - Use a tooltip to give the full name of a shortened label, or to explain a control in one sentence.
 - Do not put information that the operator needs only in a tooltip. Touch screens do not show tooltips.
-- Give each focusable control its own name. The tooltip text is not the name. Use `aria-describedby` to connect a tooltip to its control.
+- Give each focusable control its own name. The tooltip text is not the name.
+- Screen readers do not read `data-bl-tip` text. To give the same text to a screen reader, put it in a `<span class="bl-sr-only" id="…">` and point `aria-describedby` at that id.
 
-Gap in the kit: the operator cannot close a `data-bl-tip` tooltip with Escape. The operator also cannot move the pointer onto the tooltip.
+Gap: the operator cannot close a `data-bl-tip` tooltip with Escape. The operator also cannot move the pointer onto the tooltip.
 
 ## 7. Help works offline
 
 Put the full help for the application inside the application. It must work with no network. The kit loads its fonts and icons from its own folder, so it does not need a network.
 
-Gap in the kit: the kit has no help panel or help page pattern.
+Gap: the kit has no help panel or help page pattern.
 
 ## 8. The keyboard works the same in each application
 
@@ -94,21 +114,30 @@ Gap in the kit: the kit has no help panel or help page pattern.
 - The same key does the same thing in each application.
 - Never remove a focus outline.
 
-This is an open decision. The kit does not yet say how menus, tabs, dialogs and grids respond to keys. The kit may give a written contract, small scripts, or the two. Until then, use the WAI-ARIA Authoring Practices for each pattern, and record what you did in your feedback.
+Kit version 1.0 will give scripts that make menus, tabs, dialogs and grids respond to keys. It is not decided if the kit will also give a written key contract. Until then, use the WAI-ARIA Authoring Practices for each pattern, and record what you did in your feedback file.
 
 ## 9. Fit the control room
 
 - Support the dark and the light theme. Do not write rules for one theme.
-- Let the operator set density and scale. `js/prefs.js` keeps these settings.
-- Make each touch target at least 24 by 24 px. On a touch panel, make it larger.
+- Let the operator set density and scale. Load `js/prefs.js` and put `<span data-bl-prefs></span>` in a toolbar. When you load `prefs.js`, do not set `data-theme` or `data-density` in the page. `prefs.js` replaces them.
+- Make each touch target at least 24 by 24 px. On a touch panel, set `data-density="3"`. Controls are then 44 px high.
+- Use the kit patterns for each screen state: `bl-loading` while a pane loads for the first time, `bl-skeleton` while rows load, and `bl-empty` when there is no data. An empty pane must say why it is empty.
 
-Gap in the kit: some kit controls are smaller than 24 px, for example the remove button on a chip and the split handle. The kit does not yet make controls larger on touch screens.
+Gaps:
+
+- Some kit controls are smaller than 24 px, for example the remove button on a chip and the split handle.
+- The kit does not make controls larger on touch screens by itself.
+- `data-agent-secret` and `data-agent-hidden` are only labels. The kit does nothing with them.
 
 ## Report problems
 
-The three applications that use the kit now are a trial. The feedback from the trial decides the next versions of the kit. Report each of these as an issue on the `belaylab/ui` repository:
+Three applications will use the kit first, as a trial. The feedback from the trial decides the next versions of the kit.
+
+Keep a file `KIT-FEEDBACK.md` in your application repository. Add an entry for each of these:
 
 - a rule in this guide or in `llms.txt` that is wrong or not clear
 - a gap that you had to fill with your own code
 - a component that broke with real data, for example a long name or a long list
 - a place where an agent did the wrong thing because of the kit.
+
+A person reads the file and reports the entries as issues on the `belaylab/ui` repository. An agent must not report issues itself.
