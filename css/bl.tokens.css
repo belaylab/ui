@@ -30,7 +30,7 @@
   /* ----------------------------------------------------------------------
      SURFACE RAMP
      A 7-step near-black ramp, dead neutral. Steps are small and hard;
-     depth reads from 1px edges, not from soft light or shadow.
+     panels read depth from 1px edges. Only overlays have a shadow.
      ---------------------------------------------------------------------- */
   --bl-surface-sunken:   light-dark(#ffffff, #0f1012);  /* input wells, grid canvas             */
   --bl-surface-base:     light-dark(#f3f4f5, #0f1012);  /* page background                      */
@@ -49,11 +49,11 @@
   --bl-overlay-press:    light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.25));
   --bl-overlay-scrim:    light-dark(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.82));
   --bl-shadow-control:   inset 0 0 0 1px light-dark(#c3c8ce, #3a3f46);  /* hard 1px rim, no blur */
-  /* The blocky offset behind modals, menus, tooltips and toasts. Black in
-     light mode; a lifted grey in dark mode, where black on near-black would
-     vanish. Hard-edged, no blur. */
+  /* Behind modals, menus, tooltips and toasts. In dark, overlay and raised
+     surfaces are one colour, so the rim separates them; the blur needs a high
+     alpha to show at all on near-black. */
   --bl-shadow-rim:       light-dark(#a9b0ba, #5a616b);
-  --bl-shadow-block:     light-dark(rgba(23, 25, 28, 0.14), rgba(0, 0, 0, 0.5));
+  --bl-shadow-block:     light-dark(rgba(23, 25, 28, 0.14), rgba(0, 0, 0, 0.8));
   --bl-shadow-overlay:   0 0 0 1px var(--bl-shadow-rim), 0 8px 24px var(--bl-shadow-block);
 
 

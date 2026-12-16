@@ -122,7 +122,7 @@ Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 121, or a later version. T
 - **Green confirms.** `--bl-confirm` is the colour of `bl-btn--ok`, `bl-field--ok` and `bl-input--valid`. Use it also for the current routing source. The kit has no class for that yet, so write your own class.
 - **Yellow is for changes that are not saved.** `bl-btn--commit` applies changes that the operator made. It has the same yellow as warn. Green `bl-btn--ok` completes a task, for example Done or Unlock. Do not use the two classes on one action.
 - **Red buttons are for actions that you cannot undo.** Use `bl-btn--danger` for these actions only.
-- **Corners come from tokens.** Controls have 8px corners and panels have 10px corners. Only menus, dialogs and toasts have a shadow.
+- **Corners come from tokens.** Controls have 8px corners and panels have 10px corners. Only menus, dialogs, tooltips and toasts have a shadow.
 - **Icons come from the sprite.** Use only the icon names in `icons/lucide.svg`. Always set `viewBox="0 0 24 24"`.
 - **Class names start with `bl-`.** The names use the BEM pattern, for example `bl-btn--commit` and `bl-form__label`.
 

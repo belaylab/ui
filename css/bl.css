@@ -1339,8 +1339,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* 11  DROPDOWN MENUS ====================================================== */
 
-/* A floating slab with a 1px rim and a hard offset shadow. Depth comes
-   from the offset, so an open menu separates from a busy grid behind it. */
+/* A 1px rim and a soft shadow separate an open menu from a busy grid
+   behind it. */
 /* Position the menu inside a bl-menu-wrap (position: relative) that holds
    its trigger. Without a wrapper the menu anchors to the page. The menu
    scrolls past --bl-menu-max-h. A menu that holds a submenu cannot scroll,
