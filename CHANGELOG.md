@@ -4,6 +4,8 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+- The light theme warn and commit colour is a deep gold (`#7e5e01`, hover `#624800`), not olive brown. Text contrast falls from 6.76:1 to 5.04:1 and stays above AA.
+
 ## 0.2.2
 
 - `js/prefs.js` sets `data-scale` on `<html>` to the scale that the operator selects. A page can change its layout at a large scale with `[data-scale="150"]`.

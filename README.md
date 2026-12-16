@@ -148,7 +148,7 @@ A solid frame shows a state of this session: the link, the lock or changes that 
 
 Belay Lab UI meets WCAG 2.2 level AA in the dark theme and in the light theme.
 
-- Text has a contrast ratio of 4.5:1 or more. The lowest ratio is 5.40:1 in the dark theme and 5.18:1 in the light theme.
+- Text has a contrast ratio of 4.5:1 or more. The lowest ratio is 5.40:1 in the dark theme and 5.04:1 in the light theme.
 - Control outlines, focus rings and scroll bars have a contrast ratio of 3:1 or more. Disabled controls are not included.
 - Each control shows a 2px focus ring when the keyboard moves focus to it.
 - Each button is 24px wide or more.
