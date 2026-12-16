@@ -254,3 +254,88 @@ body { height: auto; }
 .demo-top .bl-toolbar__title { padding-left: 0; }
 .demo-top .bl-toolbar__title img { display: block; height: 60px; width: auto; }
 .demo-top a.bl-btn--ghost { color: var(--bl-brand); font-weight: var(--bl-weight-bold); }
+
+/* ---- layout helpers for index.html ------------------------------------
+   These replace inline styles. They are not kit API: an application never
+   copies them. The one inline style left is the width of a bl-progress__bar,
+   which is the documented way to set it. */
+
+.demo-title { color: var(--bl-text-strong); font-size: var(--bl-text-xl); margin: 0; }
+.demo-gap-0 { gap: 0; }
+.demo-gap-4 { gap: var(--bl-space-4); }
+.demo-gap-6 { gap: var(--bl-space-6); }
+.demo-colgap-7 { column-gap: var(--bl-space-7); }
+.demo-start { align-items: flex-start; }
+.demo-m0 { margin: 0; }
+.demo-mt-5 { margin-top: var(--bl-space-5); }
+.demo-my-5 { margin: var(--bl-space-5) 0; }
+.demo-pad-block-10 { padding-block: var(--bl-space-10); }
+.demo-clip-pad { overflow-x: clip; padding: var(--bl-space-10); }
+.demo-minh-11 { min-height: 11rem; }
+.demo-minh-22 { min-height: 22rem; }
+.demo-dashed-box { border: 1px dashed var(--bl-edge-soft); padding: var(--bl-space-2); width: 14rem; }
+.demo-max-14 { max-width: 14rem; }
+.demo-h-2 { height: 2rem; }
+.demo-h-3 { height: 3rem; }
+.demo-h-8 { height: 8rem; }
+.demo-h-9 { height: 9rem; }
+.demo-no-border { border: 0; }
+.demo-frame { border: var(--bl-border-w) solid var(--bl-edge-soft); }
+.demo-bg-base { background: var(--bl-surface-base); }
+.demo-no-anim { animation: none; }
+.demo-relative { position: relative; }
+.demo-static { position: static; }
+.demo-inline { display: inline-block; }
+.demo-menu-static { display: inline-block; position: static; }
+.demo-menu-scroll { display: block; max-height: 7rem; position: static; }
+.demo-menu-stage { align-items: flex-start; display: flex; flex-wrap: wrap; gap: var(--bl-space-9); min-height: 12rem; }
+.demo-modal-row { align-items: flex-start; flex-wrap: wrap; gap: var(--bl-space-9); }
+.demo-wrap-7 { display: flex; flex-wrap: wrap; gap: var(--bl-space-7); }
+.demo-grid--wide { grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.demo-skeleton-box { display: flex; flex-direction: column; gap: var(--bl-space-3); padding: var(--bl-space-5); }
+.demo-scrollbox { height: 6rem; overflow: auto; width: 14rem; }
+.demo-scrollbox__content { flex: none; height: 40rem; width: 22rem; }
+/* Swatch fills: one class for each token that the colour section shows. */
+.demo-swatch__chip--surface-sunken { background: var(--bl-surface-sunken); }
+.demo-swatch__chip--surface-base { background: var(--bl-surface-base); }
+.demo-swatch__chip--surface-raised { background: var(--bl-surface-raised); }
+.demo-swatch__chip--surface-overlay { background: var(--bl-surface-overlay); }
+.demo-swatch__chip--surface-high { background: var(--bl-surface-high); }
+.demo-swatch__chip--surface-control { background: var(--bl-surface-control); }
+.demo-swatch__chip--surface-hover { background: var(--bl-surface-hover); }
+.demo-swatch__chip--accent { background: var(--bl-accent); }
+.demo-swatch__chip--commit { background: var(--bl-commit); }
+.demo-swatch__chip--commit-fill { background: var(--bl-commit-fill); }
+.demo-swatch__chip--protect { background: var(--bl-protect); }
+.demo-swatch__chip--brand { background: var(--bl-brand); }
+.demo-swatch__chip--view { background: var(--bl-view); }
+.demo-swatch__chip--view-idle { background: var(--bl-view-idle); }
+.demo-swatch__chip--current-idle { background: var(--bl-current-idle); }
+.demo-swatch__chip--confirm { background: var(--bl-confirm); }
+.demo-swatch__chip--status-ok { background: var(--bl-status-ok); }
+.demo-swatch__chip--status-warn { background: var(--bl-status-warn); }
+.demo-swatch__chip--status-error { background: var(--bl-status-error); }
+.demo-swatch__chip--status-info { background: var(--bl-status-info); }
+.demo-swatch__chip--status-override { background: var(--bl-status-override); }
+.demo-swatch__chip--status-idle { background: var(--bl-status-idle); }
+.demo-swatch__chip--source { background: var(--bl-source); }
+.demo-swatch__chip--dest { background: var(--bl-dest); }
+.demo-swatch__chip--tieline { background: var(--bl-tieline); }
+
+/* Type scale rows and spacing bars. */
+.demo-type--2xs { font-size: var(--bl-text-2xs); }
+.demo-type--xs { font-size: var(--bl-text-xs); }
+.demo-type--sm { font-size: var(--bl-text-sm); }
+.demo-type--md { font-size: var(--bl-text-md); }
+.demo-type--lg { font-size: var(--bl-text-lg); }
+.demo-type--xl { font-size: var(--bl-text-xl); }
+.demo-bar--1 { width: var(--bl-space-1); }
+.demo-bar--2 { width: var(--bl-space-2); }
+.demo-bar--3 { width: var(--bl-space-3); }
+.demo-bar--4 { width: var(--bl-space-4); }
+.demo-bar--5 { width: var(--bl-space-5); }
+.demo-bar--6 { width: var(--bl-space-6); }
+.demo-bar--7 { width: var(--bl-space-7); }
+.demo-bar--8 { width: var(--bl-space-8); }
+.demo-bar--9 { width: var(--bl-space-9); }
+.demo-bar--10 { width: var(--bl-space-10); }
