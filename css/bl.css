@@ -688,22 +688,27 @@ textarea::-webkit-scrollbar-thumb:hover {
   cursor: default;
 }
 
+/* Holds an <svg class="bl-icon">, not a "×" character: a glyph sits on the
+   text baseline, so it never centres on the label's x-height. */
 .bl-chip__remove {
   align-items: center;
+  align-self: center;
   background: transparent;
   border: 0;
+  border-radius: var(--bl-radius-pill);
   color: inherit;
   cursor: pointer;
   display: inline-flex;
-  font-size: var(--bl-text-md);
   flex: 0 0 auto;
   justify-content: center;
-  line-height: 1;
+  margin-inline-end: calc(var(--bl-space-2) * -1);
   opacity: 0.75;
-  padding: 0 0 0 var(--bl-space-1);
+  padding: var(--bl-space-1);
 }
 
-.bl-chip__remove:hover { opacity: 1; }
+.bl-chip__remove > .bl-icon { height: 1em; width: 1em; }
+
+.bl-chip__remove:hover { background-color: var(--bl-overlay-hover); opacity: 1; }
 
 /* A text field that holds chips. contenteditable in practice. */
 .bl-chip-input {

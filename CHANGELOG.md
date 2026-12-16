@@ -28,6 +28,7 @@ All changes that an application can see are in this file. The version numbers fo
 - In the phone layout, a table keeps its content width and the grid scrolls sideways. A status keeps its word.
 - `llms.txt` gives the full `bl-alert` markup, the `.active` rule for `bl-tabpanel`, the width rule for `bl-field`, the icon sprite path and the font link. Firefox 121 is the minimum.
 - New check `node tools/llms.mjs`. It fails when `llms.txt` or `GUIDE.md` names a class, token or attribute that the kit does not define. CI runs it.
+- `bl-chip__remove` holds an `<svg class="bl-icon">` with the `x` icon, not a "×" character. The icon centres on the chip label.
 - New file `GUIDE.md`. It gives the user-experience rules for applications and lists the gaps in the kit. The release zip contains it.
 - Status colours follow the dark cockpit rule. `--bl-status-ok` is grey, `--bl-status-warn` and `--bl-commit` are yellow, `--bl-status-idle` (no data) is purple and `--bl-protect` is teal. `--bl-status-error` stays red.
 - New status state: override. Use `--bl-status-override` and the `--override` variant of `bl-dot`, `bl-badge`, `bl-alert`, `bl-banner`, `bl-toast`, `bl-icon` and `bl-modal__header`.
