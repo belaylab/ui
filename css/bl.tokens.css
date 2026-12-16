@@ -90,8 +90,15 @@
   --bl-accent-hover:     var(--bl-hue-periwinkle-hover);  /* 8.78:1 dk · 9.28:1 lt */
   --bl-accent-muted:     color-mix(in srgb, var(--bl-accent) 60%, transparent);
   --bl-accent-wash:      light-dark(rgba(7, 84, 120, 0.10), rgba(69, 189, 240, 0.14));
-  --bl-accent-tab:       color-mix(in srgb, var(--bl-accent) 10%, transparent);
-  --bl-accent-subtab:    color-mix(in srgb, var(--bl-accent) 7%, transparent);
+
+  /* Dark cockpit: where the operator is (tab, page, menu item) and what a
+     control is set to (pressed, checked, on) are normal states, so they
+     have no hue. The accent stays for focus and for items selected to act on. */
+  --bl-current:          var(--bl-text-strong);   /* location mark: tab bar, sort arrow */
+  --bl-latch:            var(--bl-text-muted);    /* pressed, checked or on */
+  --bl-latch-hover:      var(--bl-text);
+  --bl-latch-muted:      color-mix(in srgb, var(--bl-latch) 60%, transparent);
+  --bl-text-on-latch:    var(--bl-text-on-accent);  /* same ink as the check glyphs */
 
   --bl-danger-hover:     var(--bl-hue-red-hover);
   --bl-commit:           var(--bl-hue-yellow);  /* unsaved work, shares warn yellow · 10.35:1 dk · 6.76:1 lt */

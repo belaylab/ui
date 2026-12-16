@@ -51,8 +51,8 @@ body { height: auto; }
 .demo-toc a:hover { background: var(--bl-overlay-hover); }
 
 .demo-toc a[aria-current="true"] {
-  background: var(--bl-accent-wash);
-  border-left-color: var(--bl-accent);
+  background: var(--bl-surface-control);
+  border-left-color: var(--bl-current);
   color: var(--bl-text-strong);
   font-weight: var(--bl-weight-bold);
 }

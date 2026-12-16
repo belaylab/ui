@@ -481,14 +481,14 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-btn--selected,
 .bl-btn[aria-pressed="true"],
 .bl-btn-check:checked + .bl-btn {
-  background-color: var(--bl-accent);
-  color: var(--bl-text-on-accent);
+  background-color: var(--bl-latch);
+  color: var(--bl-text-on-latch);
 }
 
 .bl-btn--selected:hover,
 .bl-btn[aria-pressed="true"]:hover,
 .bl-btn-check:checked + .bl-btn:hover {
-  background-color: var(--bl-accent-hover);
+  background-color: var(--bl-latch-hover);
 }
 
 /* --- Outline: the secondary / cancel action ---------------------------- */
@@ -1020,8 +1020,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-check__input:hover:not(:disabled) { border-color: var(--bl-edge-light); }
 
 .bl-check__input:checked {
-  background-color: var(--bl-accent);
-  border-color: var(--bl-accent);
+  background-color: var(--bl-latch);
+  border-color: var(--bl-latch);
 }
 
 .bl-check__input[type="checkbox"]:checked {
@@ -1029,8 +1029,8 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-check__input[type="checkbox"]:indeterminate {
-  background-color: var(--bl-accent);
-  border-color: var(--bl-accent);
+  background-color: var(--bl-latch);
+  border-color: var(--bl-latch);
   background-image: var(--bl-glyph-dash);
 }
 
@@ -1045,7 +1045,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   opacity: 0.6;
 }
 
-.bl-check__input:disabled:checked { background-color: var(--bl-accent-muted); }
+.bl-check__input:disabled:checked { background-color: var(--bl-latch-muted); }
 
 .bl-check__label {
   color: var(--bl-text);
@@ -1091,12 +1091,12 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-switch__input:checked {
-  background-color: var(--bl-accent);
-  border-color: var(--bl-accent);
+  background-color: var(--bl-latch);
+  border-color: var(--bl-latch);
 }
 
 .bl-switch__input:checked::after {
-  background: var(--bl-text-on-accent);
+  background: var(--bl-text-on-latch);
   transform: translateX(0.875rem);
 }
 
@@ -1170,7 +1170,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 /* 10  TABS ================================================================ */
 
 /* Tabs are a segmented track: the selected tab is a solid block with a
-   2px accent bar across its top edge. */
+   2px neutral bar across its top edge (dark cockpit: location is normal). */
 .bl-tabs {
   border-radius: var(--bl-radius-panel) var(--bl-radius-panel) 0 0;
   background: var(--bl-surface-sunken);
@@ -1206,8 +1206,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 .bl-tab[aria-selected="true"],
 .bl-tab.active {
   background: var(--bl-surface-control);
-  box-shadow: inset 0 2px 0 0 var(--bl-accent);
-  color: var(--bl-accent);
+  box-shadow: inset 0 2px 0 0 var(--bl-current);
+  color: var(--bl-text-strong);
+  font-weight: var(--bl-weight-bold);
 }
 
 .bl-tab:disabled {
@@ -1222,7 +1223,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-tabs--sub .bl-tab[aria-selected="true"],
 .bl-tabs--sub .bl-tab.active {
-  background: var(--bl-accent-subtab);
+  background: var(--bl-surface-control);
 }
 
 /* Vertical tabs, for settings trees with long labels. */
@@ -1236,7 +1237,7 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: 12.5rem;
 }
 
-/* Square on the bar side, so the accent bar runs straight. */
+/* Square on the bar side, so the bar runs straight. */
 .bl-tabs--vertical .bl-tab {
   border-radius: var(--bl-radius-control) 0 0 var(--bl-radius-control);
   padding: var(--bl-space-4) var(--bl-space-5);
@@ -1245,7 +1246,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-tabs--vertical .bl-tab[aria-selected="true"],
 .bl-tabs--vertical .bl-tab.active {
-  box-shadow: inset calc(-1 * var(--bl-accent-bar-w)) 0 0 0 var(--bl-accent);
+  box-shadow: inset calc(-1 * var(--bl-accent-bar-w)) 0 0 0 var(--bl-current);
 }
 
 .bl-tabpanel { display: none; }
@@ -1293,8 +1294,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-menu__item.active,
 .bl-menu__item[aria-current="true"] {
-  background-color: var(--bl-accent-wash);
-  color: var(--bl-accent);
+  box-shadow: inset var(--bl-accent-bar-w) 0 0 0 var(--bl-current);
+  color: var(--bl-text-strong);
+  font-weight: var(--bl-weight-bold);
 }
 
 .bl-menu__item:disabled,
@@ -1675,12 +1677,12 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-table th[aria-sort="ascending"]::after {
-  border-bottom: 0.3125rem solid var(--bl-accent);
+  border-bottom: 0.3125rem solid var(--bl-current);
   transform: translateY(-60%);
 }
 
 .bl-table th[aria-sort="descending"]::after {
-  border-top: 0.3125rem solid var(--bl-accent);
+  border-top: 0.3125rem solid var(--bl-current);
   transform: translateY(-40%);
 }
 
@@ -2484,11 +2486,11 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-pagination [aria-current="page"] {
-  background-color: var(--bl-accent);
-  color: var(--bl-text-on-accent);
+  background-color: var(--bl-latch);
+  color: var(--bl-text-on-latch);
 }
 
-.bl-pagination [aria-current="page"]:hover { background-color: var(--bl-accent-hover); }
+.bl-pagination [aria-current="page"]:hover { background-color: var(--bl-latch-hover); }
 
 .bl-pagination__gap {
   color: var(--bl-text-muted);

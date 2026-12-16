@@ -73,6 +73,8 @@ Gap: the kit has no style for one stale value or one stale panel.
 ## 4. Dark cockpit: show only what needs the operator
 
 - A normal state has no colour. Ok is grey on purpose.
+- Location and values are normal states. The current tab, page and menu item have no colour. A pressed, checked or on control has no colour. Do not give them the accent.
+- The accent blue shows focus and the items that the operator selects to act on, for example table rows.
 - Only states that need the operator have a colour: warn is yellow, error is red, override is blue and idle is purple. Info uses the accent blue.
 - Green is `--bl-confirm`. Use it for a positive finish (`bl-btn--ok`), a valid field and the current source. Green is not a status.
 - Always put text or an icon next to a colour.

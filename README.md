@@ -110,7 +110,8 @@ Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 120, or a later version. T
 
 ## Rules
 
-- **One accent colour.** The accent colour shows selection and focus only. Do not add a second accent colour.
+- **One accent colour.** The accent colour shows focus and the items that the operator selects to act on, for example table rows. Do not add a second accent colour.
+- **Location and values have no colour.** The current tab, page and menu item, and a pressed, checked or on control, are normal states. They use the neutral `--bl-current` and `--bl-latch` tokens.
 - **Six status states.** The states are ok, warn, error, info, override and idle. Always show a status with text or an icon, not with colour only.
 - **Dark cockpit.** A system that is good stays grey. Only states that need the operator have a colour: warn is yellow, error is red, override is blue and idle (no data) is purple. Info uses the accent blue.
 - **Green confirms.** `--bl-confirm` is the colour of `bl-btn--ok`, `bl-field--ok` and `bl-input--valid`. Use it also for the current routing source.

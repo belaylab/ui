@@ -12,6 +12,7 @@ All changes that an application can see are in this file. The version numbers fo
 - `data-agent-secret` and `data-agent-hidden` are labels only. The kit does nothing with them.
 - `js/guard.js`: a double-click does not fire a guarded action. The guard keeps an `aria-describedby` value that the application sets.
 - The scale examples use 130%, a step that `js/prefs.js` gives. `prefs.js` sets the font size of `html`. Do not also set it in your CSS.
+- Dark cockpit for location and values: the current tab, sub tab, vertical tab, menu item, page and sort arrow, and a pressed, checked or on control, are now neutral. They do not use the accent. New tokens `--bl-current`, `--bl-latch`, `--bl-latch-hover`, `--bl-latch-muted` and `--bl-text-on-latch`. Removed: `--bl-accent-tab` and `--bl-accent-subtab`.
 - New file `GUIDE.md`. It gives the user-experience rules for applications and lists the gaps in the kit. The release zip contains it.
 - Status colours follow the dark cockpit rule. `--bl-status-ok` is grey, `--bl-status-warn` and `--bl-commit` are yellow, `--bl-status-idle` (no data) is purple and `--bl-protect` is teal. `--bl-status-error` stays red.
 - New status state: override. Use `--bl-status-override` and the `--override` variant of `bl-dot`, `bl-badge`, `bl-alert`, `bl-banner`, `bl-toast`, `bl-icon` and `bl-modal__header`.

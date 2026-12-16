@@ -49,7 +49,8 @@ Belay Lab UI is a static CSS design system. The release is plain files: `css/`, 
 ## Design rules
 
 - Corners come only from radius tokens: 8px controls and inputs, 10px panels and overlays, pill chips, 4px marks. Controls have a 1px rim. Only overlays (menus, dialogs, toasts) have a drop shadow.
-- One accent colour, `--bl-accent`, for selection and focus only.
+- One accent colour, `--bl-accent`, for focus and for items that the operator selects to act on (table rows, chips).
+- Dark cockpit also applies to location and values. The current tab, page and menu item use `--bl-current`. A pressed, checked or on control uses `--bl-latch`. They have no hue.
 - Six status states: ok, warn, error, info, override, idle. Always pair a colour with text or an icon.
 - Dark cockpit: ok (good) is grey and idle (no data) is purple, on purpose. Green is `--bl-confirm` (bl-btn--ok, valid fields, the current source), not a status.
 - `--bl-commit` and `--bl-status-warn` have the same colour but not the same meaning. Commit is changes that the operator has not applied. Warn is device or system state.
