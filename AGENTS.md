@@ -25,7 +25,7 @@ Rules for people and coding agents who change this repository. `README.md` tells
 
 ## What this is
 
-Belay Lab UI is a static CSS design system. The release is plain files: `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `GUIDE.md`, `VERSION`, `LICENSE`, `NOTICE.md`, `README.md` and `CHANGELOG.md`. `tools/release.sh` is the list. There is no build step and no package manager. `index.html` and `demo/` are the reference site, which GitHub Pages serves from `main`.
+Belay Lab UI is a static CSS design system. The release is plain files: `css/`, `fonts/`, `icons/`, `js/`, `templates/`, `llms.txt`, `GUIDE.md`, `VERSION`, `LICENSE`, `NOTICE.md`, `README.md` and `CHANGELOG.md`. `tools/release.sh` is the list. There is no build step and no package manager. `index.html` and `demo/` are the reference site, which GitHub Pages serves from `main`.
 
 ## Do a check of a change
 

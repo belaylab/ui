@@ -146,7 +146,7 @@ Gaps:
 
 Three applications will use the kit first, as a trial. The feedback from the trial decides the next versions of the kit.
 
-Keep a file `KIT-FEEDBACK.md` in your application repository. Add an entry for each of these:
+Keep a file `KIT-FEEDBACK.md` in your application repository. Copy it from `templates/app/KIT-FEEDBACK.md`, which gives the form of an entry. Add an entry for each of these:
 
 - a rule in this guide or in `llms.txt` that is wrong or not clear
 - a gap that you had to fill with your own code

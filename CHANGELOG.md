@@ -4,6 +4,8 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+- New folder `templates/app/` in the release. `AGENTS-kit-section.md` is a section for the `AGENTS.md` of an application. `KIT-FEEDBACK.md` is the file for feedback from the trial.
+
 - The licence is now the Unlicense. The kit is in the public domain, and closed-source applications can use it. The fonts (SIL OFL 1.1) and the icons (ISC and MIT) keep their own licences. Each source file has `SPDX-License-Identifier: Unlicense`.
 
 ## 0.1.0

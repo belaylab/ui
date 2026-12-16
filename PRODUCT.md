@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Primary users are developers, and the coding agents working for them, who build device-control apps for broadcast and AV signal routing. They vendor the release folder (`css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `GUIDE.md`, `VERSION`, the licence files, `README.md` and `CHANGELOG.md`) into an app and compose screens from `bl-` classes, using `index.html` and `llms.txt` as the reference.
+Primary users are developers, and the coding agents working for them, who build device-control apps for broadcast and AV signal routing. They vendor the release folder (`css/`, `fonts/`, `icons/`, `js/`, `templates/`, `llms.txt`, `GUIDE.md`, `VERSION`, the licence files, `README.md` and `CHANGELOG.md`) into an app and compose screens from `bl-` classes, using `index.html` and `llms.txt` as the reference.
 
 The people who use those apps are broadcast engineers and shift operators in mission-critical broadcast engineering. They route sources to destinations, change device settings and watch device state, often under time pressure on live output. They work in dark control rooms with many screens read from a distance, and on rack touch panels, tablets and phones. They need the app to work every time. None of them care whether it is pretty.
 
