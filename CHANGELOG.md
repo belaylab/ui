@@ -4,7 +4,7 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
-- The version number starts again at 0.1.0. No release of 1.0.0 came from this repository. Until the trial in three applications ends, a minor release can remove or rename a class or token.
+- The version number starts again at 0.1.0. No release of 1.0.0 came from this repository. Until the trial in three applications ends, a minor release can remove or rename part of the public API. `AGENTS.md` lists the public API.
 - New file `GUIDE.md`. It gives the user-experience rules for applications and lists the gaps in the kit. The release zip contains it.
 - Status colours follow the dark cockpit rule. `--bl-status-ok` is grey, `--bl-status-warn` and `--bl-commit` are yellow, `--bl-status-idle` (no data) is purple and `--bl-protect` is teal. `--bl-status-error` stays red.
 - New status state: override. Use `--bl-status-override` and the `--override` variant of `bl-dot`, `bl-badge`, `bl-alert`, `bl-banner`, `bl-toast`, `bl-icon` and `bl-modal__header`.
@@ -17,11 +17,6 @@ All changes that an application can see are in this file. The version numbers fo
 - On-accent text stays visible when the operator hovers over a commit, ok or danger button.
 - The reference site has no router demo. The log demo is new, and the phone demo shows the reference site at phone size.
 - `bl-alert`, `bl-toast` and `bl-conn--ok`/`--warn` have a full rim in the status colour. They have no coloured bar on the left edge. The icon and the words show the status.
-
-## 1.0.0
-
-The first release from this repository. The files are the same as Belay Lab UI 1.0.0 in the belay-lab repository, with these changes:
-
-- The licence is the GNU General Public License, version 3 or later.
+- The files come from Belay Lab UI 1.0.0 in the belay-lab repository. The licence is the GNU General Public License, version 3 or later.
 - Each source file has an SPDX licence identifier.
 - `NOTICE.md` lists the licences of the fonts and the icons.
