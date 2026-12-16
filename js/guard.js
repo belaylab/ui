@@ -6,7 +6,7 @@
 // and only shows its cut-corner mark.
 (() => {
   const SELECTOR = "[data-guard], [data-agent-confirm]";
-  let armed = null;  // { el, msg, bar, timer }
+  let armed = null;  // { el, msg, bar, timer, describedby }
 
   // One live region for the page. A region that is inserted already
   // holding its text is often not read, so this one exists first and
@@ -41,11 +41,12 @@
 
   function disarm() {
     if (!armed) return;
-    const { el, msg, bar, timer } = armed;
+    const { el, msg, bar, timer, describedby } = armed;
     armed = null;
     clearTimeout(timer);
     el.removeAttribute("data-guard-armed");
-    el.removeAttribute("aria-describedby");
+    if (describedby === null) el.removeAttribute("aria-describedby");
+    else el.setAttribute("aria-describedby", describedby);
     say("");
     msg.remove();
     bar.remove();
@@ -62,18 +63,24 @@
     bar.setAttribute("aria-hidden", "true");
     document.body.append(msg);
     el.append(bar);
+    const describedby = el.getAttribute("aria-describedby");
     el.setAttribute("data-guard-armed", "");
-    el.setAttribute("aria-describedby", msg.id);
+    el.setAttribute("aria-describedby", describedby ? `${describedby} ${msg.id}` : msg.id);
     place(msg, el);
     say(msg.textContent);
-    armed = { el, msg, bar, timer: setTimeout(disarm, windowMs(el)) };
+    armed = { el, msg, bar, timer: setTimeout(disarm, windowMs(el)), describedby };
   }
 
   // Capture phase, so the app's own click handler never sees the arming press.
   document.addEventListener("click", (e) => {
     const el = e.target.closest(SELECTOR);
     if (!el || el.disabled) { if (armed && !armed.el.contains(e.target)) disarm(); return; }
-    if (armed && armed.el === el) { disarm(); return; }
+    if (armed && armed.el === el) {
+      // A double-click is one gesture, not a deliberate second press.
+      if (e.detail > 1) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+      disarm();
+      return;
+    }
     e.preventDefault();
     e.stopImmediatePropagation();
     arm(el);
