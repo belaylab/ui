@@ -287,7 +287,7 @@
 
       <section class="demo-sec" id="tabs">
         <h2>Tabs</h2>
-        <p>Use <code>role=tablist</code>. Give each tab <code>aria-selected</code> and <code>aria-controls</code>. Give each panel <code>role=tabpanel</code>. Your JavaScript must operate the arrow keys and move the focus. The script of this page shows one method.</p>
+        <p>Use <code>role=tablist</code>. Give each tab <code>aria-selected</code> and <code>aria-controls</code>. Give each panel <code>role=tabpanel</code>. Your JavaScript must operate the arrow keys and move the focus. The script of this page shows one method. A tab shows its state with <code>aria-selected</code> or <code>.active</code>. A panel shows only with <code>.active</code>. Move <code>.active</code> to the shown panel. <code>hidden</code> and <code>aria-selected</code> do not show a panel.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--flush">
             <div class="bl-tabs" role="tablist" aria-label="Sections">
@@ -357,7 +357,7 @@
 
       <section class="demo-sec" id="inputs">
         <h2>Inputs</h2>
-        <p>Inputs are wells: black in the dark theme, white in the light theme. Selects and number fields need their wrapper to show the arrows.</p>
+        <p>Inputs are wells: black in the dark theme, white in the light theme. Selects and number fields need their wrapper to show the arrows. Put a width class such as <code>bl-w-md</code> on the wrapper. On a bare input, textarea or range, put it on the control.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap demo-start">
             <input class="bl-input bl-w-md" placeholder="Source name" aria-label="Source name">
@@ -408,7 +408,7 @@
 
       <section class="demo-sec" id="fields">
         <h2>Fields &amp; sections</h2>
-        <p>Use stacked fields for settings pages and narrow panes. The label is above the control. The fields wrap into the number of columns that fit (<code>--bl-field-min-w</code>). <code>bl-section</code> puts a rule across the column with its name below the rule.</p>
+        <p>Use stacked fields for settings pages and narrow panes. The label is above the control. The fields wrap into the number of columns that fit (<code>--bl-field-min-w</code>). <code>bl-section</code> puts a rule across the column with its name below the rule. In a <code>bl-field</code>, the control fills the column, so a width class such as <code>bl-w-md</code> has no effect. To change the column width, set <code>--bl-field-min-w</code>.</p>
         <div class="demo-ex">
           <div class="demo-ex__view">
             <section class="bl-section">
@@ -558,7 +558,7 @@
 
       <section class="demo-sec" id="banners">
         <h2>Banners &amp; alerts</h2>
-        <p><code>bl-alert</code> is a box in the content. <code>bl-banner</code> is a strip across the top of the page. <code>bl-conn</code> is a small link-status chip for a corner.</p>
+        <p><code>bl-alert</code> is a box in the content. <code>bl-banner</code> is a strip across the top of the page. <code>bl-conn</code> is a small link-status chip for a corner. <code>bl-alert</code> needs an inner <code>&lt;div&gt;</code> around the title and the text. Without it, the title and the text sit side by side.</p>
         <div class="demo-ex">
           <div class="demo-ex__view demo-ex__view--flush demo-stack demo-gap-0">
             <div class="bl-banner bl-banner--error demo-static" role="alert"><svg class="bl-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#wifi-off"/></svg>Router link lost. Routes shown may be out of date; reconnecting&hellip;</div>
@@ -639,6 +639,7 @@
 
       <section class="demo-sec" id="progress">
         <h2>Progress &amp; spinners</h2>
+        <p>Set the width of a bar with an inline <code>style="width: 60%"</code> on <code>bl-progress__bar</code>. This is the one inline style that the kit expects.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-col">
             <div class="bl-progress" role="progressbar" aria-label="Upload" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="bl-progress__bar" style="width: 60%"></div></div>
@@ -816,7 +817,7 @@
 
       <section class="demo-sec" id="icons">
         <h2>Icons</h2>
-        <p>Icons come from the Lucide sprite in this repository. Do not write path data. Make sure that the id is in <code>icons/lucide.svg</code>. The <code>viewBox</code> is necessary. Serve the page over HTTP, because Chrome blocks an external <code>&lt;use&gt;</code> on <code>file://</code>.</p>
+        <p>Icons come from the Lucide sprite in this repository. Do not write path data. Make sure that the id is in <code>icons/lucide.svg</code>. The <code>viewBox</code> is necessary. Serve the page over HTTP, because Chrome blocks an external <code>&lt;use&gt;</code> on <code>file://</code>. The <code>href</code> of <code>&lt;use&gt;</code> is relative to the page. In your application, write the path to the vendored sprite, for example <code>vendor/belay-ui/icons/lucide.svg#play</code>. <code>data-icon-base</code> on <code>&lt;body&gt;</code> is only a convention of the demo scripts. It is not part of the kit.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-row bl-row--wrap">
             <svg class="bl-icon bl-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="icons/lucide.svg#play"/></svg>

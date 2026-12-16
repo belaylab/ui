@@ -56,6 +56,7 @@ Gaps:
 - The kit gives no default time limit for a command.
 - The kit has no pattern that shows the reason for a disabled control.
 - The kit has no class for the current routing source. Use the `--bl-confirm` token in your own class.
+- The kit has no class for a viewed or staged destination. The tokens `--bl-view`, `--bl-view-idle` and `--bl-current-idle` are for your own classes. No kit class reads them.
 - For a locked value that the operator must read, use a `readonly` input. The kit shows it as plain text. Do not use a disabled input, because disabled text has low contrast.
 - The kit has no style for a locked value that is not an input.
 

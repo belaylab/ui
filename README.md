@@ -23,7 +23,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 | `GUIDE.md` | The user-experience rules for applications, and the gaps in the kit. |
 | `VERSION` | The release number. |
 | `index.html`, `demo/` | The reference site. Do not copy these into your application. |
-| `tools/` | The contrast check, the class check and the release script. |
+| `tools/` | The contrast check, the class check, and the release script. |
 
 ## Add Belay Lab UI to an application
 
@@ -79,7 +79,9 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 1. Open the page in a browser over HTTP.
 2. Open the network panel of the developer tools.
 3. Make sure that no request to `vendor/belay-ui/` fails.
-4. Make sure that the text shows in Atkinson Hyperlegible, not in a system font.
+4. Make sure that the page links `fonts/belay.css`. `bl.tokens.css` does not load the fonts. Without the link, the page shows system-ui and gives no error.
+5. Make sure that the text shows in Atkinson Hyperlegible, not in a system font.
+6. Make sure that the icons show. The `href` of `<use>` is relative to the page, not to the CSS. Write the path to your vendored sprite.
 
 ### Install a new release
 
@@ -106,7 +108,7 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 
 ## Browser support
 
-Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 120, or a later version. The tokens use `light-dark()`. Labels of disabled controls use `:has()` to dim, which needs Firefox 121.
+Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 121, or a later version. The tokens use `light-dark()`. Submenus and the dimmed labels of disabled controls use `:has()`, which needs Firefox 121.
 
 ## Rules
 
@@ -114,7 +116,7 @@ Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 120, or a later version. T
 - **Location and values have no colour.** The current tab, page and menu item, and a pressed, checked or on control, are normal states. They use the neutral `--bl-current` and `--bl-latch` tokens.
 - **Six status states.** The states are ok, warn, error, info, override and idle. Always show a status with text or an icon, not with colour only.
 - **Dark cockpit.** A system that is good stays grey. Only states that need the operator have a colour: warn is yellow, error is red, override is blue and idle (no data) is purple. Info uses the accent blue.
-- **Green confirms.** `--bl-confirm` is the colour of `bl-btn--ok`, `bl-field--ok` and `bl-input--valid`. Use it also for the current routing source.
+- **Green confirms.** `--bl-confirm` is the colour of `bl-btn--ok`, `bl-field--ok` and `bl-input--valid`. Use it also for the current routing source. The kit has no class for that yet, so write your own class.
 - **Yellow is for changes that are not saved.** `bl-btn--commit` applies changes that the operator made. It has the same yellow as warn. Green `bl-btn--ok` completes a task, for example Done or Unlock. Do not use the two classes on one action.
 - **Red buttons are for actions that you cannot undo.** Use `bl-btn--danger` for these actions only.
 - **Corners come from tokens.** Controls have 8px corners and panels have 10px corners. Only menus, dialogs and toasts have a shadow.
