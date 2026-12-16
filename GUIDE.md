@@ -134,6 +134,8 @@ Kit version 1.0 will give scripts that make menus, tabs, dialogs and grids respo
 - Use `bl-loading` while a pane loads for the first time.
 - Use `bl-skeleton` while rows load.
 - Use `bl-empty` when there is no data. The empty pane must say why it is empty.
+- Expect long device and source names. A control must not grow past its container. Put `bl-truncate` on the label text of a button, chip, badge or status. Give the full text in `title` or `data-bl-tip`.
+- Never cut a status word. In a narrow pane, let the table scroll sideways.
 
 Gaps:
 
