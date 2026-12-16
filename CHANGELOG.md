@@ -4,6 +4,8 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+## 0.2.3
+
 - The light theme warn and commit colour is a deep gold (`#7e5e01`, hover `#624800`), not olive brown. Text contrast falls from 6.76:1 to 5.04:1 and stays above AA.
 - The overlay shadow is darker in the dark theme, so menus, dialogs, tooltips and toasts stand out from the panels behind them.
 - `llms.txt` describes `--bl-shadow-overlay` correctly: a 1px rim and a soft shadow, not a hard block.
