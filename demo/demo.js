@@ -32,11 +32,25 @@ function dedent(text) {
 $$(".demo-ex").forEach((ex) => {
   const view = $(".demo-ex__view", ex);
   // The snippet box, not a pre that the example itself shows.
-  const code = view && $$("pre code", ex).find((c) => !view.contains(c));
-  if (!view || !code) return;
+  if (!view) return;
+  let code = $$("pre code", ex).find((c) => !view.contains(c));
+  // index.html carries no snippet blocks; build one so the markup under each
+  // example is always the markup that renders it.
+  if (!code) {
+    const box = document.createElement("details");
+    box.className = "demo-ex__code";
+    box.innerHTML = "<summary>Markup</summary><pre><code></code></pre>";
+    ex.append(box);
+    code = $("code", box);
+  }
   const clone = view.cloneNode(true);
   $$("[data-demo-only]", clone).forEach((n) => n.remove());
   $$("[data-demo-attr]", clone).forEach((n) => n.removeAttribute("data-demo-attr"));
+  // demo-* classes are reference-page layout; agents copy snippets, so they go.
+  $$("[class*='demo-']", clone).forEach((n) => {
+    n.classList.remove(...[...n.classList].filter((c) => c.startsWith("demo-")));
+    if (!n.classList.length) n.removeAttribute("class");
+  });
   code.textContent = dedent(clone.innerHTML);
   const summary = $("summary", ex);
   if (summary && !$("[data-copy]", summary)) {
