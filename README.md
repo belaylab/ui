@@ -23,7 +23,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 | `GUIDE.md` | The user-experience rules for applications, and the gaps in the kit. |
 | `VERSION` | The release number. |
 | `index.html`, `demo/` | The reference site. Do not copy these into your application. |
-| `tools/` | The contrast check, the class check, and the release script. |
+| `tools/` | The contrast check, the class check, the documentation check and the release script. |
 
 ## Add Belay Lab UI to an application
 
@@ -168,14 +168,15 @@ Serve the repository over HTTP and open the reference site:
 python3 -m http.server
 ```
 
-Before you push a change, do the two checks. Each check stops with an error if it finds a problem.
+Before you push a change, do the three checks. Each check stops with an error if it finds a problem.
 
 ```sh
 node tools/contrast.mjs
 node tools/classes.mjs
+node tools/llms.mjs
 ```
 
-`contrast.mjs` calculates the contrast of each documented colour pair in the two themes. `classes.mjs` makes sure that the reference site shows each class in `bl.css` and uses no class that `bl.css` does not have.
+`contrast.mjs` calculates the contrast of each documented colour pair in the two themes. `classes.mjs` makes sure that the reference site shows each class in `bl.css` and uses no class that `bl.css` does not have. `llms.mjs` makes sure that each class, token and `data-` attribute in `llms.txt` and `GUIDE.md` exists in the CSS or the scripts.
 
 `AGENTS.md` has the rules for changes to this repository.
 

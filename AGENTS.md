@@ -34,7 +34,8 @@ Belay Lab UI is a static CSS design system. The release is plain files: `css/`, 
 - Look at the two themes, at `prefers-reduced-motion`, and at 130% scale.
 - `node tools/contrast.mjs` must exit 0. `--dump` prints each resolved token: compare the output before and after a token change. `--worst` gives the ratios that the comments in `bl.tokens.css` quote.
 - `node tools/classes.mjs` must print "All … defined and shown". Each `.bl-*` class in `bl.css` needs an example in `index.html`, and no page can use a class that `bl.css` does not define.
-- CI runs the two checks on each pull request.
+- `node tools/llms.mjs` must exit 0. It reads `llms.txt` and `GUIDE.md` and fails when they name a class, token or `data-` attribute that the CSS or the scripts do not define. Fix the doc, not the check. The script lists its few allowed names.
+- CI runs the three checks on each pull request.
 - `review/` holds dated review reports. Each report is a record of one review. Do not update an old report: write a new one. Screenshots stay out of git.
 
 ## Architecture
