@@ -2,6 +2,26 @@
 
 Rules for people and coding agents who change this repository. `README.md` tells application developers how to use Belay Lab UI. `llms.txt` tells agents in other repositories how to build with it. `GUIDE.md` gives them the user-experience rules.
 
+## Goals
+
+- Belay Lab UI is the user-experience product of Belay Lab. It is for mission-critical broadcast-engineering applications. The CSS is one part. The rules in `GUIDE.md` are the other part.
+- The kit must make human error hard, feel ergonomic, have controls that tell the truth, and give the same keyboard behaviour in each application.
+- Operators need the application to work each time. Appearance is not a goal.
+- Agents in three application repositories put the kit into those applications now. This is a trial. Their feedback decides the next versions. A change that helps an agent build a correct screen comes before polish on the reference site.
+- A separate repository will hold the test suite. It will test the kit, the conformance of applications and operator errors, and it will analyse screenshots.
+- These decisions are open: how the kit gives keyboard behaviour (a written contract, scripts, or the two), the dictionary template for application repositories, and an agent skill for the kit.
+
+### Road to 1.0
+
+- 1.0 contains more than CSS: framework-free behaviour scripts (menus, tabs, dialogs, grids, tooltips), the missing components (`GUIDE.md` lists the gaps) and starter templates for applications.
+- Agents get components the way shadcn/ui gives them: by name, with the markup, the script and the rules together. The form of this (files, a command-line tool or an MCP server) is open.
+- Standards: WCAG 2.2 AA everywhere, and AAA (7:1) for critical values and alarms. Each status stays clear to colour-blind operators and from across a control room. Use the lessons of industrial and aviation interfaces, for example ISA-101 (operator displays), ISA-18.2 (alarm management) and aircraft alert levels.
+- Browsers: current Chromium (Chrome, Edge, kiosks), Safari on macOS and iPadOS, and Firefox.
+- Reference site: keep the component catalogue. Make the demos real applications with real broadcast data. Add stress pages with the worst content (long names, many items, empty states, alarms, old data) for tests and screenshots.
+- Seriousness tiers: an application that shows the state of a coffee machine and one that checks the bit rate of a signal on air need different rules. The kit will define tiers of compliance. Each tier says which rules apply (alarm handling, guards, AAA contrast, stale-data marks). The tiers are not defined yet.
+- Languages: the kit supports translation and right-to-left scripts. Use logical CSS properties (`inline-start`, not `left`). Layouts must survive longer words.
+- Licence: a move from GPL-3.0-or-later to the Unlicense is planned. It waits for confirmation that Belay Lab holds the rights. Until then, the GPL rules below apply. Third-party fonts and icons keep their own licences.
+- `PRODUCT.md` gives the product context in the form that the impeccable skill reads. Keep it true.
 
 ## What this is
 
