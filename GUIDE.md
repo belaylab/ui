@@ -54,8 +54,6 @@ Gaps:
 
 - The kit has no state for "requested but not confirmed" on a latched button, a switch or a crosspoint.
 - The kit gives no default time limit for a command.
-- `bl-btn--loading` hides the label, so the operator cannot see what is pending.
-- `bl-btn--selected` does not show on a `bl-btn--ghost`, `--outline`, `--commit`, `--ok` or `--danger` button. Use `aria-pressed="true"`.
 - The kit has no pattern that shows the reason for a disabled control.
 - The kit has no class for the current routing source. Use the `--bl-confirm` token in your own class.
 - For a locked value that the operator must read, use a `readonly` input. The kit shows it as plain text. Do not use a disabled input, because disabled text has low contrast.

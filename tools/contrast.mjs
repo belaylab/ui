@@ -90,7 +90,7 @@ function resolve(value, theme, seen = []) {
     out = out.slice(0, at) + (theme === "light" ? light : dark) + out.slice(end + 1);
   }
   // Supported: `color-mix(in srgb, <colour> N%, transparent)` (the colour at
-  // N% alpha) and `color-mix(in oklab, <colour> N%, <colour>)` (opaque).
+  // N% alpha) and `color-mix(in srgb|oklab, <colour> N%, <colour>)` (opaque).
   for (let guard = 0; guard < 50; guard++) {
     const cm = out.indexOf("color-mix(");
     if (cm < 0) break;
@@ -101,6 +101,9 @@ function resolve(value, theme, seen = []) {
     let mixed = null;
     if (c && space === "in srgb" && tail === "transparent") {
       mixed = { ...c, a: c.a * (m[2] / 100) };
+    } else if (c && space === "in srgb" && parseColor(tail)) {
+      const t = parseColor(tail), k = m[2] / 100;
+      mixed = { r: c.r * k + t.r * (1 - k), g: c.g * k + t.g * (1 - k), b: c.b * k + t.b * (1 - k), a: 1 };
     } else if (c && space === "in oklab" && parseColor(tail)) {
       mixed = mixOklab(c, parseColor(tail), m[2] / 100);
     }
@@ -217,7 +220,7 @@ const ROLES = ["source", "dest", "tieline"].flatMap((r) => [`--bl-${r}`, `--bl-$
 const RESTING = SURFACES.filter((s) => s !== "--bl-surface-hover");
 const STATUS_TEXT = ["ok", "warn", "error", "info", "override", "idle"].map((s) => `--bl-status-${s}`);
 const ACCENT_TEXT = ["--bl-accent", "--bl-accent-hover", "--bl-commit", "--bl-commit-hover", "--bl-confirm"];
-const ON_ACCENT = ["--bl-accent", "--bl-accent-hover", "--bl-commit", "--bl-commit-hover",
+const ON_ACCENT = ["--bl-accent", "--bl-accent-hover",
   "--bl-status-error", "--bl-danger-hover", "--bl-confirm", "--bl-confirm-hover", "--bl-view"]
   .filter((t) => raw[t] !== undefined);
 
@@ -234,7 +237,10 @@ const PAIRS = [
   ["text on routing state tints", ["--bl-text", "--bl-text-strong"], ["--bl-view-idle", "--bl-current-idle"], 4.5],
   ["control outline", ["--bl-edge"], RESTING, 3],
   ["focus ring", ["--bl-accent"], SURFACES, 3],
-  ["warn fill on the track", ["--bl-status-warn-fill"], ["--bl-surface-sunken"], 3],
+  ["on-commit text on commit fills", ["--bl-text-on-commit"], ["--bl-commit-fill", "--bl-commit-fill-hover", "--bl-status-warn-fill"], 4.5],
+  ["commit button rim on surfaces", ["--bl-commit"], RESTING, 3],
+  ["warn bar rim on the track", ["--bl-status-warn"], ["--bl-surface-sunken"], 3],
+  ["text on warn wash", ["--bl-text", "--bl-text-strong", "--bl-status-warn"], ["--bl-status-warn-wash"], 4.5],
   // Decorative, not a WCAG requirement: the offset block behind overlays must
   // read against the page, which is what black-on-near-black failed at.
   ["overlay rim", ["--bl-shadow-rim"], ["--bl-surface-sunken", "--bl-surface-base", "--bl-surface-raised"], 1.5],

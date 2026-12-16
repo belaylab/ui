@@ -68,7 +68,8 @@
   --bl-hue-periwinkle-hover: light-dark(#05405c, #7dd1f5);
   --bl-hue-yellow:           light-dark(#5c5000, #f5d60a);
   --bl-hue-yellow-hover:     light-dark(#463d00, #f8e25c);
-  --bl-hue-yellow-fill:      light-dark(#8f7d00, #f5d60a);  /* fills only; text uses -yellow */
+  --bl-hue-yellow-fill:      light-dark(#facc15, #f5d60a);  /* clear yellow, fills only; text uses -yellow */
+  --bl-hue-yellow-fill-hover: light-dark(#eab308, #f8e25c);
   --bl-hue-red:              light-dark(#8c1d18, #ff7b7f);
   --bl-hue-red-hover:        light-dark(#701712, #ff9a9d);
   --bl-hue-green:            light-dark(#11643b, #5ccf8f);
@@ -110,6 +111,11 @@
   --bl-danger-hover:     var(--bl-hue-red-hover);
   --bl-commit:           var(--bl-hue-yellow);  /* unsaved work, shares warn yellow · 10.35:1 dk · 6.76:1 lt */
   --bl-commit-hover:     var(--bl-hue-yellow-hover);  /* 11.43:1 dk · 9.12:1 lt */
+  /* Commit as a surface: yellow with dark ink. --bl-commit is the text-safe
+     value (and the button rim); a fill made from it reads as olive in light. */
+  --bl-commit-fill:      var(--bl-hue-yellow-fill);
+  --bl-commit-fill-hover: var(--bl-hue-yellow-fill-hover);
+  --bl-text-on-commit:   #17191c;  /* dark in both themes; the fill is light in both */
   --bl-protect:          var(--bl-hue-teal);          /* write-protected / locked; off the status hues */
   /* A positive action or confirmed result: bl-btn--ok, a valid field, the
      current routing source. Status ok is grey (dark cockpit), so this keeps
@@ -131,14 +137,19 @@
      system is grey, so only states that need the operator draw the eye.
      ---------------------------------------------------------------------- */
   --bl-status-ok:        var(--bl-hue-grey);  /* good · 6.85:1 dk · 7.36:1 lt */
-  --bl-status-warn:      var(--bl-hue-yellow);  /* 10.35:1 dk · 6.76:1 lt */
+  --bl-status-warn:      var(--bl-hue-yellow);  /* 8.82:1 dk (on the warn wash) · 6.76:1 lt */
   --bl-status-error:     var(--bl-hue-red);  /* fault · 5.99:1 dk · 7.63:1 lt */
   --bl-status-info:      var(--bl-hue-blue);  /* 6.99:1 dk · 6.90:1 lt */
   --bl-status-override:  var(--bl-hue-royal);  /* operator override in force · 6.06:1 dk · 5.61:1 lt */
   --bl-status-idle:      var(--bl-hue-purple);  /* no data · 6.78:1 dk · 6.65:1 lt */
-  /* Warn as a fill (progress, dots). Brighter than the text-safe warn in
-     light mode; still ≥3:1 against the white track. */
+  /* Warn as a surface (progress bar, alert and banner wash). Clear yellow,
+     far lighter than the text-safe warn in light mode, so a bar needs a rim
+     in --bl-status-warn to reach 3:1 on the track. Dark text sits on the
+     wash. Dark theme keeps its 14% tint. */
   --bl-status-warn-fill: var(--bl-hue-yellow-fill);
+  --bl-status-warn-wash: light-dark(
+    color-mix(in srgb, var(--bl-status-warn-fill) 32%, var(--bl-surface-raised)),
+    color-mix(in srgb, var(--bl-status-warn) 14%, var(--bl-surface-raised)));
   /* Status lamps: the dot fill. Dark cockpit makes location and values
      neutral, so the states that need the operator can be bright. Ok stays
      grey. The rim (the status token) carries the 3:1 non-text contrast. */

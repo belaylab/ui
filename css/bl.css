@@ -539,11 +539,12 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* --- Commit: unsaved changes exist ------------------------------------- */
 .bl-btn--commit {
-  background-color: var(--bl-commit);
-  color: var(--bl-text-on-accent);
+  background-color: var(--bl-commit-fill);
+  border-color: var(--bl-commit);
+  color: var(--bl-text-on-commit);
 }
 
-.bl-btn--commit:hover { background-color: var(--bl-commit-hover); color: var(--bl-text-on-accent); }
+.bl-btn--commit:hover { background-color: var(--bl-commit-fill-hover); color: var(--bl-text-on-commit); }
 
 /* --- Ok: a positive terminal action ------------------------------------
    Done, Unlock, or Save once nothing is left unresolved. Commit means "there
@@ -1534,7 +1535,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-progress__bar--ok    { background-color: var(--bl-status-ok); }
-.bl-progress__bar--warn  { background-color: var(--bl-status-warn-fill); }
+.bl-progress__bar--warn  { background-color: var(--bl-status-warn-fill); box-shadow: inset 0 0 0 var(--bl-border-w) var(--bl-status-warn); }
 .bl-progress__bar--error { background-color: var(--bl-status-error); }
 
 @keyframes bl-indeterminate {
@@ -1846,6 +1847,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 .bl-alert--warn {
   --bl-alert-c: var(--bl-status-warn);
+  background: var(--bl-status-warn-wash);
 }
 
 .bl-alert--error {
@@ -2266,7 +2268,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-banner--ok    { background: color-mix(in srgb, var(--bl-status-ok) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-ok); }
-.bl-banner--warn  { background: color-mix(in srgb, var(--bl-status-warn) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-warn); }
+.bl-banner--warn  { background: var(--bl-status-warn-wash); border-bottom-color: var(--bl-status-warn); }
 .bl-banner--error { background: color-mix(in srgb, var(--bl-status-error) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-error); }
 .bl-banner--info  { background: color-mix(in srgb, var(--bl-status-info) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-info); }
 .bl-banner--override { background: color-mix(in srgb, var(--bl-status-override) 14%, var(--bl-surface-raised)); border-bottom-color: var(--bl-status-override); }
@@ -2335,7 +2337,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .bl-toast--ok    { --bl-toast-role: var(--bl-status-ok); }
-.bl-toast--warn  { --bl-toast-role: var(--bl-status-warn); }
+.bl-toast--warn  { --bl-toast-role: var(--bl-status-warn); background: var(--bl-status-warn-wash); }
 .bl-toast--error { --bl-toast-role: var(--bl-status-error); }
 .bl-toast--info  { --bl-toast-role: var(--bl-status-info); }
 .bl-toast--override { --bl-toast-role: var(--bl-status-override); }
