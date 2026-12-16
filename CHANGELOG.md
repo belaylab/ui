@@ -4,6 +4,9 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+- The overlay shadow is darker in the dark theme, so menus, dialogs, tooltips and toasts stand out from the panels behind them.
+- `llms.txt` describes `--bl-shadow-overlay` correctly: a 1px rim and a soft shadow, not a hard block.
+
 ## 0.2.2
 
 - `js/prefs.js` sets `data-scale` on `<html>` to the scale that the operator selects. A page can change its layout at a large scale with `[data-scale="150"]`.
