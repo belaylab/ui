@@ -481,22 +481,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   opacity: 0.55;
 }
 
-/* --- Selected / latched -------------------------------------------------
-   A control that reflects state, not an action. This is the single most
-   important button variant in a console UI: it answers "is it on?". */
-.bl-btn--selected,
-.bl-btn[aria-pressed="true"],
-.bl-btn-check:checked + .bl-btn {
-  background-color: var(--bl-latch);
-  color: var(--bl-text-on-latch);
-}
-
-.bl-btn--selected:hover,
-.bl-btn[aria-pressed="true"]:hover,
-.bl-btn-check:checked + .bl-btn:hover {
-  background-color: var(--bl-latch-hover);
-}
-
 /* --- Outline: the secondary / cancel action ---------------------------- */
 .bl-btn--outline {
   background-color: transparent;
@@ -508,6 +492,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   background-color: var(--bl-overlay-hover);
   border-color: var(--bl-surface-hover);
 }
+
+.bl-btn--outline:active { background-color: var(--bl-overlay-hover); }
 
 .bl-btn--outline:disabled,
 .bl-btn--outline.disabled {
@@ -544,7 +530,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--bl-text-on-commit);
 }
 
-.bl-btn--commit:hover { background-color: var(--bl-commit-fill-hover); color: var(--bl-text-on-commit); }
+.bl-btn--commit:hover,
+.bl-btn--commit:active { background-color: var(--bl-commit-fill-hover); color: var(--bl-text-on-commit); }
 
 /* --- Ok: a positive terminal action ------------------------------------
    Done, Unlock, or Save once nothing is left unresolved. Commit means "there
@@ -555,7 +542,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--bl-text-on-accent);
 }
 
-.bl-btn--ok:hover { background-color: var(--bl-confirm-hover); color: var(--bl-text-on-accent); }
+.bl-btn--ok:hover,
+.bl-btn--ok:active { background-color: var(--bl-confirm-hover); color: var(--bl-text-on-accent); }
 
 /* --- Danger: irreversible ---------------------------------------------- */
 .bl-btn--danger {
@@ -563,7 +551,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--bl-text-on-accent);
 }
 
-.bl-btn--danger:hover { background-color: var(--bl-danger-hover); color: var(--bl-text-on-accent); }
+.bl-btn--danger:hover,
+.bl-btn--danger:active { background-color: var(--bl-danger-hover); color: var(--bl-text-on-accent); }
 
 /* --- Loading: waiting on the device ------------------------------------
    Keeps the button's width, hides its label and shows a spinner. Pair with
@@ -596,6 +585,28 @@ textarea::-webkit-scrollbar-thumb:hover {
   margin: auto;
   position: absolute;
   width: var(--bl-icon-size-sm);
+}
+
+/* --- Selected / latched -------------------------------------------------
+   A control that reflects state, not an action. This is the single most
+   important button variant in a console UI: it answers "is it on?".
+   Last in the button section, with .bl-btn doubled in, so it beats every
+   variant and every :hover and :active rule above. */
+.bl-btn.bl-btn--selected,
+.bl-btn[aria-pressed="true"],
+.bl-btn-check:checked + .bl-btn {
+  background-color: var(--bl-latch);
+  color: var(--bl-text-on-latch);
+}
+
+.bl-btn.bl-btn--selected:hover,
+.bl-btn.bl-btn--selected:active,
+.bl-btn[aria-pressed="true"]:hover,
+.bl-btn[aria-pressed="true"]:active,
+.bl-btn-check:checked + .bl-btn:hover,
+.bl-btn-check:checked + .bl-btn:active {
+  background-color: var(--bl-latch-hover);
+  color: var(--bl-text-on-latch);
 }
 
 /* --- Sizes ------------------------------------------------------------- */

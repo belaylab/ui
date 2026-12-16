@@ -25,7 +25,7 @@ In an app: never add a bl- class or edit kit files. A gap → app CSS under the 
 
 ## A11y markup
 - label for↔id on each bl-form__label; label for a group of controls → <span id> + role=group aria-labelledby.
-- Latched buttons: aria-pressed, set from device state. bl-btn--selected is a non-ARIA fallback and does not show on --ghost/--outline/--commit/--ok/--danger.
+- Latched buttons: aria-pressed, set from device state. bl-btn--selected is a non-ARIA fallback and shows on every variant.
 - Tabs: role=tablist; tab role=tab id aria-selected aria-controls=panelId; panel role=tabpanel aria-labelledby=tabId.
 - Menu role=menu, li role=none, item role=menuitem. Modal role=dialog aria-labelledby. Switch input role=switch.
 - Progress role=progressbar aria-valuenow/min/max aria-label. Spinner role=status aria-label.
