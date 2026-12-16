@@ -661,13 +661,17 @@ textarea::-webkit-scrollbar-thumb:hover {
   margin: 0;
 }
 
-.bl-btn-group .bl-btn:first-child,
-.bl-btn-group > .bl-btn-check:first-child + .bl-btn {
+/* Child combinators: a button alone in a bl-tip-host is that host's first
+   and last child, and must still lose its inner corners. */
+.bl-btn-group > .bl-btn:first-child,
+.bl-btn-group > .bl-btn-check:first-child + .bl-btn,
+.bl-btn-group > .bl-tip-host:first-child > .bl-btn {
   border-bottom-left-radius: var(--bl-radius-control);
   border-top-left-radius: var(--bl-radius-control);
 }
 
-.bl-btn-group .bl-btn:last-child {
+.bl-btn-group > .bl-btn:last-child,
+.bl-btn-group > .bl-tip-host:last-child > .bl-btn {
   border-bottom-right-radius: var(--bl-radius-control);
   border-top-right-radius: var(--bl-radius-control);
 }
@@ -1337,6 +1341,10 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: max-content;
   z-index: var(--bl-z-dropdown);
 }
+
+/* A menu under a trigger near the inline end of the page opens towards the
+   start, so it stays in the window. */
+.bl-menu--end { inset-inline-end: 0; inset-inline-start: auto; }
 
 .bl-menu:has(> li > .bl-menu__sub) { overflow: visible; }
 
