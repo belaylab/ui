@@ -2085,15 +2085,16 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* 21  TOOLTIPS =========================================================== */
 
-/* Put data-bl-tip on a button or wrapper (not on a replaced element such as
-   <input>). It shows on hover and on keyboard focus. The text is decoration:
-   a focusable trigger still needs its own accessible name, or
-   aria-describedby pointing at the same words. */
-[data-bl-tip] { position: relative; }
+/* Put the tip on a wrapper: <span class="bl-tip-host" data-bl-tip="text">
+   around the control. The wrapper owns the ::after, so the control keeps its
+   own pseudo-elements (guard mark, loading spinner, select arrow, protected
+   mark). No other rule in this file styles .bl-tip-host. It shows on hover and
+   on keyboard focus inside. The text is decoration: a focusable control still
+   needs its own accessible name, or aria-describedby pointing at the same
+   words. */
+.bl-tip-host { display: inline-flex; position: relative; }
 
-.bl-btn[data-bl-tip] { overflow: visible; }  /* bl-btn clips; the tip sits outside */
-
-[data-bl-tip]::after {
+.bl-tip-host::after {
   background: var(--bl-surface-overlay);
   border-radius: var(--bl-radius-control);
   box-shadow: var(--bl-shadow-overlay);
@@ -2102,43 +2103,72 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-family: var(--bl-font);
   font-size: var(--bl-text-xs);
   font-weight: var(--bl-weight-normal);
-  left: 50%;
+  inset-block-start: calc(100% + var(--bl-space-2));
+  inset-inline-start: 50%;
   letter-spacing: normal;
+  line-height: var(--bl-leading-normal);
+  max-width: min(var(--bl-tip-max-w), calc(100vw - var(--bl-overlay-margin) * 2));
   opacity: 0;
+  overflow-wrap: anywhere;
   padding: var(--bl-space-2) var(--bl-space-4);
   pointer-events: none;
   position: absolute;
+  text-align: start;
   text-transform: none;
-  top: calc(100% + var(--bl-space-2));
   transform: translateX(-50%);
   transition: opacity var(--bl-motion-fast) var(--bl-ease);
   visibility: hidden;
-  white-space: nowrap;
+  white-space: normal;
+  width: max-content;
   z-index: var(--bl-z-tooltip);
 }
 
-[data-bl-tip]:hover::after,
-[data-bl-tip]:focus-visible::after {
+.bl-tip-host:hover::after,
+.bl-tip-host:has(:focus-visible)::after {
   opacity: 1;
   visibility: visible;
 }
 
-/* A tap leaves :hover on the button, so the tip would stay over it after the
+/* A tap leaves :hover on the control, so the tip would stay over it after the
    press. Keyboard focus still shows it. */
 @media (hover: none) {
-  [data-bl-tip]:hover:not(:focus-visible)::after {
+  .bl-tip-host:hover:not(:has(:focus-visible))::after {
     opacity: 0;
     visibility: hidden;
   }
 }
 
-.bl-tip--top[data-bl-tip]::after {
-  bottom: calc(100% + var(--bl-space-2));
-  top: auto;
+.bl-tip--top.bl-tip-host::after {
+  inset-block-end: calc(100% + var(--bl-space-2));
+  inset-block-start: auto;
 }
 
-.bl-tip--start[data-bl-tip]::after { left: 0; transform: none; }
-.bl-tip--end[data-bl-tip]::after { left: auto; right: 0; transform: none; }
+.bl-tip--start.bl-tip-host::after { inset-inline-start: 0; transform: none; }
+.bl-tip--end.bl-tip-host::after { inset-inline-end: 0; inset-inline-start: auto; transform: none; }
+
+/* Anchor positioning takes the tip out of the clip of an ancestor with
+   overflow: hidden (panels, modals, grids) and flips it at a viewport edge.
+   The host names itself as the anchor, because a pseudo-element has no
+   implicit anchor in every engine. Older browsers keep the absolute tip
+   above, which an ancestor can clip. */
+@supports (top: anchor(bottom)) and (anchor-scope: --a) {
+  .bl-tip-host { anchor-name: --bl-tip; anchor-scope: --bl-tip; }
+  .bl-tip-host::after {
+    inset: auto;
+    inset-block-start: calc(anchor(bottom) + var(--bl-space-2));
+    inset-inline-start: anchor(center);
+    position: fixed;
+    position-anchor: --bl-tip;
+    position-try-fallbacks: flip-block;
+    transform: translateX(-50%);
+  }
+  .bl-tip--top.bl-tip-host::after {
+    inset-block-end: calc(anchor(top) + var(--bl-space-2));
+    inset-block-start: auto;
+  }
+  .bl-tip--start.bl-tip-host::after { inset-inline-start: anchor(start); transform: none; }
+  .bl-tip--end.bl-tip-host::after { inset-inline-end: anchor(end); inset-inline-start: auto; transform: none; }
+}
 
 /* A tip placed by script, for text that was cut off with an ellipsis. */
 .bl-tip {
