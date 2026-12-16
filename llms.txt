@@ -69,6 +69,7 @@ Icons: Lucide sprite at icons/lucide.svg. Never write path data. Use only ids th
   <svg class="bl-icon" viewBox="0 0 24 24" aria-hidden=true><use href="icons/lucide.svg#name"/></svg>
   viewBox is required (symbols have none). CSS sets 18px, 1.6 stroke, currentColor. [--sm|--lg|--filled|--ok|--warn|--error|--info|--override]. External <use> needs http(s), not file://.
 Utils: bl-row[--tight|--wrap] bl-col bl-grow bl-push bl-text-strong|muted|disabled|num|mono bl-num bl-truncate bl-clamp-2|3 bl-sr-only bl-code (also bare code, kbd).
+Long text: button, chip, badge, status and tab cap at 100% of their container. Wrap the label text of a button, chip, badge or status in <span class="bl-truncate"> to get an ellipsis; a bare tab label truncates by itself. A cut label needs title or data-bl-tip with the full text. Never truncate a status word in a table: the grid scrolls sideways (phone layout too). Inline code never wraps.
 Theme crossfade: wrap the data-theme change in document.startViewTransition(); fallback: add bl-theme-transition to <html>, set data-theme, remove after --bl-motion-theme.
 
 ## Tokens (--bl-*)

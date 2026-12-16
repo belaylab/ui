@@ -825,6 +825,18 @@
             <p style="margin: 0">Inline <code>code</code> and <kbd>Ctrl</kbd> + <kbd>Enter</kbd> key caps.</p>
           </div>
         </div>
+        <p>Long names must not widen a control. Put <code>bl-truncate</code> on the label text inside a button, chip, badge or status. A tab needs no wrapper. Give the full text in <code>title</code> or <code>data-bl-tip</code>. This block shows each control with a 75-character label in a 14rem box.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view bl-col" id="long-text">
+            <div class="bl-col" style="width: 14rem; border: 1px dashed var(--bl-edge-soft); padding: var(--bl-space-2)">
+              <button class="bl-btn" type="button" title="Studio B programme feed to the remote replay server over backup path no. 22"><span class="bl-truncate">Studio B programme feed to the remote replay server over backup path no. 22</span></button>
+              <div class="bl-tabs"><button class="bl-tab" role="tab" aria-selected="true" type="button" title="Studio B programme feed to the remote replay server over backup path no. 22">Studio B programme feed to the remote replay server over backup path no. 22</button></div>
+              <span class="bl-chip bl-chip--static" title="Studio B programme feed to the remote replay server over backup path no. 22"><span class="bl-truncate">Studio B programme feed to the remote replay server over backup path no. 22</span></span>
+              <span class="bl-badge bl-badge--warn" title="Studio B programme feed to the remote replay server over backup path no. 22"><span class="bl-truncate">Studio B programme feed to the remote replay server over backup path no. 22</span></span>
+              <span class="bl-status" title="Studio B programme feed to the remote replay server over backup path no. 22"><span class="bl-dot bl-dot--ok" aria-hidden="true"></span><span class="bl-truncate">Studio B programme feed to the remote replay server over backup path no. 22</span></span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="demo-sec" id="variants">
