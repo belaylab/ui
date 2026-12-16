@@ -4,6 +4,7 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+- New file `GUIDE.md`. It gives the user-experience rules for applications and lists the gaps in the kit. The release zip contains it.
 - Status colours follow the dark cockpit rule. `--bl-status-ok` is grey, `--bl-status-warn` and `--bl-commit` are yellow, `--bl-status-idle` (no data) is purple and `--bl-protect` is teal. `--bl-status-error` stays red.
 - New status state: override. Use `--bl-status-override` and the `--override` variant of `bl-dot`, `bl-badge`, `bl-alert`, `bl-banner`, `bl-toast`, `bl-icon` and `bl-modal__header`.
 - New token `--bl-confirm` and `--bl-confirm-hover`. These keep the green for `bl-btn--ok`, `bl-field--ok`, `bl-input--valid` and the current routing source.

@@ -4,6 +4,8 @@ DISCLOSURE: This was written by an LLM.
 
 Belay Lab UI is a CSS design system for broadcast signal-routing and device-control applications. It has dark and light themes. It contains no framework and has no build step.
 
+Belay Lab UI is for mission-critical applications. Its rules make operator errors hard and show the true state of each device. `GUIDE.md` gives these rules.
+
 Reference site: <https://belaylab.github.io/ui/>. The reference site shows each component, its markup, two example applications and a phone-size view of the reference site.
 
 ## Contents
@@ -18,6 +20,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 | `js/guard.js` | Optional. Makes a `data-guard` button operate on the second press only. |
 | `js/number.js` | Optional. Makes the up and down buttons on a `bl-number-wrap` field operate. Without it, the browser shows its own buttons. |
 | `llms.txt` | Rules and a class list for AI coding agents. |
+| `GUIDE.md` | The user-experience rules for applications, and the gaps in the kit. |
 | `VERSION` | The release number. |
 | `index.html`, `demo/` | The reference site. Do not copy these into your application. |
 | `tools/` | The contrast check, the class check and the release script. |
@@ -31,7 +34,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 5. Add the links in the order that the example page shows.
 6. Serve the application over HTTP. Do not open it as a `file://` page, because the browser then blocks the icons and the fonts.
 
-The `belay-ui/` folder contains `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `VERSION`, the licence files and the changelog. `js/` and `llms.txt` are optional. Keep `llms.txt` if an AI agent writes code in your application.
+The `belay-ui/` folder contains `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `GUIDE.md`, `VERSION`, the licence files and the changelog. `js/` is optional. Keep `llms.txt` and `GUIDE.md` if an AI agent writes code in your application.
 
 Do not change the copied files. To change a value, set the token again in the CSS of your application.
 

@@ -1,10 +1,11 @@
 # AGENTS.md
 
-Rules for people and coding agents who change this repository. `README.md` tells application developers how to use Belay Lab UI. `llms.txt` tells agents in other repositories how to build with it.
+Rules for people and coding agents who change this repository. `README.md` tells application developers how to use Belay Lab UI. `llms.txt` tells agents in other repositories how to build with it. `GUIDE.md` gives them the user-experience rules.
+
 
 ## What this is
 
-Belay Lab UI is a static CSS design system. The release is plain files: `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `VERSION`, `LICENSE` and `NOTICE.md`. There is no build step and no package manager. `index.html` and `demo/` are the reference site, which GitHub Pages serves from `main`.
+Belay Lab UI is a static CSS design system. The release is plain files: `css/`, `fonts/`, `icons/`, `js/`, `llms.txt`, `GUIDE.md`, `VERSION`, `LICENSE` and `NOTICE.md`. There is no build step and no package manager. `index.html` and `demo/` are the reference site, which GitHub Pages serves from `main`.
 
 ## Do a check of a change
 
@@ -40,6 +41,7 @@ Belay Lab UI is a static CSS design system. The release is plain files: `css/`, 
 
 - Write `README.md`, `CHANGELOG.md` and the prose on the reference site in ASD-STE100 Simplified Technical English: one instruction in each sentence, active voice, simple tenses, 20 words or fewer in an instruction and 25 or fewer in a description.
 - Keep `llms.txt` short and exact. Update it when you add, rename or remove a class, token or attribute.
+- Write `GUIDE.md` in STE. When the kit fills a gap that `GUIDE.md` names, update the gap.
 - Code comments give the reason, a browser quirk or a unit. Do not say what the code does.
 - Each source file starts with `SPDX-License-Identifier: GPL-3.0-or-later`. Third-party files keep their own licence; list them in `NOTICE.md`.
 
