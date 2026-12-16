@@ -155,7 +155,7 @@ Your application must also do these tasks:
 - Connect each `bl-form__label` to its control with `for` and `id`.
 - Give a text alternative to each status dot, colour sample and icon button.
 - Add the ARIA roles and the keyboard operation for tabs, menus and dialogs. The reference site shows the roles. Your JavaScript must move the focus.
-- Give each tooltip trigger its own accessible name. Screen readers do not read `data-bl-tip` text.
+- Put `data-bl-tip` on a `bl-tip-host` wrapper around the control, not on the control. Give the control its own accessible name. Screen readers do not read `data-bl-tip` text.
 - Give a toast stack `aria-live="polite"`. Give an error toast `role="alert"`.
 
 ## Development
