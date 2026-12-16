@@ -328,6 +328,13 @@
   --bl-z-tooltip: 1200;
   --bl-z-toast:   1300;
 
+  /* Overlay limits. The margin keeps a capped modal or menu off the
+     viewport edge. */
+  --bl-overlay-margin: 1.25rem;
+  --bl-menu-max-h:     20rem;
+  --bl-menu-max-w:     24rem;
+  --bl-tip-max-w:      20rem;
+
 
 }
 

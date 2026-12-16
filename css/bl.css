@@ -1272,17 +1272,34 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* A floating slab with a 1px rim and a hard offset shadow. Depth comes
    from the offset, so an open menu separates from a busy grid behind it. */
+/* Position the menu inside a bl-menu-wrap (position: relative) that holds
+   its trigger. Without a wrapper the menu anchors to the page. The menu
+   scrolls past --bl-menu-max-h. A menu that holds a submenu cannot scroll,
+   because overflow would clip the submenu. */
+.bl-menu-wrap { display: inline-block; position: relative; }
+
 .bl-menu {
   background-color: var(--bl-surface-overlay);
   border: 0;
   border-radius: var(--bl-radius-overlay);
   box-shadow: var(--bl-shadow-overlay);
+  inset-block-start: calc(100% + var(--bl-space-2));
+  inset-inline-start: 0;
+  list-style: none;
   margin: 0;
+  max-height: min(var(--bl-menu-max-h), calc(100dvh - var(--bl-overlay-margin) * 2));
+  max-width: min(var(--bl-menu-max-w), calc(100vw - var(--bl-overlay-margin) * 2));
   min-width: 12.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--bl-space-2);
+  position: absolute;
   width: max-content;
   z-index: var(--bl-z-dropdown);
 }
+
+.bl-menu:has(> li > .bl-menu__sub) { overflow: visible; }
 
 .bl-menu__item {
   align-items: center;
@@ -1380,7 +1397,22 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* 12  MODALS ============================================================== */
 
-.bl-modal-backdrop,
+/* The backdrop wraps the modal: it dims the page and centres the dialog.
+   An inline bl-modal-demo turns it into a static frame. */
+.bl-modal-backdrop {
+  align-items: center;
+  background-color: var(--bl-overlay-scrim);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: var(--bl-overlay-margin);
+  position: fixed;
+  z-index: var(--bl-z-scrim);
+}
+
+.bl-modal-backdrop > .bl-modal { z-index: var(--bl-z-modal); }
+
+/* Bootstrap markup brings its own layout. */
 .modal-backdrop.show {
   background-color: var(--bl-overlay-scrim);
   opacity: 1;
@@ -1394,9 +1426,11 @@ textarea::-webkit-scrollbar-thumb:hover {
   box-shadow: var(--bl-shadow-overlay);
   display: flex;
   flex-direction: column;
+  max-height: 100%;
   max-width: 100%;
   min-width: fit-content;
   overflow: hidden;
+  position: relative;
 }
 
 .bl-modal__header {
@@ -1467,6 +1501,12 @@ textarea::-webkit-scrollbar-thumb:hover {
   display: flex;
   justify-content: center;
   padding: var(--bl-space-8) var(--bl-space-5);
+}
+
+.bl-modal-demo > .bl-modal-backdrop {
+  flex: 1 1 auto;
+  inset: auto;
+  position: static;
 }
 
 
