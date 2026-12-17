@@ -99,11 +99,13 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 
 **Scale.** All sizes are in `rem`. To make the full interface larger, set `html { font-size: 130%; }`. Do not use `zoom`. If you use `zoom` and a root font size together, the interface becomes too large.
 
+**Large screens.** Set `data-scale="auto"` on `<html>` to let the window size set the scale. Up to 2400 px wide, the root is 100%. Above 2400 px, the root grows to 150% at 3840 by 2160. The window height also limits it, so an ultrawide window grows as a 16:9 window of the same height. `prefs.js` uses Auto by default.
+
 **Density.** Set `data-density` on `<html>` or on one region. Use `1` for grids and logs, `2` for most pages and `3` for pages that the operator reads and for touch panels. The default is `2`.
 
 **Phone layout.** Set `data-bl-layout="phone"` on `<html>`. This removes the minimum page width and puts splits, forms and dialogs in one column.
 
-**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. It also sets the font size of `html`, and it puts the scale in `data-scale` on `<html>`. A media query in `rem` does not change with the font size of `html`. To change a layout at a large scale, use a selector such as `[data-scale="150"]`. By default each scroller shows a full bar, and no bar covers text. The scrollbar setting "Auto" sets `data-scrollbars="auto"` on `<html>` and gives other scrollers back to the operating system. Use one of these two methods:
+**Operator preferences.** `prefs.js` writes the theme, density and scale of the operator onto `<html>`. It removes a `data-theme` value and replaces a `data-density` value that the page sets. It also sets the font size of `html`, and it puts the scale in `data-scale` on `<html>`. The default scale is Auto (`data-scale="auto"`). A fixed step, for example 100%, keeps that size on each screen. A media query in `rem` does not change with the font size of `html`. To change a layout at a large scale, use a selector such as `[data-scale="150"]`. This selector does not apply in Auto. By default each scroller shows a full bar, and no bar covers text. The scrollbar setting "Auto" sets `data-scrollbars="auto"` on `<html>` and gives other scrollers back to the operating system. Use one of these two methods:
 
 - Set the values in the page and do not load `prefs.js`.
 - Load `prefs.js` as a classic script in `<head>`, before the style sheets. Then put `<span data-bl-prefs></span>` in a toolbar. The operator selects the values.

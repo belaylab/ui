@@ -295,6 +295,13 @@
      squeezing its columns. data-bl-layout="phone" on <html> removes it. */
   --bl-page-min-w:     42.5rem;
 
+  /* Scale "auto" (data-scale="auto" on <html>, the prefs.js default): a
+     window wider than 2400 px is a big screen with no OS scale, so the root
+     grows 1px for each 180 px over 2400, to 150% (24px) at 3840x2160. It
+     reads the smaller of the width and 16/9 of the height, so an ultrawide
+     grows as a 16:9 screen of its height. 100% up to 2400 px: no step. */
+  --bl-scale-auto: clamp(100%, 100% + (min(100vw, 177.78vh) - 2400px) / 180, 150%);
+
   /* iOS zooms into any field under 16px computed. Deliberately px: a rem
      value would drop below 16px under a smaller root font size. */
   --bl-touch-text:     16px;

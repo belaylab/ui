@@ -130,6 +130,7 @@ Kit version 1.0 will give scripts that make menus, tabs, dialogs and grids respo
 - Support the dark and the light theme. Do not write rules for one theme.
 - Let the operator set density, scale and scrollbars. Load `js/prefs.js` and put `<span data-bl-prefs></span>` in a toolbar.
 - When you load `prefs.js`, do not set `data-theme`, `data-density`, `data-scale` or `data-scrollbars` on `<html>`. Do not set a font size on `html` in your CSS. `prefs.js` sets these values.
+- The default scale is Auto. A window wider than 2400 px is a large screen with no operating-system scale, so the root grows to 150% at 3840 by 2160. Let the operator select a fixed step when Auto is wrong for their screen.
 - Keep each action on the screen at scale 150 in a window that is 320 px wide.
 - Put each row of actions in a `bl-toolbar` or in `bl-header__actions`. These rows wrap to a second row. Do not make your own flex row that does not wrap. This also applies to the header of the application.
 - Do not make icon buttons narrower to fit a row. This makes the touch targets smaller.

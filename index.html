@@ -233,7 +233,8 @@
           <div class="bl-col" data-density="2"><span class="bl-text-muted">data-density="2"</span><div class="bl-row"><button class="bl-btn">Take</button><input class="bl-input bl-w-sm" aria-label="Source name, density 2" value="CAM 2"></div></div>
           <div class="bl-col" data-density="3"><span class="bl-text-muted">data-density="3"</span><div class="bl-row"><button class="bl-btn">Take</button><input class="bl-input bl-w-sm" aria-label="Source name, density 3" value="CAM 2"></div></div>
         </div></div>
-        <p><strong>Scale</strong> makes the full interface larger for a screen that the operator reads from a distance. All sizes are <code>rem</code>, so the interface follows the root font size: 100, 115, 130 or 150%. The toolbar sets density and scale. <code>js/prefs.js</code> keeps them for each operator.</p>
+        <p><strong>Scale</strong> makes the full interface larger for a screen that the operator reads from a distance. All sizes are <code>rem</code>, so the interface follows the root font size: Auto, 100, 115, 130 or 150%. The toolbar sets density and scale. <code>js/prefs.js</code> keeps them for each operator.</p>
+        <p><strong>Auto</strong> is the default. Up to 2400 px wide, the root is 100%. A wider window is a large screen with no operating-system scale, so the root grows to 150% at 3840 by 2160. The height of the window also limits it: an ultrawide window grows as a 16:9 window of the same height. A fixed step, for example 100%, keeps that size on each screen. <code>prefs.js</code> sets <code>data-scale=&quot;auto&quot;</code>, so a <code>[data-scale=&quot;150&quot;]</code> layout rule does not apply in Auto.</p>
         <div class="demo-ex"><div class="demo-ex__view">
 <pre><code>html { font-size: 130%; }  /* a control room read from across the room */</code></pre>
         </div></div>

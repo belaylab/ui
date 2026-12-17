@@ -82,6 +82,10 @@ html {
   padding: 0;
 }
 
+/* The window size sets the scale (--bl-scale-auto). A fixed step from
+   prefs.js is an inline font size and has priority. */
+:root[data-scale="auto"] { font-size: var(--bl-scale-auto); }
+
 body {
   background-color: var(--bl-surface-base);
   color: var(--bl-text);
