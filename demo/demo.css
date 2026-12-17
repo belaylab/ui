@@ -314,6 +314,8 @@ body { height: auto; }
 .demo-swatch__chip--confirm { background: var(--bl-confirm); }
 .demo-swatch__chip--status-ok { background: var(--bl-status-ok); }
 .demo-swatch__chip--status-warn { background: var(--bl-status-warn); }
+.demo-swatch__chip--status-warn-fill { background: var(--bl-status-warn-fill); }
+.demo-swatch__chip--status-warn-wash { background: var(--bl-status-warn-wash); }
 .demo-swatch__chip--status-error { background: var(--bl-status-error); }
 .demo-swatch__chip--status-info { background: var(--bl-status-info); }
 .demo-swatch__chip--status-override { background: var(--bl-status-override); }
