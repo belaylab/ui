@@ -295,6 +295,8 @@ body { height: auto; }
 .demo-skeleton-box { display: flex; flex-direction: column; gap: var(--bl-space-3); padding: var(--bl-space-5); }
 .demo-scrollbox { height: 6rem; overflow: auto; width: 14rem; }
 .demo-scrollbox__content { flex: none; height: 40rem; width: 22rem; }
+.demo-scrollbox--big { height: 12rem; }
+.demo-scrollbox__content--tall { height: 60rem; width: auto; }
 /* Swatch fills: one class for each token that the colour section shows. */
 .demo-swatch__chip--surface-sunken { background: var(--bl-surface-sunken); }
 .demo-swatch__chip--surface-base { background: var(--bl-surface-base); }

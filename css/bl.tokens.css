@@ -279,12 +279,28 @@
   /* bl-scroll--lg: for touch screens and screens read from across a room. */
   --bl-scroll-w-lg:     1.125rem;
   --bl-scroll-inset-lg: 0.1875rem;
+  /* Big scroll bars (js/bigscroll.js): drawn bars, so Firefox and macOS
+     show them at this size too. Little is for small secondary lists. */
+  --bl-bigscroll-w:             1.4rem;
+  --bl-bigscroll-w-little:      0.7rem;
+  --bl-bigscroll-inset-little:  0.125rem;
+  --bl-bigscroll-thumb-min-little: 1.5rem;
+  /* The page bar's width while it shows, 0 otherwise. Fixed items at the
+     inline end add it so the bar does not cover them. */
+  --bl-bigscroll-page-w:        0px;
 
   --bl-split-w:        9px;
 
   /* Floor below which a grid scrolls sideways inside its pane instead of
      squeezing its columns. data-bl-layout="phone" on <html> removes it. */
   --bl-page-min-w:     42.5rem;
+
+  /* Scale "auto" (data-scale="auto" on <html>, the prefs.js default): a
+     window wider than 2400 px is a big screen with no OS scale, so the root
+     grows 1px for each 180 px over 2400, to 150% (24px) at 3840x2160. It
+     reads the smaller of the width and 16/9 of the height, so an ultrawide
+     grows as a 16:9 screen of its height. 100% up to 2400 px: no step. */
+  --bl-scale-auto: clamp(100%, 100% + (min(100vw, 177.78vh) - 2400px) / 180, 150%);
 
   /* iOS zooms into any field under 16px computed. Deliberately px: a rem
      value would drop below 16px under a smaller root font size. */
@@ -326,6 +342,7 @@
      A menu sits below the modal scrim: an open page menu must not paint over
      a dialog. A menu inside a modal or drawer stacks within that layer.
      ---------------------------------------------------------------------- */
+  --bl-z-bar:      2;   /* a big scroll bar over its scroller's content */
   --bl-z-sticky:   100;
   --bl-z-summary:  300;
   --bl-z-drawer:   500;

@@ -22,7 +22,7 @@ const used = new Set();
 for (const page of pages) {
   // Any bl- token in the page or its scripts counts: classes are also set by
   // JS (state toggles, toasts) and named in data attributes.
-  for (const file of [page, ...(page === "index.html" ? ["demo/demo.js", "js/prefs.js", "js/guard.js"] : [])]) {
+  for (const file of [page, ...(page === "index.html" ? ["demo/demo.js", "js/prefs.js", "js/guard.js", "js/bigscroll.js"] : [])]) {
     const text = readFileSync(join(root, file), "utf8");
     for (const m of text.matchAll(/(?<![\w-])(bl-[a-z0-9]+(?:(?:__|--|-)[a-z0-9]+)*)/g)) used.add(m[1]);
   }
