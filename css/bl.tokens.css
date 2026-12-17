@@ -279,6 +279,15 @@
   /* bl-scroll--lg: for touch screens and screens read from across a room. */
   --bl-scroll-w-lg:     1.125rem;
   --bl-scroll-inset-lg: 0.1875rem;
+  /* Big scroll bars (js/bigscroll.js): drawn bars, so Firefox and macOS
+     show them at this size too. Little is for small secondary lists. */
+  --bl-bigscroll-w:             1.4rem;
+  --bl-bigscroll-w-little:      0.7rem;
+  --bl-bigscroll-inset-little:  0.125rem;
+  --bl-bigscroll-thumb-min-little: 1.5rem;
+  /* The page bar's width while it shows, 0 otherwise. Fixed items at the
+     inline end add it so the bar does not cover them. */
+  --bl-bigscroll-page-w:        0px;
 
   --bl-split-w:        9px;
 
@@ -326,6 +335,7 @@
      A menu sits below the modal scrim: an open page menu must not paint over
      a dialog. A menu inside a modal or drawer stacks within that layer.
      ---------------------------------------------------------------------- */
+  --bl-z-bar:      2;   /* a big scroll bar over its scroller's content */
   --bl-z-sticky:   100;
   --bl-z-summary:  300;
   --bl-z-drawer:   500;

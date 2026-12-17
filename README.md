@@ -18,6 +18,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 | `icons/lucide.svg` | The Lucide icon sprite, version 0.460.0. |
 | `js/prefs.js` | Optional. Keeps the theme, density, scale and scrollbar setting that the operator selects. |
 | `js/guard.js` | Optional. Makes a `data-guard` button operate on the second press only. |
+| `js/bigscroll.js` | Optional. Draws a big scroll bar that always shows on each `data-bl-bigscroll` scroller, in each browser. |
 | `js/number.js` | Optional. Makes the up and down buttons on a `bl-number-wrap` field operate. Without it, the browser shows its own buttons. |
 | `llms.txt` | Rules and a class list for AI coding agents. |
 | `GUIDE.md` | The user-experience rules for applications, and the gaps in the kit. |
@@ -106,6 +107,8 @@ The `color-scheme` meta tag makes the browser paint the correct background befor
 
 - Set the values in the page and do not load `prefs.js`.
 - Load `prefs.js` as a classic script in `<head>`, before the style sheets. Then put `<span data-bl-prefs></span>` in a toolbar. The operator selects the values.
+
+**Big scroll bars.** Load `bigscroll.js` at the end of `<body>`. Set `data-bl-bigscroll="y"`, `"x"` or `"xy"` on each scroller that the operator must use. The script draws a bar in `rem` that always shows, also in Firefox and on macOS. Add `little` to the value for a small secondary list. Set the attribute on `<html>` to give the page a big bar. The phone layout keeps native bars.
 
 **Guarded actions.** Add `data-guard="<what the action does>"` to a button. With `guard.js`, the first press arms the button and shows the text. A second press does the action. It must come after 0.4 seconds and within 3 seconds. A held key or a double-click does not count. A disabled or `aria-disabled` control never arms. A link with `data-guard` arms on the first click and opens on the second. To give more time, set `--bl-guard-window`.
 

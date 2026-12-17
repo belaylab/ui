@@ -134,6 +134,7 @@ Kit version 1.0 will give scripts that make menus, tabs, dialogs and grids respo
 - Put each row of actions in a `bl-toolbar` or in `bl-header__actions`. These rows wrap to a second row. Do not make your own flex row that does not wrap. This also applies to the header of the application.
 - Do not make icon buttons narrower to fit a row. This makes the touch targets smaller.
 - To change a layout at a large scale, use `[data-scale]` on `<html>`. A media query in `rem` does not change with the scale.
+- Where the operator must scroll, give a big scroll bar. Load `js/bigscroll.js` and set `data-bl-bigscroll` on the scroller. Operators use trackpads, touch screens, trackballs and pointers with no wheel, often under time pressure. Firefox cannot make a native bar larger, and macOS hides native bars. Use the little size (`data-bl-bigscroll="y little"`) only for a small secondary list.
 - Make each touch target at least 24 by 24 px.
 - On a touch panel, use density 3. Controls are then 44 px high. Without `prefs.js`, set `data-density="3"` on `<html>`. With `prefs.js`, set `data-density="3"` on the main element of the page.
 - Use `bl-loading` while a pane loads for the first time.
