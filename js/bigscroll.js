@@ -98,7 +98,6 @@
     let geo = null; // { track, len, travel, max } from the last layout read
     let at = -1;
     let laid = false;
-    let pad = null; // the scroller's own end padding, read once while no gutter is on
     const flip = !y && rtl; // RTL scrollLeft runs from 0 down to -max
 
     const view = () => (y ? scroller.clientHeight : scroller.clientWidth);
@@ -107,7 +106,7 @@
     // instant: the kit's smooth root scroll would make a drag lag behind the pointer.
     const setPos = (v) => scroller.scrollTo(y ? { top: v, behavior: "instant" } : { left: flip ? -v : v, behavior: "instant" });
 
-    const part = { axis, bar, want: false, thick: 0, decide, draw, move, stop };
+    const part = { axis, bar, want: false, thick: 0, decide, draw, move, stop, repad };
 
     function place(cut, rad) {
       if (page) return;
@@ -129,15 +128,24 @@
     }
 
     // The gutter is the bar's own room, so the thumb never covers the end of a row.
+    // The app's CSS keeps the room itself with data-bl-bigscroll-room.
+    const side = y ? "paddingInlineEnd" : "paddingBlockEnd";
+    const width = little ? "var(--bl-bigscroll-w-little)" : "var(--bl-bigscroll-w)";
+    const ownRoom = () => page || scroller.hasAttribute("data-bl-bigscroll-room");
+    // The own padding is read again each time: it is px here and changes with scale and density.
+    function pad() {
+      scroller.style[side] = "";
+      scroller.style[side] = `calc(${getComputedStyle(scroller)[side]} + ${width})`;
+    }
     function gutter(on) {
-      if (on === laid || page) return;
+      if (on === laid) return;
       laid = on;
-      // The app's CSS keeps the room at all times, so the scroller never changes width.
-      if (scroller.hasAttribute("data-bl-bigscroll-room")) return;
-      const side = y ? "paddingInlineEnd" : "paddingBlockEnd";
-      if (pad === null) pad = getComputedStyle(scroller)[side];
-      const w = little ? "var(--bl-bigscroll-w-little)" : "var(--bl-bigscroll-w)";
-      scroller.style[side] = on ? `calc(${pad} + ${w})` : "";
+      if (ownRoom()) return;
+      if (on) pad();
+      else scroller.style[side] = "";
+    }
+    function repad() {
+      if (laid && !ownRoom()) pad();
     }
 
     function decide(shown) {
@@ -278,8 +286,15 @@
     for (const p of parts) owners.set(p.bar, scroller);
 
     let raf = 0;
+    let sized = "";
     function layout() {
       raf = 0;
+      // Scale or density changed: the gutters hold an old px padding.
+      const key = `${getComputedStyle(root).fontSize} ${getComputedStyle(scroller).fontSize} ${root.dataset.density}`;
+      if (key !== sized) {
+        if (sized) for (const p of parts) p.repad();
+        sized = key;
+      }
       const shown = !phone() && (page || scroller.getClientRects().length > 0);
       for (const p of parts) p.decide(shown);
       // The x gutter can make the y axis overflow in turn.
@@ -387,14 +402,16 @@
   function start() {
     if (root.matches(SELECTOR) || document.body.matches(SELECTOR)) attach(root);
     scan(document.body);
+    // The page bar, the phone layout, scale and density: each bar lays out again.
+    new MutationObserver(() => {
+      for (const h of live) h.update();
+      if (root.matches(SELECTOR)) attach(root);
+      else if (!document.body.matches(SELECTOR)) bars.get(document.scrollingElement || root)?.stop();
+    }).observe(root, { attributes: true, attributeFilter: ["data-bl-bigscroll", "data-bl-layout", "data-density", "data-scale", "style"] });
     new MutationObserver((list) => {
       for (const r of list) {
         if (r.type === "attributes") {
-          if (r.target === root) {
-            for (const h of live) h.update();
-            if (root.matches(SELECTOR)) attach(root);
-            else if (!document.body.matches(SELECTOR)) bars.get(document.scrollingElement || root)?.stop();
-          } else if (r.target.matches(SELECTOR)) fromAttr(r.target);
+          if (r.target.matches(SELECTOR)) fromAttr(r.target);
           else bars.get(r.target)?.stop();
           continue;
         }
@@ -411,7 +428,7 @@
           if (n.nodeType === 1 && n.isConnected && !owners.has(n)) scan(n);
         }
       }
-    }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-bl-bigscroll", "data-bl-layout"] });
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-bl-bigscroll"] });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

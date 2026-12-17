@@ -294,7 +294,7 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* A handle already draws the rule; don't stack the pane's bar beside it. */
 /* A big scroll bar is a sibling of its pane, between the pane and the handle. */
-.bl-pane--divided:has(+ .bl-split-handle, + .bl-bigscroll + .bl-split-handle) { border-right: 0; }
+.bl-pane--divided:has(+ .bl-split-handle, + .bl-bigscroll + .bl-split-handle, + .bl-bigscroll__corner + .bl-bigscroll + .bl-bigscroll + .bl-split-handle) { border-right: 0; }
 
 .bl-split--vertical > .bl-pane--divided {
   border-right: 0;

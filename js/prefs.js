@@ -22,9 +22,11 @@
   function load() {
     try {
       const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
-      // Before format 2 every key was stored, and scale "100" was the default,
-      // not a choice: drop it so that the operator gets "auto".
-      if (raw.v !== FORMAT && raw.scale === "100") delete raw.scale;
+      // Before format 2 every key was stored, defaults too. Drop the old
+      // defaults (scale "100" included), so that the operator gets "auto".
+      if (raw.v !== FORMAT) {
+        for (const [k, v] of Object.entries({ ...DEFAULTS, scale: "100" })) if (raw[k] === v) delete raw[k];
+      }
       return Object.fromEntries(Object.keys(DEFAULTS).filter((k) => valid(k, raw[k])).map((k) => [k, String(raw[k])]));
     } catch {
       return {};
