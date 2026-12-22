@@ -88,11 +88,18 @@ Gap: the kit has no style for one stale value or one stale panel.
 
 Gap: the kit has no alarm list that sorts many alarms by priority.
 
-### Graphs and history bars use traditional colours
+### Select one colour scheme for graphs and history bars
 
-A dark-cockpit dot or badge is small and has a word next to it. A graph fills a large area. A large grey area for "good" looks the same as an area with no data. Thus graphs use the traditional status colours:
+A dark-cockpit dot or badge is small and has a word next to it. A graph fills a large area. In dark-cockpit colours, a large grey area for "good" can look like an area with no data. The kit has two colour schemes for graphs:
 
-- Put `data-bl-status="traditional"` on the element that holds the graph. In that element, ok is green and idle (no data) is grey. Warn, error, info and override do not change.
+- **Dark cockpit** is the default. Ok is grey and idle (no data) is purple.
+- **Traditional** makes ok green and idle (no data) grey.
+
+Obey these rules:
+
+- Select one scheme for all the graphs in your application. An operator must not see grey as "good" in one graph and as "no data" in a different graph.
+- Use traditional when a graph can show long periods with no data. If not, use the scheme that your operators prefer.
+- To use traditional, put `data-bl-status="traditional"` on the element that holds the graph. In that element, ok is green and idle (no data) is grey. Warn, error, info and override do not change.
 - Read the colours from `--bl-lamp-*` for fills and from `--bl-status-*` for text and rims. Do not write your own hex values.
 - Show "up" as ok, not as idle. Show time with no record as idle.
 - Give each graph a second cue for colour-blind operators, because green, yellow and red can look alike to them. Write the count of errors or drops in words next to the graph. Also make error segments taller, or mark them.

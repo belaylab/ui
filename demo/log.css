@@ -13,9 +13,13 @@
 .log-up { display: flex; flex-direction: column; gap: var(--bl-space-3); }
 .log-up__head { align-items: baseline; display: flex; flex-wrap: wrap; gap: var(--bl-space-2) var(--bl-space-5); }
 .log-bars { display: flex; flex-wrap: wrap; gap: var(--bl-space-2); }
-.log-bars .bl-dot { border: 0; border-radius: 0; height: 1.5rem; padding: 0; width: 0.625rem; }
+.log-bars .bl-dot { border: 0; border-radius: 0; height: 1.5rem; margin-block-start: 0.25rem; padding: 0; width: 0.625rem; }
+/* Colour-blind operators can confuse green, yellow and red, so down is also taller.
+   The other bars' margin keeps the row height the same with or without one. */
+.log-bars .bl-dot--error { height: 1.75rem; margin-block-start: 0; }
 /* Legend swatches match the bar shape. */
 .log-legend .bl-dot { border-radius: 0; height: 0.875rem; width: 0.5rem; }
+.log-legend .bl-dot--error { height: 1.125rem; }
 /* A picked bar needs a mark besides colour; accent is the system's selection colour. */
 .log-bars .bl-dot[aria-pressed="true"] { outline: 2px solid var(--bl-accent); outline-offset: 2px; }
 .log-legend { align-items: center; display: flex; flex-wrap: wrap; gap: var(--bl-space-5); }
