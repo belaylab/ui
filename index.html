@@ -78,6 +78,7 @@
         <li><a href="#states">Window states</a></li>
         <li><a href="#rolebars">Role bars</a></li>
         <li><a href="#guards">Guarded controls</a></li>
+        <li><a href="#bigscroll">Big scroll bars</a></li>
       </ol>
       <p class="demo-toc__group">Reference</p>
       <ol>
@@ -234,7 +235,8 @@
           <div class="bl-col" data-density="2"><span class="bl-text-muted">data-density="2"</span><div class="bl-row"><button class="bl-btn">Take</button><input class="bl-input bl-w-sm" aria-label="Source name, density 2" value="CAM 2"></div></div>
           <div class="bl-col" data-density="3"><span class="bl-text-muted">data-density="3"</span><div class="bl-row"><button class="bl-btn">Take</button><input class="bl-input bl-w-sm" aria-label="Source name, density 3" value="CAM 2"></div></div>
         </div></div>
-        <p><strong>Scale</strong> makes the full interface larger for a screen that the operator reads from a distance. All sizes are <code>rem</code>, so the interface follows the root font size: 100, 115, 130 or 150%. The toolbar sets density and scale. <code>js/prefs.js</code> keeps them for each operator.</p>
+        <p><strong>Scale</strong> makes the full interface larger for a screen that the operator reads from a distance. All sizes are <code>rem</code>, so the interface follows the root font size: Auto, 100, 115, 130 or 150%. The toolbar sets density and scale. <code>js/prefs.js</code> keeps them for each operator.</p>
+        <p><strong>Auto</strong> is the default. Up to 2400 px wide, the root is 100%. A wider window is a large screen with no operating-system scale, so the root grows to 150% at 3840 by 2160. The height of the window also limits it: an ultrawide window grows as a 16:9 window of the same height. A fixed step, for example 100%, keeps that size on each screen. <code>prefs.js</code> sets <code>data-scale=&quot;auto&quot;</code>, so a <code>[data-scale=&quot;150&quot;]</code> layout rule does not apply in Auto.</p>
         <div class="demo-ex"><div class="demo-ex__view">
 <pre><code>html { font-size: 130%; }  /* a control room read from across the room */</code></pre>
         </div></div>
@@ -839,6 +841,21 @@
         <p><code>data-agent-secret</code> and <code>data-agent-hidden</code> are labels for agent tools. The kit does nothing with them, and they do not change the appearance of the page.</p>
       </section>
 
+      <section class="demo-sec" id="bigscroll">
+        <h2>Big scroll bars</h2>
+        <p>Use a big scroll bar where the operator must scroll. Operators use trackpads, touch screens, trackballs and pointers with no wheel. Firefox cannot make a native bar larger, and macOS hides native bars until a scroll. Load <code>js/bigscroll.js</code> and set <code>data-bl-bigscroll=&quot;y|x|xy&quot;</code> on the scroller. The script draws a bar that always shows and that is sized in <code>rem</code>. It hides the native bar only when its own bar is ready.</p>
+        <p>Use the big size by default. Add <code>little</code> to the value only for a small secondary list, for example a match list in a small box. Set <code>data-bl-bigscroll</code> on <code>&lt;html&gt;</code> to give the page a big bar. The phone layout keeps native bars.</p>
+        <div class="demo-ex">
+          <div class="demo-ex__view demo-ex__view--sunken demo-wrap-7">
+            <div class="bl-panel demo-scrollbox demo-scrollbox--big" data-bl-bigscroll="y" tabindex="0" role="region" aria-label="Big vertical bar example"><div class="bl-body demo-scrollbox__content demo-scrollbox__content--tall">A box with <code>data-bl-bigscroll=&quot;y&quot;</code>. Drag the thumb, or press the track to move one page. Hold the track to repeat. The wheel also moves the list when the pointer is on the bar.</div></div>
+            <div class="bl-panel demo-scrollbox demo-scrollbox--big" data-bl-bigscroll="y little" tabindex="0" role="region" aria-label="Little vertical bar example"><div class="bl-body demo-scrollbox__content demo-scrollbox__content--tall">A box with <code>data-bl-bigscroll=&quot;y little&quot;</code>. Use the little size only for a small secondary list.</div></div>
+            <div class="bl-panel demo-scrollbox demo-scrollbox--big" data-bl-bigscroll="xy" tabindex="0" role="region" aria-label="Big bars on two axes example"><div class="bl-body demo-scrollbox__content">A box with <code>data-bl-bigscroll=&quot;xy&quot;</code>. It scrolls both ways, so a corner square fills the space where the two bars meet.</div></div>
+          </div>
+        </div>
+        <p>The script adds padding at the end of the scroller while the bar shows, so the thumb does not cover the end of a row. If your CSS keeps that space at all times, set <code>data-bl-bigscroll-room</code> on the scroller. The script then adds no padding. While the page has a big bar, <code>--bl-bigscroll-page-w</code> is the width of the bar. Add it to the inline-end offset of your fixed items. The toast stack does this.</p>
+        <p>For a scroller that your script makes, call <code>blBigScroll.attach(el, { axis, size, watch })</code>. It returns a handle with <code>update()</code>, <code>now()</code>, <code>room()</code> and <code>stop()</code>. <code>data-scrollbars=&quot;auto&quot;</code> does not remove a big bar.</p>
+      </section>
+
       <!-- ============================================================= REFERENCE -->
 
       <section class="demo-sec" id="icons">
@@ -997,6 +1014,7 @@
   </div>
 
   <script src="js/guard.js"></script>
+  <script src="js/bigscroll.js"></script>
   <script src="js/number.js"></script>
   <script src="demo/demo.js"></script>
   <script>
