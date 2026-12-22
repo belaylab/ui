@@ -54,6 +54,7 @@ Belay Lab UI is a static CSS design system. The release is plain files: `css/`, 
 - Dark cockpit also applies to location and values. The current tab, page and menu item use `--bl-current`. A pressed, checked or on control uses `--bl-latch`. They have no hue.
 - Six status states: ok, warn, error, info, override, idle. Always pair a colour with text or an icon.
 - Dark cockpit: ok (good) is grey and idle (no data) is purple, on purpose. Green is `--bl-confirm` (bl-btn--ok, valid fields, the current source), not a status.
+- Traditional status colours: `data-bl-status="traditional"` makes ok green and idle grey in its scope. It is for graphs and history bars, where large grey areas of "good" look like "no data". It changes only status and lamp tokens. The seriousness tiers can use it later.
 - `--bl-commit` and `--bl-status-warn` have the same colour but not the same meaning. Commit is changes that the operator has not applied. Warn is device or system state.
 - `bl-btn--commit` (yellow) and `bl-btn--ok` (green) are different. Do not use the two on one action.
 - WCAG 2.2 AA must stay true in the two themes: text 4.5:1, non-text 3:1. After a colour change, run the contrast check and update the figures in `README.md` and in the contrast table in `index.html`.

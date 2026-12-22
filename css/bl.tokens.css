@@ -87,6 +87,7 @@
   --bl-hue-blue-lamp:        light-dark(#0ea5e9, #38bdf8);
   --bl-hue-royal-lamp:       light-dark(#3b6ff6, #6f95ff);
   --bl-hue-purple-lamp:      light-dark(#a855f7, #b57bff);
+  --bl-hue-green-lamp:       light-dark(#22c55e, #1e9e50);  /* traditional ok; dark is dim so protanopes can tell it from yellow */
 
 
   /* ----------------------------------------------------------------------
@@ -360,6 +361,17 @@
   --bl-tip-max-w:      20rem;
 
 
+}
+
+/* Traditional status colours: ok is green and idle (no data) is grey.
+   For graphs and history bars, where a large grey area of "good" reads the
+   same as "no data". Warn, error, info and override do not change. The lamp
+   tokens are set again here because --bl-lamp-ok resolves where it is declared. */
+[data-bl-status="traditional"] {
+  --bl-status-ok:        var(--bl-confirm);
+  --bl-status-idle:      var(--bl-hue-grey);
+  --bl-lamp-ok:          var(--bl-hue-green-lamp);
+  --bl-lamp-idle:        var(--bl-hue-grey);
 }
 
 

@@ -124,6 +124,7 @@ Belay Lab UI needs Chrome 123, Safari 17.5 or Firefox 121, or a later version. T
 - **Location and values have no colour.** The current tab, page and menu item, and a pressed, checked or on control, are normal states. They use the neutral `--bl-current` and `--bl-latch` tokens.
 - **Six status states.** The states are ok, warn, error, info, override and idle. Always show a status with text or an icon, not with colour only.
 - **Dark cockpit.** A system that is good stays grey. Only states that need the operator have a colour: warn is yellow, error is red, override is blue and idle (no data) is purple. Info uses the accent blue.
+- **Graphs use traditional colours.** Put `data-bl-status="traditional"` on the element that holds a graph or a history bar. In that element, ok is green and idle (no data) is grey. `GUIDE.md` gives the rules.
 - **Green confirms.** `--bl-confirm` is the colour of `bl-btn--ok`, `bl-field--ok` and `bl-input--valid`. Use it also for the current routing source. The kit has no class for that yet, so write your own class.
 - **Yellow is for changes that are not saved.** `bl-btn--commit` applies changes that the operator made. It has the same yellow as warn. Green `bl-btn--ok` completes a task, for example Done or Unlock. Do not use the two classes on one action.
 - **Red buttons are for actions that you cannot undo.** Use `bl-btn--danger` for these actions only.

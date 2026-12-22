@@ -22,25 +22,31 @@ const tokensPath = args.includes("--tokens")
   ? args[args.indexOf("--tokens") + 1]
   : join(dirname(fileURLToPath(import.meta.url)), "../css/bl.tokens.css");
 
-// ---- parse the first :root block into { name: rawValue } -------------------
+// ---- parse a rule block into { name: rawValue } ----------------------------
 
-function rootBlock(css) {
-  const start = css.indexOf(":root {");
-  if (start < 0) throw new Error("no :root block");
+function block(css, selector) {
+  const start = css.indexOf(`${selector} {`);
+  if (start < 0) throw new Error(`no ${selector} block`);
   let depth = 0;
   for (let i = css.indexOf("{", start); i < css.length; i++) {
     if (css[i] === "{") depth++;
     else if (css[i] === "}" && --depth === 0) return css.slice(css.indexOf("{", start) + 1, i);
   }
-  throw new Error("unterminated :root block");
+  throw new Error(`unterminated ${selector} block`);
 }
 
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "");
-const raw = {};
-for (const m of stripComments(rootBlock(readFileSync(tokensPath, "utf8")))
-  .matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)) {
-  raw[m[1]] = m[2].trim().replace(/\s+/g, " ");
-}
+const tokensCss = stripComments(readFileSync(tokensPath, "utf8"));
+const parse = (selector) => Object.fromEntries(
+  [...block(tokensCss, selector).matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)]
+    .map((m) => [m[1], m[2].trim().replace(/\s+/g, " ")]));
+const rootRaw = parse(":root");
+// The traditional block only overrides; every token it does not set comes from :root.
+const PALETTES = {
+  cockpit: rootRaw,
+  traditional: { ...rootRaw, ...parse('[data-bl-status="traditional"]') },
+};
+let raw = rootRaw;
 
 // ---- resolution -------------------------------------------------------------
 
@@ -257,38 +263,50 @@ const colour = (token, theme) => {
 
 let failures = 0;
 const lowest = {};
+for (const [palette, tokens] of Object.entries(PALETTES)) {
+raw = tokens;
 for (const theme of ["light", "dark"]) {
   for (const [label, fgs, bgs, min] of PAIRS) {
+    // The traditional block changes only status colours.
+    if (palette !== "cockpit" && !fgs.some((t) => STATUS_TEXT.includes(t))) continue;
     for (const bgToken of bgs) {
       const bg = colour(bgToken, theme);
       for (const fgToken of fgs) {
         const r = ratio(over(colour(fgToken, theme), bg), bg);
         const ok = r >= min;
-        const key = `${theme}|${label}`;
+        const key = `${theme}|${palette === "cockpit" ? "" : palette + " "}${label}`;
         if (!lowest[key] || r < lowest[key].r) lowest[key] = { r, fgToken, bgToken, min };
         if (!ok) {
           failures++;
-          console.error(`FAIL ${theme} ${label}: ${fgToken} on ${bgToken} = ${r.toFixed(2)}:1 (< ${min})`);
+          console.error(`FAIL ${palette} ${theme} ${label}: ${fgToken} on ${bgToken} = ${r.toFixed(2)}:1 (< ${min})`);
         } else if (flag("--ratios")) {
-          console.log(`${theme.padEnd(5)} ${r.toFixed(2).padStart(6)}:1  ${fgToken} on ${bgToken}`);
+          console.log(`${palette.padEnd(11)} ${theme.padEnd(5)} ${r.toFixed(2).padStart(6)}:1  ${fgToken} on ${bgToken}`);
         }
       }
     }
   }
 }
+}
+raw = rootRaw;
 
 if (flag("--worst")) {
   const worst = {};
-  for (const theme of ["light", "dark"]) {
-    for (const [, fgs, bgs] of PAIRS) {
-      for (const fg of fgs) for (const bgToken of bgs) {
-        const bg = colour(bgToken, theme);
-        const r = ratio(over(colour(fg, theme), bg), bg);
-        const w = (worst[fg] ??= {});
-        if (!(w[theme] <= r)) w[theme] = r;
+  for (const [palette, tokens] of Object.entries(PALETTES)) {
+    raw = tokens;
+    const changed = palette === "cockpit" ? null : Object.keys(tokens).filter((t) => tokens[t] !== rootRaw[t]);
+    for (const theme of ["light", "dark"]) {
+      for (const [, fgs, bgs] of PAIRS) {
+        for (const fg of fgs) for (const bgToken of bgs) {
+          if (changed && !changed.includes(fg)) continue;
+          const bg = colour(bgToken, theme);
+          const r = ratio(over(colour(fg, theme), bg), bg);
+          const w = (worst[changed ? `${fg} (${palette})` : fg] ??= {});
+          if (!(w[theme] <= r)) w[theme] = r;
+        }
       }
     }
   }
+  raw = rootRaw;
   for (const [t, w] of Object.entries(worst)) {
     console.log(`${t}: ${w.dark.toFixed(2)}:1 dark \u00b7 ${w.light.toFixed(2)}:1 light`);
   }

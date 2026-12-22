@@ -88,6 +88,18 @@ Gap: the kit has no style for one stale value or one stale panel.
 
 Gap: the kit has no alarm list that sorts many alarms by priority.
 
+### Graphs and history bars use traditional colours
+
+A dark-cockpit dot or badge is small and has a word next to it. A graph fills a large area. A large grey area for "good" looks the same as an area with no data. Thus graphs use the traditional status colours:
+
+- Put `data-bl-status="traditional"` on the element that holds the graph. In that element, ok is green and idle (no data) is grey. Warn, error, info and override do not change.
+- Read the colours from `--bl-lamp-*` for fills and from `--bl-status-*` for text and rims. Do not write your own hex values.
+- Show "up" as ok, not as idle. Show time with no record as idle.
+- Give each graph a second cue for colour-blind operators, because green, yellow and red can look alike to them. Write the count of errors or drops in words next to the graph. Also make error segments taller, or mark them.
+- An application that has a low risk can put `data-bl-status="traditional"` on the `<html>` element. Then every status in the application uses the traditional colours. Do not do this in an application that monitors a signal on air.
+
+Gap: the kit has no class for a history bar or an uptime bar. Build it in your application with the tokens above.
+
 ## 5. One meaning for each word
 
 Write the words in the application in ASD-STE100 Simplified Technical English. This includes labels, buttons, messages, help text and operator procedures. The STE100 dictionary is for aircraft maintenance, so broadcast terms are not in it. Thus the rule for broadcast applications is:

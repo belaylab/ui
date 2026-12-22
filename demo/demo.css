@@ -324,6 +324,14 @@ body { height: auto; }
 .demo-swatch__chip--status-info { background: var(--bl-status-info); }
 .demo-swatch__chip--status-override { background: var(--bl-status-override); }
 .demo-swatch__chip--status-idle { background: var(--bl-status-idle); }
+
+/* An application's history bar, built from the status tokens; the kit has no class for it yet. */
+.demo-history { display: flex; gap: 1px; }
+.demo-history > span { background: var(--bl-lamp-ok); flex: 1 1 0; height: var(--bl-space-6); min-width: 2px; }
+.demo-history > .is-warn { background: var(--bl-lamp-warn); }
+.demo-history > .is-error { background: var(--bl-lamp-error); height: var(--bl-space-8); margin-block-start: calc(var(--bl-space-6) - var(--bl-space-8)); }
+.demo-history > .is-idle { background: var(--bl-lamp-idle); }
+.demo-history { align-items: end; padding-block-start: calc(var(--bl-space-8) - var(--bl-space-6)); }
 .demo-swatch__chip--source { background: var(--bl-source); }
 .demo-swatch__chip--dest { background: var(--bl-dest); }
 .demo-swatch__chip--tieline { background: var(--bl-tieline); }

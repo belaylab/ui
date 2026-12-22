@@ -4,6 +4,7 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+- New `data-bl-status="traditional"` scope for graphs and history bars. In it, `--bl-status-ok` and `--bl-lamp-ok` are green, and `--bl-status-idle` and `--bl-lamp-idle` are grey. New token `--bl-hue-green-lamp`. `tools/contrast.mjs` also checks the traditional colours.
 - New script `js/bigscroll.js` and attribute `data-bl-bigscroll="y|x|xy"`. The script draws a big scroll bar that always shows and is sized in `rem`. It works in Firefox, which cannot size a native bar, and on macOS, which hides native bars. Add `little` to the value for a small secondary list. Set the attribute on `<html>` for the page bar. New classes `bl-bigscroll`, `bl-bigscroll--y|x|little|page|drag`, `bl-bigscroll__thumb`, `bl-bigscroll__corner` and `bl-bigscroll-host`. New tokens `--bl-bigscroll-w`, `--bl-bigscroll-w-little`, `--bl-bigscroll-inset-little`, `--bl-bigscroll-thumb-min-little`, `--bl-bigscroll-page-w` and `--bl-z-bar`. New attributes `data-bl-bigscroll-room` (your CSS keeps the room of the bar) and `data-bl-bigscroll-ready` (the script sets it). For a scroller that your script makes, call `blBigScroll.attach()`.
 - The toast stack keeps clear of the big page bar.
 - `GUIDE.md` rule 9: give a big scroll bar where the operator must scroll.
