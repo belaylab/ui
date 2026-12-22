@@ -25,7 +25,7 @@
     </header>
 
     <div role="main" class="app-log" id="log">
-      <div class="app-log__main">
+      <div class="app-log__main" data-bl-bigscroll="y">
         <div class="log-top">
           <section class="bl-section" aria-labelledby="up-title">
             <div class="log-line">
@@ -81,7 +81,7 @@
         </div>
 
         <div class="bl-grid log-grid" aria-busy="true" id="grid">
-          <div class="bl-grid-body">
+          <div class="bl-grid-body" data-bl-bigscroll="x">
             <table class="bl-table bl-table--compact" id="tbl">
               <thead>
                 <tr>
@@ -123,5 +123,6 @@
 
   <script src="demo.js"></script>
   <script src="log.js"></script>
+  <script src="../js/bigscroll.js"></script>
 </body>
 </html>
