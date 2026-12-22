@@ -189,6 +189,8 @@
               <tr><td>status-info</td><td class="bl-num">6.99:1</td><td class="bl-num">6.90:1</td><td class="bl-num">4.5:1</td></tr>
               <tr><td>status-override</td><td class="bl-num">6.06:1</td><td class="bl-num">5.61:1</td><td class="bl-num">4.5:1</td></tr>
               <tr><td>status-idle (no data)</td><td class="bl-num">6.78:1</td><td class="bl-num">6.65:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-ok, traditional (green)</td><td class="bl-num">7.69:1</td><td class="bl-num">6.04:1</td><td class="bl-num">4.5:1</td></tr>
+              <tr><td>status-idle, traditional (grey)</td><td class="bl-num">6.85:1</td><td class="bl-num">7.36:1</td><td class="bl-num">4.5:1</td></tr>
               <tr><td>confirm</td><td class="bl-num">7.69:1</td><td class="bl-num">6.04:1</td><td class="bl-num">4.5:1</td></tr>
               <tr><td>protect</td><td class="bl-num">8.05:1</td><td class="bl-num">4.58:1</td><td class="bl-num">3:1</td></tr>
               <tr><td>accent</td><td class="bl-num">5.83:1</td><td class="bl-num">5.99:1</td><td class="bl-num">3:1 (focus ring)</td></tr>
@@ -628,7 +630,7 @@
 
       <section class="demo-sec" id="status">
         <h2>Status</h2>
-        <p>There are six states only. Always show the words. Good is grey on purpose (dark cockpit). <code>bl-dot--pulse</code> shows an alarm that the operator has not acknowledged. With reduced motion, the dot does not pulse.</p>
+        <p>There are six states only. Always show the words. Good is grey on purpose (dark cockpit). A graph uses <code>data-bl-status=&quot;traditional&quot;</code>: good is green and no data is grey, so a large area of good does not look like missing data. The error segment is taller, because colour-blind operators can confuse green, yellow and red. <code>bl-dot--pulse</code> shows an alarm that the operator has not acknowledged. With reduced motion, the dot does not pulse.</p>
         <div class="demo-ex">
           <div class="demo-ex__view bl-col demo-gap-6">
             <div class="bl-row bl-row--wrap demo-colgap-7">
@@ -641,6 +643,21 @@
             </div>
             <div class="bl-row bl-row--wrap">
               <span class="bl-badge bl-badge--ok">OK</span><span class="bl-badge bl-badge--warn">Warn</span><span class="bl-badge bl-badge--error">Error</span><span class="bl-badge bl-badge--info">Info</span><span class="bl-badge bl-badge--override">Override</span><span class="bl-badge bl-badge--idle">No data</span>
+            </div>
+            <div class="demo-grid demo-grid--wide">
+              <div class="bl-col">
+                <span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden="true"></span> Dark cockpit: good is grey</span>
+                <div class="demo-history" role="img" aria-label="Last 24 hours: 2 warnings, 1 drop, 8 hours not recorded"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="is-warn"></span><span class="is-warn"></span><span class="is-error"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span></div>
+                <span>Last 24 hours: 2 warnings, 1 drop</span>
+              </div>
+              <div class="bl-col" data-bl-status="traditional">
+                <span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden="true"></span> Traditional: good is green</span>
+                <div class="demo-history" role="img" aria-label="Last 24 hours: 2 warnings, 1 drop, 8 hours not recorded"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="is-warn"></span><span class="is-warn"></span><span class="is-error"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span><span class="is-idle"></span></div>
+                <span>Last 24 hours: 2 warnings, 1 drop</span>
+              </div>
+            </div>
+            <div class="bl-row bl-row--wrap" data-bl-status="traditional">
+              <span class="bl-badge bl-badge--ok">OK</span><span class="bl-badge bl-badge--warn">Warn</span><span class="bl-badge bl-badge--error">Error</span><span class="bl-badge bl-badge--idle">No data</span>
             </div>
           </div>
         </div>

@@ -4,6 +4,8 @@ All changes that an application can see are in this file. The version numbers fo
 
 ## Unreleased
 
+- New `data-bl-status="traditional"` scope for graphs and history bars. In it, `--bl-status-ok` and `--bl-lamp-ok` are green, and `--bl-status-idle` and `--bl-lamp-idle` are grey. New token `--bl-hue-green-lamp`. `tools/contrast.mjs` also checks the traditional colours.
+
 ## 0.2.4
 
 - The dark theme warn and commit colour, fill and lamp are gold (`#facc15`, hover `#fcd34d`), not lemon. The two themes now use one yellow hue.
