@@ -284,7 +284,9 @@ body { height: auto; }
 .demo-bg-base { background: var(--bl-surface-base); }
 .demo-no-anim { animation: none; }
 .demo-relative { position: relative; }
-.demo-static { position: static; }
+/* A flex or grid item keeps its z-index when static, so it would paint over
+   the sticky site header. */
+.demo-static { position: static; z-index: auto; }
 .demo-inline { display: inline-block; }
 .demo-menu-static { display: inline-block; position: static; }
 .demo-menu-scroll { display: block; max-height: 7rem; position: static; }
