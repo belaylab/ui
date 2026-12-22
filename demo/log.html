@@ -27,14 +27,20 @@
     <div role="main" class="app-log" id="log">
       <div class="app-log__main" data-bl-bigscroll="y">
         <div class="log-top">
-          <section class="bl-section" aria-labelledby="up-title">
+          <section class="bl-section" id="up" data-bl-status="traditional" aria-labelledby="up-title">
             <div class="log-line">
               <h2 class="bl-section__title" id="up-title">Router uptime</h2>
               <div class="bl-btn-group" role="group" aria-label="Time range" id="ranges"></div>
               <button class="bl-btn bl-btn--ghost bl-btn--sm" id="clear-times" hidden>Clear times</button>
+              <span class="log-spacer"></span>
+              <span class="bl-label" id="palette-label">Graph colours</span>
+              <div class="bl-btn-group" role="group" aria-labelledby="palette-label" id="palette">
+                <input type="radio" name="palette" class="bl-btn-check" id="pal-traditional" value="traditional" checked><label class="bl-btn bl-btn--sm" for="pal-traditional">Traditional</label>
+                <input type="radio" name="palette" class="bl-btn-check" id="pal-cockpit" value="cockpit"><label class="bl-btn bl-btn--sm" for="pal-cockpit">Dark cockpit</label>
+              </div>
             </div>
-            <div id="uptime" data-bl-status="traditional"></div>
-            <div class="log-legend bl-hint" data-bl-status="traditional" aria-label="Bar colours">
+            <div id="uptime"></div>
+            <div class="log-legend bl-hint" aria-label="Bar colours">
               <span class="bl-status"><span class="bl-dot bl-dot--ok" aria-hidden="true"></span>Up</span>
               <span class="bl-status"><span class="bl-dot bl-dot--warn" aria-hidden="true"></span>Partial: down for part of the bar, or messages failed or were slow</span>
               <span class="bl-status"><span class="bl-dot bl-dot--error" aria-hidden="true"></span>Down</span>

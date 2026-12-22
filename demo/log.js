@@ -412,6 +412,13 @@ document.querySelector("#tbl thead").addEventListener("keydown", (e) => { if (e.
 const readout = (t) => { $("readout").textContent = t; };
 const DEFAULT_READOUT = $("readout").textContent;
 function barOf(el) { const b = el.closest(".bl-dot[data-r]"); return b && { r: router(b.dataset.r), s: router(b.dataset.r).list[+b.dataset.i], b }; }
+// Shows the two palettes on one graph; GUIDE.md section 4 tells an application to use traditional.
+function applyPalette() {
+  if ($("pal-traditional").checked) $("up").dataset.blStatus = "traditional";
+  else delete $("up").dataset.blStatus;
+}
+$("palette").addEventListener("change", applyPalette);
+applyPalette();  // a reload can restore the radio
 $("uptime").addEventListener("mouseover", (e) => { const x = barOf(e.target); if (x) readout(`${x.r.name}: ${barText(x.s)}`); });
 $("uptime").addEventListener("mouseout", () => readout(DEFAULT_READOUT));
 $("uptime").addEventListener("focusin", (e) => { const x = barOf(e.target); if (x) readout(`${x.r.name}: ${barText(x.s)}`); });
