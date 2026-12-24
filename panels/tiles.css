@@ -27,7 +27,7 @@
   color-scheme: dark;
   display: grid;
   font: var(--bl-weight-medium) calc(var(--key) * 0.22) / 1.05 var(--bl-font);
-  grid-template-rows: 0.75em 1fr 1.2em;
+  grid-template-rows: 1.2em 1fr 1.2em;
   inline-size: var(--key);
   overflow: hidden;
   position: relative;
@@ -36,7 +36,7 @@
 .tile--deck { --key: 72px; }
 .tile--touch { --key: 128px; }
 /* The track needs 3:1 against the key and against the level. */
-.tile__bar { align-self: end; background: var(--bl-edge); block-size: 0.35em; margin-inline: 0.5em; }
+.tile__bar { align-self: center; background: var(--bl-edge); block-size: 0.35em; margin-inline: 0.5em; }
 .tile__level { background: var(--bl-text); block-size: 100%; display: block; }
 .tile__name { align-self: center; grid-row: 2; white-space: pre-line; }
 /* One em is 22% of the key. The icon is only a hint, so the name must stay easy to read. */
@@ -50,7 +50,7 @@
 .is-active::after { border: 0.2em solid var(--bl-current); border-radius: inherit; content: ""; inset: 0; pointer-events: none; position: absolute; }
 .is-sending { --badge: var(--bl-latch); --badge-ink: var(--bl-text-on-latch); }
 .is-nodata { --badge: var(--panel-unknown); --badge-ink: var(--bl-text); }
-.is-off { --badge-ink: var(--bl-edge); --ink: var(--bl-edge); --rim: var(--bl-edge-light); }
+.is-off { --badge-ink: var(--bl-latch); --ink: var(--bl-edge); --rim: var(--bl-edge-light); }
 .is-armed, .is-warn, .is-error, .is-override, .is-stale { --badge: var(--bl-edge-hard); --badge-ink: var(--fill); --ink: var(--bl-text-on-latch); --rim: var(--fill); }
 .is-armed { --fill: var(--bl-commit-fill); }
 .is-warn { --fill: var(--bl-status-warn); }
@@ -61,6 +61,8 @@
 .is-quiet-error { --badge-ink: var(--bl-status-error); --ink: var(--bl-status-error); }
 .is-quiet-warn { --badge-ink: var(--bl-status-warn); --ink: var(--bl-status-warn); }
 .is-key { --rim: var(--bl-latch); }
+/* The active frame is 0.2em wide, so the shield starts inside it. */
+.is-guarded::before { background: var(--ink); block-size: 1em; content: ""; inline-size: 1em; inset-block-start: 0.22em; inset-inline-end: 0.25em; mask: var(--bl-guard-glyph) center / contain no-repeat; position: absolute; }
 /* No grey has 3:1 against both the red fill and the dark level. */
 .is-error .tile__bar { background: none; box-shadow: inset 0 0 0 1px var(--ink); }
 .is-error .tile__level { background: var(--ink); }

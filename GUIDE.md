@@ -176,18 +176,21 @@ This rule applies to Stream Decks and to touch panels that look like a set of ke
 
 - The type of a key tells what a press does, on each page and each panel. The state changes the look, not the press. Do not make an exception for one key.
 - Commands and scenes need two presses. Level steps and page keys need one. Values do nothing. STATUS acknowledges the problem that it shows.
+- A command key has one label and never sends a toggle. ON and OFF are two keys.
+- Put STATUS in the same position on each page. It is the only key that acknowledges an alarm. A page key never shows one.
+- Do not rotate problems that are not acknowledged.
 - One key shows the name and the state. There is no hover, focus or tooltip, so put all that the operator needs on the key.
-- A key that does an action has a rim in each state. A value and STATUS never have a rim.
-- A key that leaves a page shows the name of that page, with a dim exit icon behind it. Other keys have no icon.
+- A key that accepts a press has a rim in each state. A value never has a rim.
+- A key that needs two presses has the shield mark in each state, the same as a guarded button.
+- A key that leaves a page shows the name of that page, with a dim exit icon behind it. Other keys have no icon, except the shield.
 - Put the state word in a badge along the bottom. Keep the space for the badge, so that the name does not move.
 - White marks the active scene and nothing else. Show it only after the device confirms the scene.
 - Use a full colour fill for a state that needs the operator. Coloured text alone is not sufficient.
-- When a unit goes offline, make the cause loud and the effects quiet. The status key is red. The values from that unit show a NO DATA badge. Its commands and scenes become unavailable.
+- When a unit goes offline, make the cause loud and the effects quiet. The status key is red. The values from that unit show a NO DATA badge. Its commands, scenes and level steps become unavailable.
 - Do not show STATUS OK or permit a command before the unit answers for the first time.
 - Do not let an alarm change back to a normal look before the operator acknowledges it. If the problem ends first, show CLEARED until a press. The words stay on while the key and its badge exchange red and black.
 - After the operator acknowledges an alarm, show coloured text on black until the problem is gone.
 - Show a new problem before an acknowledged one, also when the old one is more severe.
-- A lamp test shows the word TEST on each key and ends by itself.
 - Panel keys use magenta for "no data", not purple. An operator who cannot see red sees the purple and the override blue as the same colour.
 
 Gaps:
