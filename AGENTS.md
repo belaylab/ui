@@ -25,7 +25,7 @@ Rules for people and coding agents who change this repository. `README.md` tells
 
 ## What this is
 
-Belay Lab UI is a static CSS design system. The release is plain files: `css/`, `fonts/`, `icons/`, `js/`, `templates/`, `llms.txt`, `GUIDE.md`, `VERSION`, `LICENSE`, `NOTICE.md`, `README.md` and `CHANGELOG.md`. `tools/release.sh` is the list. There is no build step and no package manager. `index.html` and `demo/` are the reference site, which GitHub Pages serves from `main`.
+Belay Lab UI is a static CSS design system. The release is plain files: `css/`, `fonts/`, `icons/`, `js/`, `panels/`, `templates/`, `llms.txt`, `GUIDE.md`, `VERSION`, `LICENSE`, `NOTICE.md`, `README.md` and `CHANGELOG.md`. `tools/release.sh` is the list. There is no build step and no package manager. `index.html` and `demo/` are the reference site, which GitHub Pages serves from `main`.
 
 ## Do a check of a change
 
@@ -44,6 +44,7 @@ Belay Lab UI is a static CSS design system. The release is plain files: `css/`, 
 - Sizes are `rem`, so applications scale with `html { font-size }`. Hairlines, rims, bars, the default scroll bar and `--bl-touch-text` stay `px` on purpose.
 - Colour tokens use `light-dark(<light>, <dark>)`. `color-scheme` selects the theme. Do not write rules for one theme. The one exception is the check box and radio glyphs, which are images; their overrides are at the end of the tokens file.
 - `bl.css` reads only tokens. Do not write a colour, size, radius or shadow in it: add a token. New components go in a new numbered `bl-` section; update the contents list at the top.
+- `panels/` holds the draft rules for control panels. `tiles.html` draws each state in `SPEC.md`: change the two together. Its classes are not public API. It holds the one colour that is not a token yet.
 - Class names use the `bl-` prefix and BEM. Page CSS in `demo/` is layout only.
 - `fonts/belay.css` loads fonts from its own folder. Keep `fonts/` self-contained, because applications copy it.
 

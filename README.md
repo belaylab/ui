@@ -22,6 +22,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 | `js/number.js` | Optional. Makes the up and down buttons on a `bl-number-wrap` field operate. Without it, the browser shows its own buttons. |
 | `llms.txt` | Rules and a class list for AI coding agents. |
 | `GUIDE.md` | The user-experience rules for applications, and the gaps in the kit. |
+| `panels/` | Draft rules and an example sheet for control panels: Stream Decks and touch panels. |
 | `templates/app/` | A section for the `AGENTS.md` of an application, and a `KIT-FEEDBACK.md` file to copy. |
 | `VERSION` | The release number. |
 | `index.html`, `demo/` | The reference site. Do not copy these into your application. |
@@ -38,7 +39,7 @@ Reference site: <https://belaylab.github.io/ui/>. The reference site shows each 
 7. If an AI agent writes code in your application, paste `templates/app/AGENTS-kit-section.md` into the `AGENTS.md` of your repository. Replace the placeholders in it.
 8. Copy `templates/app/KIT-FEEDBACK.md` to the root of your repository.
 
-The `belay-ui/` folder contains `css/`, `fonts/`, `icons/`, `js/`, `templates/`, `llms.txt`, `GUIDE.md`, `VERSION`, the licence files and the changelog. `js/` is optional. Keep `llms.txt` and `GUIDE.md` if an AI agent writes code in your application.
+The `belay-ui/` folder contains `css/`, `fonts/`, `icons/`, `js/`, `panels/`, `templates/`, `llms.txt`, `GUIDE.md`, `VERSION`, the licence files and the changelog. `js/` is optional. Keep `llms.txt` and `GUIDE.md` if an AI agent writes code in your application.
 
 Do not change the copied files. To change a value, set the token again in the CSS of your application. When the kit has no class for a need, `GUIDE.md` tells you what to do.
 

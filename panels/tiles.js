@@ -1,0 +1,152 @@
+// SPDX-License-Identifier: Unlicense
+// Keep in step with the tables in SPEC.md.
+(() => {
+  // [caption, classes, name, badge, { bar: %, count, detail (touch only) }]
+  const GROUPS = [
+    ["Normal", [
+      ["Command", "is-press", "VOLUME\nUP", ""],
+      ["Scene", "is-press", "NIGHT", ""],
+      ["Value", "", "PATIO", "", { bar: 60, detail: "-12 dB" }],
+      ["Status", "", "STATUS\nOK", ""],
+    ]],
+    ["Scenes", [
+      ["Sending", "is-press is-sending", "NIGHT", "SENDING"],
+      ["Active", "is-press is-active", "NIGHT", "ACTIVE"],
+      ["No reply", "is-error", "NIGHT", "RETRY?", { detail: "No reply" }],
+      ["Stale", "is-stale", "NIGHT", "STALE", { detail: "Lost 14:02" }],
+    ]],
+    ["Values and commands", [
+      ["Override", "is-override", "PATIO", "OFF"],
+      ["Override", "is-override", "PLAN", "PAUSED"],
+      ["Armed", "is-armed", "TURN\nON?", "AGAIN"],
+      ["No reply", "is-error", "VOLUME", "NO REPLY"],
+      ["No data", "is-nodata", "PATIO", "NO DATA", { detail: "Lost 14:02" }],
+      ["Unavailable", "is-off", "VOLUME\nUP", "", { detail: "DSP offline" }],
+    ]],
+    ["STATUS", [
+      ["Not acknowledged", "is-error is-loud", "DSP", "OFFLINE"],
+      ["Two problems", "is-error is-loud", "DSP", "OFFLINE", { count: "+1" }],
+      ["Acknowledged", "is-quiet-error", "DSP", "OFFLINE", { count: "+1" }],
+      ["Warning", "is-warn", "AMP", "STANDBY"],
+      ["Warning, acknowledged", "is-quiet-warn", "AMP", "STANDBY"],
+    ]],
+    ["Lamp test", [
+      ["Red", "is-error", "DSP", "TEST"],
+      ["Yellow", "is-warn", "AMP", "TEST"],
+      ["Blue", "is-override", "PATIO", "TEST"],
+      ["Magenta", "is-stale", "NIGHT", "TEST"],
+      ["White", "is-press is-active", "NIGHT", "TEST"],
+    ]],
+  ];
+  const P = "is-press", N = "is-nodata", X = "is-off";
+  const PAGES = [
+    ["Page: all normal", [
+      ["", "", "STATUS\nOK", ""], ["", P, "OFF", ""], ["", `${P} is-active`, "NIGHT", "ACTIVE"], ["", "", "PATIO", "", { bar: 60 }], ["", "", "VOLUME", "", { bar: 75 }],
+      ["", "", "PLAN", ""], ["", "", "MIC\nMIX", "", { bar: 45 }], ["", P, "PAUSE\nPLAN", ""], ["", P, "TURN\nPATIO\nOFF", ""], ["", P, "VOLUME\nUP", ""],
+      ["", "", "", ""], ["", "", "MUSIC", "", { bar: 30 }], ["", "", "", ""], ["", "", "", ""], ["", P, "VOLUME\nDOWN", ""],
+    ]],
+    ["Page: one unit offline", [
+      ["", "is-error is-loud", "DSP", "OFFLINE"], ["", X, "OFF", ""], ["", X, "NIGHT", ""], ["", N, "PATIO", "NO DATA"], ["", N, "VOLUME", "NO DATA"],
+      ["", N, "PLAN", "NO DATA"], ["", N, "MIC\nMIX", "NO DATA"], ["", X, "PAUSE\nPLAN", ""], ["", X, "TURN\nPATIO\nOFF", ""], ["", X, "VOLUME\nUP", ""],
+      ["", "", "", ""], ["", N, "MUSIC", "NO DATA"], ["", "", "", ""], ["", "", "", ""], ["", X, "VOLUME\nDOWN", ""],
+    ]],
+  ];
+
+  const MIXED = [
+    ["", "is-error is-loud", "DSP", "OFFLINE", { count: "+1" }], ["", "is-quiet-error", "DSP", "FAULT"], ["", "is-warn", "AMP", "STANDBY"], ["", "is-armed", "TURN\nON?", "AGAIN"], ["", "is-error", "NIGHT", "RETRY?"],
+    ["", "is-override", "PATIO", "OFF"], ["", "is-stale", "NIGHT", "STALE"], ["", N, "VOLUME", "NO DATA"], ["", `${P} is-active`, "NIGHT", "ACTIVE"], ["", `${P} is-sending`, "OFF", "SENDING"],
+    ["", "is-override", "PLAN", "PAUSED"], ["", "", "MUSIC", "", { bar: 30 }], ["", "", "STATUS\nOK", ""], ["", P, "VOLUME\nUP", ""], ["", X, "VOLUME\nDOWN", ""],
+  ];
+  // Machado, Oliveira and Fernandes (2009), severity 1.0 and 0.6, for linear
+  // RGB, which is also the default space of an SVG filter. The last one is
+  // relative luminance. The tritan fit is the least exact.
+  const VISION = [
+    ["Normal colour vision", null],
+    ["Deuteranomaly: weak green (most common)", [0.498864, 0.674741, -0.173604, 0.205199, 0.754872, 0.039929, -0.011131, 0.030969, 0.980162]],
+    ["Deuteranopia: no green", [0.367322, 0.860646, -0.227968, 0.280085, 0.672501, 0.047413, -0.01182, 0.04294, 0.968881]],
+    ["Protanomaly: weak red", [0.38545, 0.769005, -0.154455, 0.100526, 0.829802, 0.069673, -0.007442, -0.02219, 1.029632]],
+    ["Protanopia: no red", [0.152286, 1.052583, -0.204868, 0.114503, 0.786281, 0.099216, -0.003882, -0.048116, 1.051998]],
+    ["Tritanomaly: weak blue", [1.104996, -0.046633, -0.058363, -0.032137, 0.971635, 0.060503, 0.001336, 0.317922, 0.680742]],
+    ["Tritanopia: no blue", [1.255528, -0.076749, -0.178779, -0.078411, 0.930809, 0.147602, 0.004733, 0.691367, 0.3039]],
+    ["Achromatopsia: no colour", [0.2126, 0.7152, 0.0722, 0.2126, 0.7152, 0.0722, 0.2126, 0.7152, 0.0722]],
+  ];
+
+  const make = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+
+  const svgEl = (tag) => document.createElementNS("http://www.w3.org/2000/svg", tag);
+
+  function tile([, cls, name, badge, extra = {}], size) {
+    const t = make("div", `tile tile--${size} ${cls}`);
+    if (extra.bar) {
+      const bar = make("span", "tile__bar");
+      const level = make("span", "tile__level");
+      level.style.inlineSize = `${extra.bar}%`;
+      bar.append(level);
+      t.append(bar);
+    }
+    const label = make("span", "tile__name", name);
+    if (size === "touch" && extra.detail) label.append(make("span", "tile__detail", extra.detail));
+    t.append(label);
+    if (badge) t.append(make("span", "tile__badge", badge));
+    if (extra.count) t.append(make("span", "tile__count", extra.count));
+    return t;
+  }
+
+  function section(title, body) {
+    const s = make("section");
+    s.append(make("h2", "", title), body);
+    return s;
+  }
+
+  const defs = svgEl("svg");
+  defs.setAttribute("class", "vision-defs");
+  defs.setAttribute("aria-hidden", "true");
+  VISION.forEach(([, m], i) => {
+    if (!m) return;
+    const filter = svgEl("filter");
+    filter.id = `vision-${i}`;
+    const matrix = svgEl("feColorMatrix");
+    matrix.setAttribute("values", [0, 3, 6].flatMap((r) => [...m.slice(r, r + 3), 0, 0]).concat(0, 0, 0, 1, 0).join(" "));
+    filter.append(matrix);
+    defs.append(filter);
+  });
+  document.body.append(defs);
+  const see = (el, i) => { if (VISION[i][1]) el.style.filter = `url(#vision-${i})`; };
+
+  const sheet = document.getElementById("sheet");
+  function deckFigure(title, keys) {
+    const item = make("figure", "item");
+    const deck = make("div", "deck");
+    deck.append(...keys.map((k) => tile(k, "deck")));
+    item.append(make("figcaption", "", title), deck);
+    return item;
+  }
+  const decks = make("div", "row");
+  decks.append(...PAGES.map(([title, keys]) => deckFigure(title, keys)));
+  sheet.append(section("On a deck", decks));
+
+  const visions = make("div", "row");
+  VISION.forEach(([title], i) => {
+    const item = deckFigure(title, MIXED);
+    see(item.lastChild, i);
+    visions.append(item);
+  });
+  sheet.append(section("Colour vision (simulated, each colour state at the same time)", visions));
+
+  for (const [title, items] of GROUPS) {
+    const row = make("div", "row");
+    for (const it of items) {
+      const item = make("figure", "item");
+      const pair = make("div", "pair");
+      pair.append(tile(it, "deck"), tile(it, "touch"));
+      item.append(pair, make("figcaption", "", it[0]));
+      row.append(item);
+    }
+    sheet.append(section(title, row));
+  }
+})();

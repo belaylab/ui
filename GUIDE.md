@@ -83,6 +83,7 @@ Gap: the kit has no style for one stale value or one stale panel.
 - Always put text or an icon next to a colour.
 - Show a critical state immediately. Put a `bl-banner--error` across the top of the window for a state that affects the full application. Put a `bl-alert--error` in the panel that has the problem. Give each one `role="alert"`.
 - Status dots are bright lamps, because location and values have no colour. Use `bl-dot` for a status. Do not paint your own dots.
+- Panel keys use magenta for idle, not purple. See rule 10.
 - Use `bl-dot--pulse` for an alarm that the operator has not acknowledged. A halo pulses around the dot. The dot does not fade.
 - When more than one window state is on, the kit shows the state with the highest priority. `llms.txt` gives the order.
 
@@ -168,6 +169,29 @@ Gaps:
 - Some kit controls are smaller than 24 px, for example the remove button on a chip and the split handle.
 - The kit does not make controls larger on touch screens by itself.
 - `data-agent-secret` and `data-agent-hidden` are only labels. The kit does nothing with them.
+
+## 10. Control panels and hardware keys
+
+This rule applies to Stream Decks and to touch panels that look like a set of keys. `panels/SPEC.md` gives each state, its look, its words and its colour values. `panels/tiles.html` shows each state. The spec is a draft from one installation.
+
+- One key shows the name and the state. There is no hover, focus or tooltip, so put all that the operator needs on the key.
+- A key that accepts a press has a fill or a rim. A value that does nothing is white text on black.
+- Put the state word in a badge along the bottom. Keep the space for the badge, so that the name does not move.
+- White marks the active scene and nothing else. Show it only after the device confirms the scene.
+- Use a full colour fill for a state that needs the operator. Coloured text alone is not sufficient.
+- When a unit goes offline, make the cause loud and the effects quiet. The status key is red. The values from that unit show a NO DATA badge, and its commands become unavailable.
+- Do not let an alarm change back to a normal look before the operator acknowledges it. The words stay on while the fill pulses.
+- After the operator acknowledges an alarm, show coloured text on black until the problem is gone.
+- Put a guard on a press that restores a normal state, because it can put a signal back on air.
+- A lamp test shows the word TEST on each key and ends by itself.
+- Panel keys use magenta for "no data", not purple. An operator who cannot see red sees the purple and the override blue as the same colour.
+
+Gaps:
+
+- The kit has no classes for panel keys. `panels/tiles.css` is an example, not public API.
+- The kit has no file of flat colour values. Copy them from `panels/SPEC.md`.
+- The kit has no template for Bitfocus Companion.
+- Web components still use purple for "no data", next to the override blue. Always show the words.
 
 ## Report problems
 
