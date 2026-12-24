@@ -74,17 +74,21 @@ If more than one state applies, show the first one in this list: unavailable, ar
 
 **Commands. Proposed.** A command key has one label and keeps it. PATIO ON and PATIO OFF are two keys. The key sends the state in its label each time, also when the device is in that state. It never sends a toggle, because a second controller or the plan can change the device first.
 
+The label of a command that sets a state is the name and the state: PATIO ON, PATIO OFF. It has no verb, because a name has two lines or fewer. **Decided**
+
+Some commands have no reading that shows the result, for example a restart. For these, the confirmation is that the device accepts the command. If the device does not accept it in the time limit, show NO REPLY on the command key. **Decided**
+
 **Level steps. Proposed.** Send each press. A level step does not show SENDING. While a request waits for its confirmation, add each step to the last requested level. At all other times, add it to the last reading, so that one press never moves the level more than one step. At its limit, the level step in that direction is unavailable, with the reason MAX or MIN.
 
 **No confirmation. Decided.** SENDING changes to NO REPLY after 2 seconds. A project can set a longer limit for a slow device. NO REPLY clears when a reading shows the requested value, or when the operator acknowledges it. A reading with a different value does not clear it.
 
 These rules complete it. **Proposed**
 
-- NO REPLY shows on the key that would show the result: the scene key for a scene, the value key for a command or a level step. It also shows on STATUS. Acknowledge it there. This clears it on the two keys.
+- NO REPLY shows on the key that would show the result: the scene key for a scene, the value key for a command or a level step, or the command key if there is no value. It also shows on STATUS. Acknowledge it there. This clears it on the two keys.
 - A new command or recall for the same thing also clears it. The panel waits for one scene at a time.
 - Compare the reading with the last request. Permit a tolerance, because a device can round a value.
 
-**Offline unit. Decided.** STATUS shows the cause at full strength. Each value from that unit changes to the quiet NO DATA look. Each command to that unit becomes unavailable.
+**Offline unit. Decided.** A unit is OFFLINE after 5 seconds with no answer. A project can set a longer time. STATUS shows the cause at full strength. Each value from that unit changes to the quiet NO DATA look. Each command to that unit becomes unavailable.
 
 Each scene and level step of that unit becomes unavailable too, and ACTIVE goes away. Disarm its keys and stop each wait for a confirmation. OFFLINE is the cause, so do not also show NO REPLY for that unit. **Proposed**
 
@@ -160,6 +164,7 @@ The pulse changes each 0.8 seconds. If the controller has a slower clock, use 1 
 - Use the same tiles, looks and words. Make each tile at least 44 px high.
 - You can add one line of detail below a short name, for example "Lost 14:02". A Stream Deck key has no room for it.
 - Each tile is a real button with a name and a state for screen readers. A value is not a button.
+- For the two presses, use `js/guard.js`. In the CSS of your panel, give `[data-guard-armed]` the yellow fill in place of the white outline. **Decided**
 - The keys are dark in the two themes, the same as on a deck. **Proposed**
 
 ## Direction: panels with fixed buttons
@@ -179,13 +184,12 @@ These panels have printed labels and lamps, and no text that changes.
 4. To an operator who cannot see red, OFFLINE looks duller than the yellow keys. The pulse changes brightness, not only colour. Test if that is sufficient. The tile sheet simulates seven types of colour blindness.
 5. With no colour vision, the red and blue fills look the same. Only the words separate them.
 6. The web kit still uses purple for "no data". Decide if it changes to magenta too, and add a token for magenta.
-7. PATIO ON and PATIO OFF have no verb, because TURN PATIO OFF needs three lines. Decide the words for commands that set a state.
-8. This spec names no reading distance. Measure from how far the operator reads the keys, and test the badge text there.
-9. A link that drops and returns many times makes the key loud each time. It can need a hold time.
-10. SENDING, NO REPLY and an acknowledgement are in one controller. An operator at a second panel does not see them.
-11. On a coloured fill, the grey rim is hard to see. An armed scene and a blue value then look like the same type. Test if the position and the name are sufficient.
-12. A command that must be quick, for example one that stops a live microphone, needs two presses, at least 0.4 seconds apart. Test if that is quick enough.
-13. The shield is 22% of the key height, about 16 px on a 72 px key. Test on a real deck that the operator can see it from a chair.
-14. This spec does not say after how many seconds with no answer a unit is OFFLINE, or what a command shows when the device gives no reading for it, for example a restart.
-15. If the controller stops, a deck can keep its last picture, STATUS OK included. Test it. The panel can need a sign that it is alive.
-16. A web touch panel cannot use the armed look of `js/guard.js`, which is a white outline. Decide how it gets the yellow look.
+7. This spec names no reading distance. Measure from how far the operator reads the keys, and test the badge text there.
+8. A link that drops and returns many times makes the key loud each time. It can need a hold time.
+9. SENDING, NO REPLY and an acknowledgement are in one controller. An operator at a second panel does not see them.
+10. On a coloured fill, the grey rim is hard to see. An armed scene and a blue value then look like the same type. Test if the position and the name are sufficient.
+11. A command that must be quick, for example one that stops a live microphone, needs two presses, at least 0.4 seconds apart. Test if that is quick enough.
+12. The shield is 22% of the key height, about 16 px on a 72 px key. Test on a real deck that the operator can see it from a chair.
+13. The 5 seconds for OFFLINE is a first value. Test it on a real installation.
+14. If the controller stops, a deck can keep its last picture, STATUS OK included. Test it. The panel can need a sign that it is alive.
+15. `js/guard.js` also shows its own message and a time bar on an armed key. Test them together with the yellow fill and the AGAIN badge.
