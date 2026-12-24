@@ -39,6 +39,8 @@
 .tile__bar { align-self: end; background: var(--bl-edge); block-size: 0.35em; margin-inline: 0.5em; }
 .tile__level { background: var(--bl-text); block-size: 100%; display: block; }
 .tile__name { align-self: center; grid-row: 2; white-space: pre-line; }
+/* One em is 22% of the key. The icon is only a hint, so the name must stay easy to read. */
+.tile__icon { block-size: 3.4em; inline-size: 3.4em; inset: 0; margin: auto; opacity: 0.2; position: absolute; }
 .tile__detail { display: block; font-size: 0.6em; margin-block-start: 0.3em; }
 .tile__badge { align-content: center; font-size: 0.88em; background: var(--badge); color: var(--badge-ink); grid-row: 3; white-space: nowrap; }
 .tile__count { font-size: 0.8em; inset-block-start: 0.15em; inset-inline-end: 0.3em; position: absolute; }

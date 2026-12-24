@@ -10,18 +10,20 @@ A rule marked **Decided** is approved. A rule marked **Proposed** is a default: 
 
 ## Tiles
 
-A panel has four types of tile. **Proposed**
+A panel has five types of tile. **Proposed**
 
 | Type | Example | Normal look | Press |
 | --- | --- | --- | --- |
 | Command | VOLUME UP | `--bl-surface-control` fill, `--bl-latch` rim | Does the action in its label. A command that restores normal arms first. |
 | Scene | NIGHT | The same as a command | Recalls the scene |
+| Page | PATIO AUDIO | The same as a command. The key that leaves a page has a dim exit icon behind the name. | Opens or leaves the page |
 | Value | PATIO, with a level bar | White text on black, no rim | Does nothing |
 | Status | STATUS OK | White text on black, no rim | Does nothing |
 
 - A tile with a fill or a rim accepts a press. A black tile with no rim and no badge does not.
 - The badge is a strip along the bottom. Keep its space on each tile that can show one, so that the name does not move.
 - Put a level bar at the top, where a hand does not cover it. Draw the full track behind the level, so that the operator sees how far it can go. **Decided**
+- A page key shows the name of its page, for example PATIO AUDIO. The key that leaves the page is in the same position and has the same name, with the exit icon (`log-out`) behind it at 20% opacity. Do not use the name of the other page, for example HOME: it looks like a label, not an action. Hide the icon while the key shows a badge. **Decided**
 - Use one style at each size. Corners, text and badges are a fixed part of the tile height. Rims are 1 px. **Decided**
 - Make sure that each tile is clear at 72 px on a screen with no high resolution. **Decided**
 - Use one text size for names and one for badges. If a word does not fit, select a shorter word.
@@ -45,7 +47,7 @@ On a coloured fill, the badge is black with text in the colour of the fill. On m
 
 Panels use magenta (`#b02f90`) for STALE and NO DATA, not the purple of the web kit. An operator who cannot see red sees that purple and the override blue as the same colour. **Decided**
 
-Tiles have no icons. The words and the badge carry the meaning. **Decided**
+Tiles have no icons, except the exit icon on a page key. The words and the badge carry the meaning. **Decided**
 
 If more than one state applies, show the first one in this list: lamp test, armed, sending, no reply, no data, stale, override, active. **Proposed**
 
@@ -74,7 +76,7 @@ The guard belongs to the action, not to the key. If PATIO is off, a press on the
 - The press covers each problem that has been on the key. A problem that has not been shown stays loud. **Proposed**
 - A press that acknowledges NO REPLY removes it. **Proposed**
 - A new problem makes the key loud again. A problem that clears and comes back is new. **Proposed**
-- The home page key uses the same looks. It never goes back to its normal look while there is a problem. **Decided**
+- A page key uses the same looks, with its own name and the problem in the badge. It never goes back to its normal look while there is a problem. **Decided**
 
 ## Words
 

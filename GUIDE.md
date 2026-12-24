@@ -176,6 +176,7 @@ This rule applies to Stream Decks and to touch panels that look like a set of ke
 
 - One key shows the name and the state. There is no hover, focus or tooltip, so put all that the operator needs on the key.
 - A key that accepts a press has a fill or a rim. A value that does nothing is white text on black.
+- A key that leaves a page shows the name of that page, with a dim exit icon behind it. Other keys have no icon.
 - Put the state word in a badge along the bottom. Keep the space for the badge, so that the name does not move.
 - White marks the active scene and nothing else. Show it only after the device confirms the scene.
 - Use a full colour fill for a state that needs the operator. Coloured text alone is not sufficient.

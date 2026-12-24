@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: Unlicense
 // Keep in step with the tables in SPEC.md.
 (() => {
-  // [caption, classes, name, badge, { bar: %, count, detail (touch only) }]
+  // [caption, classes, name, badge, { bar: %, count, icon, detail (touch only) }]
   const GROUPS = [
     ["Normal", [
       ["Command", "is-press", "VOLUME\nUP", ""],
       ["Scene", "is-press", "NIGHT", ""],
+      ["Open a page", "is-press", "PATIO\nAUDIO", ""],
+      ["Leave the page", "is-press", "PATIO\nAUDIO", "", { icon: "log-out" }],
       ["Value", "", "PATIO", "", { bar: 60, detail: "-12 dB" }],
       ["Status", "", "STATUS\nOK", ""],
     ]],
@@ -28,6 +30,7 @@
       ["Not acknowledged", "is-error is-loud", "DSP", "OFFLINE"],
       ["Two problems", "is-error is-loud", "DSP", "OFFLINE", { count: "+1" }],
       ["Acknowledged", "is-quiet-error", "DSP", "OFFLINE", { count: "+1" }],
+      ["Page key", "is-error is-loud", "PATIO\nAUDIO", "OFFLINE"],
       ["Warning", "is-warn", "AMP", "STANDBY"],
       ["Warning, acknowledged", "is-quiet-warn", "AMP", "STANDBY"],
     ]],
@@ -89,6 +92,16 @@
       level.style.inlineSize = `${extra.bar}%`;
       bar.append(level);
       t.append(bar);
+    }
+    if (extra.icon) {
+      const icon = svgEl("svg");
+      icon.setAttribute("class", "bl-icon tile__icon");
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("aria-hidden", "true");
+      const use = svgEl("use");
+      use.setAttribute("href", `../icons/lucide.svg#${extra.icon}`);
+      icon.append(use);
+      t.append(icon);
     }
     const label = make("span", "tile__name", name);
     if (size === "touch" && extra.detail) label.append(make("span", "tile__detail", extra.detail));
