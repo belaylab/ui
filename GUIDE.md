@@ -174,16 +174,19 @@ Gaps:
 
 This rule applies to Stream Decks and to touch panels that look like a set of keys. `panels/SPEC.md` gives each state, its look, its words and its colour values. `panels/tiles.html` shows each state. The spec is a draft from one installation.
 
+- The type of a key tells what a press does, on each page and each panel. The state changes the look, not the press. Do not make an exception for one key.
+- Commands and scenes need two presses. Level steps and page keys need one. Values do nothing. STATUS acknowledges the problem that it shows.
 - One key shows the name and the state. There is no hover, focus or tooltip, so put all that the operator needs on the key.
-- A key that accepts a press has a fill or a rim. A value that does nothing is white text on black.
+- A key that does an action has a rim in each state. A value and STATUS never have a rim.
 - A key that leaves a page shows the name of that page, with a dim exit icon behind it. Other keys have no icon.
 - Put the state word in a badge along the bottom. Keep the space for the badge, so that the name does not move.
 - White marks the active scene and nothing else. Show it only after the device confirms the scene.
 - Use a full colour fill for a state that needs the operator. Coloured text alone is not sufficient.
-- When a unit goes offline, make the cause loud and the effects quiet. The status key is red. The values from that unit show a NO DATA badge, and its commands become unavailable.
-- Do not let an alarm change back to a normal look before the operator acknowledges it. The words stay on while the key and its badge exchange red and black.
+- When a unit goes offline, make the cause loud and the effects quiet. The status key is red. The values from that unit show a NO DATA badge. Its commands and scenes become unavailable.
+- Do not show STATUS OK or permit a command before the unit answers for the first time.
+- Do not let an alarm change back to a normal look before the operator acknowledges it. If the problem ends first, show CLEARED until a press. The words stay on while the key and its badge exchange red and black.
 - After the operator acknowledges an alarm, show coloured text on black until the problem is gone.
-- Put a guard on each press that restores a normal state, because it can put a signal back on air. If two keys do the same action, the two have the guard.
+- Show a new problem before an acknowledged one, also when the old one is more severe.
 - A lamp test shows the word TEST on each key and ends by itself.
 - Panel keys use magenta for "no data", not purple. An operator who cannot see red sees the purple and the override blue as the same colour.
 

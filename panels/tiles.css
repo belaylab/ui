@@ -50,7 +50,7 @@
 .is-active::after { border: 0.2em solid var(--bl-current); border-radius: inherit; content: ""; inset: 0; pointer-events: none; position: absolute; }
 .is-sending { --badge: var(--bl-latch); --badge-ink: var(--bl-text-on-latch); }
 .is-nodata { --badge: var(--panel-unknown); --badge-ink: var(--bl-text); }
-.is-off { --ink: var(--bl-edge); --rim: var(--bl-edge-light); }
+.is-off { --badge-ink: var(--bl-edge); --ink: var(--bl-edge); --rim: var(--bl-edge-light); }
 .is-armed, .is-warn, .is-error, .is-override, .is-stale { --badge: var(--bl-edge-hard); --badge-ink: var(--fill); --ink: var(--bl-text-on-latch); --rim: var(--fill); }
 .is-armed { --fill: var(--bl-commit-fill); }
 .is-warn { --fill: var(--bl-status-warn); }
@@ -60,6 +60,10 @@
 .is-stale { --badge-ink: var(--bl-text); --fill: var(--panel-unknown); --ink: var(--bl-text); }
 .is-quiet-error { --badge-ink: var(--bl-status-error); --ink: var(--bl-status-error); }
 .is-quiet-warn { --badge-ink: var(--bl-status-warn); --ink: var(--bl-status-warn); }
+.is-key { --rim: var(--bl-latch); }
+/* No grey has 3:1 against both the red fill and the dark level. */
+.is-error .tile__bar { background: none; box-shadow: inset 0 0 0 1px var(--ink); }
+.is-error .tile__level { background: var(--ink); }
 
 /* A quiet key is black, so fill against black shows an unacknowledged alarm
    when reduced motion stops the pulse. */

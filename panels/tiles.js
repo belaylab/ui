@@ -4,7 +4,8 @@
   // [caption, classes, name, badge, { bar: %, count, icon, detail (touch only) }]
   const GROUPS = [
     ["Normal", [
-      ["Command", "is-press", "VOLUME\nUP", ""],
+      ["Command", "is-press", "PAUSE\nPLAN", ""],
+      ["Level step", "is-press", "VOLUME\nUP", ""],
       ["Scene", "is-press", "NIGHT", ""],
       ["Open a page", "is-press", "PATIO\nAUDIO", ""],
       ["Leave the page", "is-press", "PATIO\nAUDIO", "", { icon: "log-out" }],
@@ -14,31 +15,36 @@
     ["Scenes", [
       ["Sending", "is-press is-sending", "NIGHT", "SENDING"],
       ["Active", "is-press is-active", "NIGHT", "ACTIVE"],
-      ["No reply", "is-error", "NIGHT", "RETRY?", { detail: "No reply" }],
-      ["Stale", "is-stale", "NIGHT", "STALE", { detail: "Lost 14:02" }],
+      ["No reply", "is-error is-key", "NIGHT", "NO REPLY"],
+      ["Stale", "is-stale is-key", "NIGHT", "STALE", { detail: "Lost 14:02" }],
+      ["Armed", "is-armed is-key", "NIGHT?", "AGAIN"],
     ]],
     ["Values and commands", [
       ["Override", "is-override", "PATIO", "OFF"],
       ["Override", "is-override", "PLAN", "PAUSED"],
-      ["Armed", "is-armed", "TURN\nON?", "AGAIN"],
-      ["Armed command", "is-armed", "PATIO\nON?", "AGAIN"],
-      ["No reply", "is-error", "VOLUME", "NO REPLY"],
+      ["Armed", "is-armed is-key", "PATIO\nON?", "AGAIN"],
+      ["No reply", "is-error", "VOLUME", "NO REPLY", { bar: 75 }],
+      ["No reply, override on", "is-error", "PATIO\nOFF", "NO REPLY"],
       ["No data", "is-nodata", "PATIO", "NO DATA", { detail: "Lost 14:02" }],
       ["Unavailable", "is-off", "VOLUME\nUP", "", { detail: "DSP offline" }],
+      ["Unavailable, pressed", "is-off", "VOLUME\nUP", "OFFLINE"],
     ]],
     ["STATUS", [
       ["Not acknowledged", "is-error is-loud", "DSP", "OFFLINE"],
       ["Two problems", "is-error is-loud", "DSP", "OFFLINE", { count: "+1" }],
       ["Acknowledged", "is-quiet-error", "DSP", "OFFLINE", { count: "+1" }],
-      ["Page key", "is-error is-loud", "PATIO\nAUDIO", "OFFLINE"],
+      ["Cleared, not acknowledged", "is-error is-loud", "DSP", "CLEARED", { detail: "Offline 02:14" }],
+      ["Page key", "is-error is-loud is-key", "PATIO\nAUDIO", "OFFLINE"],
+      ["Page key, acknowledged", "is-quiet-error is-key", "PATIO\nAUDIO", "OFFLINE"],
       ["Warning", "is-warn", "AMP", "STANDBY"],
       ["Warning, acknowledged", "is-quiet-warn", "AMP", "STANDBY"],
+      ["Start, no answer yet", "is-nodata", "STATUS", "NO DATA"],
     ]],
     ["Lamp test", [
       ["Red", "is-error", "DSP", "TEST"],
       ["Yellow", "is-warn", "AMP", "TEST"],
       ["Blue", "is-override", "PATIO", "TEST"],
-      ["Magenta", "is-stale", "NIGHT", "TEST"],
+      ["Magenta", "is-stale is-key", "NIGHT", "TEST"],
       ["White", "is-press is-active", "NIGHT", "TEST"],
     ]],
   ];
@@ -57,8 +63,8 @@
   ];
 
   const MIXED = [
-    ["", "is-error is-loud", "DSP", "OFFLINE", { count: "+1" }], ["", "is-quiet-error", "DSP", "FAULT"], ["", "is-warn", "AMP", "STANDBY"], ["", "is-armed", "TURN\nON?", "AGAIN"], ["", "is-error", "NIGHT", "RETRY?"],
-    ["", "is-override", "PATIO", "OFF"], ["", "is-stale", "NIGHT", "STALE"], ["", N, "VOLUME", "NO DATA"], ["", `${P} is-active`, "NIGHT", "ACTIVE"], ["", `${P} is-sending`, "OFF", "SENDING"],
+    ["", "is-error is-loud", "DSP", "OFFLINE", { count: "+1" }], ["", "is-quiet-error", "DSP", "FAULT"], ["", "is-warn", "AMP", "STANDBY"], ["", "is-armed is-key", "PATIO\nON?", "AGAIN"], ["", "is-error is-key", "NIGHT", "NO REPLY"],
+    ["", "is-override", "PATIO", "OFF"], ["", "is-stale is-key", "NIGHT", "STALE"], ["", N, "VOLUME", "NO DATA"], ["", `${P} is-active`, "NIGHT", "ACTIVE"], ["", `${P} is-sending`, "OFF", "SENDING"],
     ["", "is-override", "PLAN", "PAUSED"], ["", "", "MUSIC", "", { bar: 30 }], ["", "", "STATUS\nOK", ""], ["", P, "VOLUME\nUP", ""], ["", X, "VOLUME\nDOWN", ""],
   ];
   // Machado, Oliveira and Fernandes (2009), severity 1.0 and 0.6, for linear
