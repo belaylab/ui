@@ -19,6 +19,7 @@
       ["Override", "is-override", "PATIO", "OFF"],
       ["Override", "is-override", "PLAN", "PAUSED"],
       ["Armed", "is-armed", "TURN\nON?", "AGAIN"],
+      ["Armed command", "is-armed", "PATIO\nON?", "AGAIN"],
       ["No reply", "is-error", "VOLUME", "NO REPLY"],
       ["No data", "is-nodata", "PATIO", "NO DATA", { detail: "Lost 14:02" }],
       ["Unavailable", "is-off", "VOLUME\nUP", "", { detail: "DSP offline" }],

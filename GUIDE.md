@@ -180,9 +180,9 @@ This rule applies to Stream Decks and to touch panels that look like a set of ke
 - White marks the active scene and nothing else. Show it only after the device confirms the scene.
 - Use a full colour fill for a state that needs the operator. Coloured text alone is not sufficient.
 - When a unit goes offline, make the cause loud and the effects quiet. The status key is red. The values from that unit show a NO DATA badge, and its commands become unavailable.
-- Do not let an alarm change back to a normal look before the operator acknowledges it. The words stay on while the fill pulses.
+- Do not let an alarm change back to a normal look before the operator acknowledges it. The words stay on while the key and its badge exchange red and black.
 - After the operator acknowledges an alarm, show coloured text on black until the problem is gone.
-- Put a guard on a press that restores a normal state, because it can put a signal back on air.
+- Put a guard on each press that restores a normal state, because it can put a signal back on air. If two keys do the same action, the two have the guard.
 - A lamp test shows the word TEST on each key and ends by itself.
 - Panel keys use magenta for "no data", not purple. An operator who cannot see red sees the purple and the override blue as the same colour.
 

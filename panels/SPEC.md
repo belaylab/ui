@@ -14,7 +14,7 @@ A panel has four types of tile. **Proposed**
 
 | Type | Example | Normal look | Press |
 | --- | --- | --- | --- |
-| Command | VOLUME UP | `--bl-surface-control` fill, `--bl-latch` rim | Does the action in its label |
+| Command | VOLUME UP | `--bl-surface-control` fill, `--bl-latch` rim | Does the action in its label. A command that restores normal arms first. |
 | Scene | NIGHT | The same as a command | Recalls the scene |
 | Value | PATIO, with a level bar | White text on black, no rim | Does nothing |
 | Status | STATUS OK | White text on black, no rim | Does nothing |
@@ -53,6 +53,8 @@ If more than one state applies, show the first one in this list: lamp test, arme
 
 **Guards. Decided.** The second press must come after 0.4 seconds and within 3 seconds, the same as `js/guard.js`. A press on a different key disarms the first key. A change of page also disarms it (**Proposed**). The web kit keeps its white outline for an armed control. Panels use the yellow fill.
 
+The guard belongs to the action, not to the key. If PATIO is off, a press on the blue PATIO key and a press on TURN PATIO ON do the same thing, so each one arms first. RESUME PLAN also arms first. A scene and a level step, for example VOLUME UP, do not. **Decided**
+
 **No confirmation. Decided.** SENDING changes to NO REPLY after 2 seconds. A project can set a longer limit for a slow device. NO REPLY clears when a reading shows the requested value, or when the operator acknowledges it. A reading with a different value does not clear it.
 
 **Offline unit. Decided.** STATUS shows the cause at full strength. Each value from that unit changes to the quiet NO DATA look. Each command to that unit becomes unavailable.
@@ -67,7 +69,7 @@ If more than one state applies, show the first one in this list: lamp test, arme
 - With a problem, the name is the unit and the badge is the problem. **Decided**
 - OFFLINE, FAULT and NO REPLY are red. STANDBY and MUTED are yellow. Red comes before yellow. **Decided** (NO REPLY on STATUS is **Proposed**)
 - Show only the problems of the highest severity. If there are two or more, rotate them, two seconds each. Show the number of other problems as +1 or +2. **Decided**
-- Until the operator acknowledges it, the fill changes between bright and darker red. The words stay on. **Decided**
+- Until the operator acknowledges it, a red problem pulses: the key and the badge exchange red and black. The words stay on, and part of the key is always red. **Decided**
 - A press makes the full key quiet. It then shows red text on black until the problem is gone. **Decided**
 - The press covers each problem that has been on the key. A problem that has not been shown stays loud. **Proposed**
 - A press that acknowledges NO REPLY removes it. **Proposed**
@@ -117,11 +119,10 @@ Do not use ON as a badge. "OFF" above "ON" has no clear meaning.
 | Armed | `--bl-commit-fill` | `#facc15` |
 | Warn | `--bl-status-warn` | `#facc15` |
 | Red | `--bl-status-error` | `#ff7b7f` |
-| Red, second colour of the pulse | `--bl-lamp-error` | `#ff5257` |
 | Override | `--bl-status-override` | `#7ea2ff` |
 | STALE and NO DATA | None yet | `#b02f90` |
 
-The pulse changes colour each 0.8 seconds. **Proposed**
+The pulse changes each 0.8 seconds. If the controller has a slower clock, use 1 second. **Proposed**
 
 ## Profile: web touch panel
 
@@ -141,9 +142,9 @@ These panels have printed labels and lamps, and no text that changes.
 ## Open items
 
 1. Keys that the operator presses many times, for example VOLUME UP. SENDING on each press can flicker.
-2. The two reds of the pulse are close. Test them on a real deck from a chair.
+2. In one half of the pulse, the key is black with a red badge. An acknowledged key is black with a black badge. Test on a real deck that the operator can tell them apart from a chair.
 3. An armed key and a STANDBY or MUTED unit are both yellow. Only the words separate them.
-4. To an operator who cannot see red, OFFLINE looks duller than the yellow keys. Test if the pulse is sufficient. The tile sheet simulates seven types of colour blindness.
+4. To an operator who cannot see red, OFFLINE looks duller than the yellow keys. The pulse changes brightness, not only colour. Test if that is sufficient. The tile sheet simulates seven types of colour blindness.
 5. With no colour vision, the red and blue fills look the same. Only the words separate them.
 6. The web kit still uses purple for "no data". Decide if it changes to magenta too, and add a token for magenta.
 7. A name of three lines, for example TURN PATIO OFF, leaves no room for a badge. Such a key cannot show SENDING at full text size. Use two lines, or find a different look.

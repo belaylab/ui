@@ -62,7 +62,8 @@
 /* A quiet key is black, so fill against black shows an unacknowledged alarm
    when reduced motion stops the pulse. */
 .is-loud { animation: tile-pulse 1.6s steps(1) infinite; }
-@keyframes tile-pulse { 50% { background: var(--bl-lamp-error); } }
+/* The kit's two reds are only 1.27:1 apart, so the pulse swaps red and black. */
+@keyframes tile-pulse { 50% { --badge: var(--bl-status-error); --badge-ink: var(--bl-text-on-latch); --fill: var(--bl-edge-hard); --ink: var(--bl-status-error); } }
 @media (prefers-reduced-motion: reduce) { .is-loud { animation: none; } }
 
 /* display: none would turn the filters off in some browsers. */
