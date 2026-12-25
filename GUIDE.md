@@ -79,7 +79,7 @@ Gap: the kit has no style for one stale value or one stale panel.
 - Location and values are normal states. The current tab, page and menu item have no colour. A pressed, checked or on control has no colour. Do not give them the accent.
 - The accent blue shows focus and the items that the operator selects to act on, for example table rows.
 - Only states that need the operator have a colour: warn is yellow, error is red, override is blue and idle is purple. Info uses the accent blue.
-- Green is `--bl-confirm`. Use it for a positive finish (`bl-btn--ok`), a valid field and the current source. Green is not a status.
+- Green is `--bl-confirm`. Use it for a positive finish (`bl-btn--ok`), a valid field and the current source. Green is not a status. Panel keys also use it for attention. See rule 10.
 - Always put text or an icon next to a colour.
 - Show a critical state immediately. Put a `bl-banner--error` across the top of the window for a state that affects the full application. Put a `bl-alert--error` in the panel that has the problem. Give each one `role="alert"`.
 - Status dots are bright lamps, because location and values have no colour. Use `bl-dot` for a status. Do not paint your own dots.
@@ -187,6 +187,7 @@ This rule applies to Stream Decks and to touch panels that look like a set of ke
 - A value always shows its current value in the badge, also when it is normal: ON, OFF or -12 dB. The word tells the state, and blue tells that it is not normal.
 - Put the action or the state word in a badge along the bottom. When there is no badge, keep the space black and empty, so that the name does not move. The name area is a tile with four rounded corners on top of that space.
 - The badge shows the action or the main state of the key, and nothing else. Do not put a detail in it, for example a time or a count.
+- Green marks an operation in progress that the operator must not forget, for example a recorder that records. Only the badge is green. It pulses slowly and always has a word, for example ROLLING. The key on HOME that opens its page shows the same badge. Attention is not a problem, so do not use it for one.
 - White marks the active scene and nothing else. Show it only after the device confirms the scene.
 - Use a full colour fill for a state that needs the operator. Coloured text alone is not sufficient.
 - When a unit goes offline, make the cause loud and the effects quiet. The status key is red. The values from that unit show a NO DATA badge. Its commands, scenes and level steps become unavailable.
