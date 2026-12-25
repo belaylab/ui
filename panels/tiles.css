@@ -57,6 +57,8 @@
 .is-sending { --badge: var(--bl-latch); --badge-ink: var(--bl-text-on-latch); }
 .is-nodata { --badge: var(--panel-unknown); --badge-ink: var(--bl-text); }
 .is-off { --badge-ink: var(--bl-latch); --ink: var(--bl-edge); --rim: var(--bl-edge-light); }
+/* Dim with its action. Without .is-dim, the badge is the reason after a press. */
+.is-dim { --badge-ink: var(--bl-edge); }
 .is-armed, .is-warn, .is-error, .is-override, .is-stale { --badge: var(--bl-edge-hard); --badge-ink: var(--fill); --ink: var(--bl-text-on-latch); }
 .is-armed { --fill: var(--bl-commit-fill); }
 .is-warn { --fill: var(--bl-status-warn); }

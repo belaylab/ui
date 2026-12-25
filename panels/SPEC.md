@@ -16,9 +16,9 @@ The type of a key tells what a press does. The state of a key changes its look, 
 
 | Type | Example | Press |
 | --- | --- | --- |
-| Command | PATIO OFF, PLAN ON | Two presses. Does the action in its label. |
-| Scene | NIGHT | Two presses. Recalls the scene. |
-| Level step | VOLUME UP | One press. Moves the level one step. |
+| Command | PATIO with the badge TURN OFF | Two presses. Does the action in its badge. |
+| Scene | NIGHT with the badge PLAY | Two presses. Recalls the scene. |
+| Level step | VOLUME with the badge UP | One press. Moves the level one step. |
 | Page | PATIO AUDIO | One press. Opens or leaves the page. |
 | Value | PLAN with the badge ON, VOLUME with a level bar and the badge -12 dB | Nothing, in each state |
 | Status | STATUS OK | One press. Acknowledges the problem on the key. With no problem, it does nothing. |
@@ -36,8 +36,10 @@ Three conditions stop a press. They are the same for each type that they apply t
 - A value always shows its current value in the badge, also when it is normal: ON, OFF or -12 dB. The word tells the state. The colour tells if the state is normal. A name alone, for example PLAN, does not tell the operator if the plan is on. **Decided**
 - A value that has a level shows the level in the badge. When it is off, it shows OFF. **Proposed**
 - A key that needs two presses has a shield in the top right corner, in each state. It is the same mark as on a guarded button in the web kit. Keep its space along the top of each tile, so that it does not touch the name. A key with a rim and no shield acts on one press. **Proposed**
-- The badge is a strip along the bottom of each key. When there is no badge, the strip is black and empty. Thus the name does not move and does not look off centre. **Decided**
-- The badge shows the action or the main state of the key, and nothing else: one state word or one value. Do not put a detail in it, for example a time, a count or the name of a unit. **Decided**
+- The badge is a strip along the bottom of each key. When there is no badge, for example on a page key or STATUS OK, the strip is black and empty. Thus the name does not move and does not look off centre. **Decided**
+- The badge shows the action or the main state of the key, and nothing else: one action, one state word or one value. Do not put a detail in it, for example a time, a count or the name of a unit. **Decided**
+- On a command, a scene or a level step, the name says what the key controls and the badge says what a press does: PATIO with TURN OFF, SPOTIFY with PLAY, ALL OFF with STOP, VOLUME with UP. Use active voice. The action is white on black. A state, for example ACTIVE or SENDING, replaces it. **Decided**
+- Do not name a scene only OFF. It does not say what goes off. Use for example ALL OFF or HALL OFF, and make sure that the name is true. **Decided**
 - The name area is a tile with four rounded corners, on top of the strip. The colour of the strip shows below its lower corners. On a key with a rim, the rim goes around the two parts. **Decided**
 - On a value in its normal state, the tile and the strip are both black. Show only the lower edge of the tile, as a thin curved line in `--bl-edge-light`. A full outline looks like a rim. **Decided**
 - Put a level bar at the top, where a hand does not cover it. Draw the full track behind the level, so that the operator sees how far it can go. **Decided**
@@ -54,15 +56,16 @@ A state has the same look and the same word on each type of key.
 
 | State | Look | Badge | |
 | --- | --- | --- | --- |
+| Normal command, scene or level step | Fill and rim. The badge has no fill. | The action: TURN OFF, PLAY, STOP, UP | Decided |
 | Normal value | White text on black. The badge has no fill. | The value: ON, OFF, -12 dB | Decided |
 | Active scene | White frame. White means active and nothing else. | ACTIVE | Decided |
 | Sending | Grey badge | SENDING | Proposed |
-| Armed | Yellow fill. The text is the name with a question mark, for example PATIO ON? or NIGHT? | AGAIN | Decided |
+| Armed | Yellow fill. The text is the action with a question mark, for example PATIO ON? or NIGHT? | AGAIN | Decided |
 | Override | Blue fill. The value is not the normal one. | The value: ON, OFF, -3 dB | Decided |
 | No reply | Red fill. A value keeps its last reading: a level keeps its bar, and other values add the reading to the name, for example PATIO IS OFF. | NO REPLY | Fill decided, one word for each type proposed |
 | No data | Black, with a magenta badge and no level bar | NO DATA | Decided |
 | Stale scene | Magenta fill, white text | STALE | Decided |
-| Unavailable | Dim text and rim | None. After a press, the reason in `--bl-latch`: the word that STATUS shows for the cause, or MAX or MIN. | Decided |
+| Unavailable | Dim text and rim | The action, also dim. Without it, VOLUME UP and VOLUME DOWN look the same. After a press, the reason in `--bl-latch`: the word that STATUS shows for the cause, or MAX or MIN. | Decided |
 
 On a coloured fill, the badge is black with text in the colour of the fill. On magenta, the badge text is white, because magenta on black is hard to read. **Proposed**
 
@@ -76,11 +79,11 @@ If more than one state applies, show the first one in this list: unavailable, ar
 
 **Two presses.** Each command and each scene arms on the first press and acts on the second, also when the action looks safe. **Proposed** The second press must come after 0.4 seconds and within 3 seconds, the same as `js/guard.js`. A press on a different key disarms the first key. **Decided** That press then does what its own type does. An earlier press on the armed key does nothing, and the key stays armed. A change of page disarms the key. **Proposed** The web kit keeps its white outline for an armed control. Panels use the yellow fill.
 
-**Values only show. Proposed.** A press on a value never changes the device. To remove an override, use its command key, for example PATIO ON or PLAN ON. Give each override a command key that removes it, on the same page as the value.
+**Values only show. Proposed.** A press on a value never changes the device. To remove an override, use its command key, for example PATIO with TURN ON. Give each override a command key that removes it, on the same page as the value.
 
-**Commands. Proposed.** A command key has one label and keeps it. PATIO ON and PATIO OFF are two keys. The key sends the state in its label each time, also when the device is in that state. It never sends a toggle, because a second controller or the plan can change the device first.
+**Commands. Proposed.** A command key has one action and keeps it. PATIO with TURN ON and PATIO with TURN OFF are two keys. The key sends its state each time, also when the device is in that state. It never sends a toggle, because a second controller or the plan can change the device first.
 
-The label of a command that sets a state is the name and the state: PATIO ON, PATIO OFF. It has no verb, because a name has two lines or fewer. **Decided**
+The badge of a command that sets a state is TURN ON or TURN OFF. The verb tells it apart from a value, which shows only ON or OFF. **Decided**
 
 Some commands have no reading that shows the result, for example a restart. For these, the confirmation is that the device accepts the command. If the device does not accept it in the time limit, show NO REPLY on the command key. **Decided**
 
@@ -128,14 +131,15 @@ Each scene and level step of that unit becomes unavailable too, and ACTIVE goes 
 | OFFLINE | A unit does not answer. |
 | FAULT | A unit answers and reports a failure. |
 | CLEARED | This unit had a problem. It ended before the operator acknowledged it. |
-| ON, OFF | In a badge, the state of a value. In the name of a command, the state that the command sets. |
+| ON, OFF | In a badge, the state of a value. A command shows TURN ON or TURN OFF. |
+| PLAY, STOP | The action of a scene. PLAY starts a source. STOP is for the scene that turns the sound off. |
 | SENDING | The panel sent a command and waits for the confirmation. |
 | AGAIN | The key is armed. A second press does the action. |
 | MAX, MIN | The level is at its limit. |
 | STANDBY, MUTED | A unit operates, but it gives no output. |
-| PLAN | The scheduled actions that change scenes. With PLAN OFF, they do not run until a person sets PLAN ON. Do not use EVENT for it: an event is something that happened, for example a log entry. **Decided** |
+| PLAN | The scheduled actions that change scenes. When PLAN is OFF, they do not run until a person turns it on. Do not use EVENT for it: an event is something that happened, for example a log entry. **Decided** |
 
-Do not use ON or OFF as the badge of a scene. A scene with the name OFF would show "OFF" above "ON", which has no clear meaning. A scene shows ACTIVE.
+Do not use ON or OFF as the badge of a scene. "ALL OFF" above "ON" has no clear meaning. A scene shows ACTIVE.
 
 ## Profile: Stream Deck
 
