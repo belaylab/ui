@@ -8,7 +8,7 @@
       ["Command", "is-press is-guarded", "PLAN", "TURN OFF"],
       ["Level step", "is-press", "VOLUME", "UP"],
       ["Scene", "is-press is-guarded", "NIGHT", "RECALL"],
-      ["Open a page", "is-press", "PATIO\nAUDIO", ""],
+      ["Open a page", "is-press", "PATIO\nAUDIO", "VIEW"],
       ["Leave the page", "is-press", "PATIO\nAUDIO", "", { icon: "log-out" }],
       ["Value", V, "PLAN", "ON"],
       ["Value with a level", V, "PATIO", "-12 dB", { bar: 60 }],
