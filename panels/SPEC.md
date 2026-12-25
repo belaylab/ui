@@ -34,7 +34,9 @@ Three conditions stop a press. They are the same for each type that they apply t
 - Commands, scenes, level steps, page keys and STATUS have a `--bl-surface-control` fill and a `--bl-latch` rim. They keep the rim in each state. The active scene has its white frame in that place. **Proposed**
 - Values are white text on black. They never have a rim. Thus a rim means that the key accepts a press. **Proposed**
 - A key that needs two presses has a shield in the top right corner, in each state. It is the same mark as on a guarded button in the web kit. Keep its space along the top of each tile, so that it does not touch the name. A key with a rim and no shield acts on one press. **Proposed**
-- The badge is a strip along the bottom. Keep its space on each tile that can show one, so that the name does not move.
+- The badge is a strip along the bottom of each key. When there is no badge, the strip is black and empty. Thus the name does not move and does not look off centre. **Decided**
+- The name area is a tile with four rounded corners, on top of the strip. The colour of the strip shows below its lower corners. On a key with a rim, the rim goes around the two parts. **Decided**
+- On a value in its normal state, the tile and the strip are both black. Show only the lower edge of the tile, as a thin curved line in `--bl-edge-light`. A full outline looks like a rim. **Decided**
 - Put a level bar at the top, where a hand does not cover it. Draw the full track behind the level, so that the operator sees how far it can go. **Decided**
 - A page key shows the name of its page, for example PATIO AUDIO. The key that leaves the page is in the same position and has the same name, with the exit icon (`log-out`) behind it at 20% opacity. Do not use the name of the other page, for example HOME: it looks like a label, not an action. **Decided**
 - A page key never shows a problem. STATUS is the only key that acknowledges an alarm, so an operator who wants to stop an alarm always presses the same key. **Decided**
@@ -136,6 +138,7 @@ Do not use ON as a badge. "OFF" above "ON" has no clear meaning.
 
 - The name is 22% of the key height. A word of about 7 letters fits.
 - The badge text is 19% of the key height, and the badge strip is 26%, so that NO REPLY fits. **Proposed**
+- The corners are 14% of the key height, which is 10 px on a 72 px key. With 8 px, the corners ran off the edge of a real key. **Decided**
 - There is no hover, focus or tooltip. Everything that the operator needs must be on the key.
 - Give sizes as a part of the key height, not in pixels, because key sizes are different on each model.
 - Larger decks get more keys, not more text on each key.
@@ -150,7 +153,7 @@ Do not use ON as a badge. "OFF" above "ON" has no clear meaning.
 | Command and scene fill | `--bl-surface-control` | `#24272c` |
 | Command and scene rim, SENDING badge | `--bl-latch` | `#a9b0ba` |
 | Level track, unavailable text | `--bl-edge` | `#6b727c` |
-| Unavailable rim | `--bl-edge-light` | `#454b54` |
+| Unavailable rim, lower edge of a black value | `--bl-edge-light` | `#454b54` |
 | Armed | `--bl-commit-fill` | `#facc15` |
 | Warn | `--bl-status-warn` | `#facc15` |
 | Red | `--bl-status-error` | `#ff7b7f` |
@@ -162,7 +165,7 @@ The pulse changes each 0.8 seconds. If the controller has a slower clock, use 1 
 ## Profile: web touch panel
 
 - Use the same tiles, looks and words. Make each tile at least 44 px high.
-- You can add one line of detail below a short name, for example "Lost 14:02". A Stream Deck key has no room for it.
+- You can add one line of detail below a name of one line, for example "Lost 14:02". A Stream Deck key has no room for it.
 - Each tile is a real button with a name and a state for screen readers. A value is not a button.
 - For the two presses, use `js/guard.js`. In the CSS of your panel, give `[data-guard-armed]` the yellow fill in place of the white outline. **Decided**
 - The keys are dark in the two themes, the same as on a deck. **Proposed**

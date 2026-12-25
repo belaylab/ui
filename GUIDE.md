@@ -183,7 +183,7 @@ This rule applies to Stream Decks and to touch panels that look like a set of ke
 - A key that accepts a press has a rim in each state. A value never has a rim.
 - A key that needs two presses has the shield mark in each state, the same as a guarded button.
 - A key that leaves a page shows the name of that page, with a dim exit icon behind it. Other keys have no icon, except the shield.
-- Put the state word in a badge along the bottom. Keep the space for the badge, so that the name does not move.
+- Put the state word in a badge along the bottom. When there is no badge, keep the space black and empty, so that the name does not move. The name area is a tile with four rounded corners on top of that space.
 - White marks the active scene and nothing else. Show it only after the device confirms the scene.
 - Use a full colour fill for a state that needs the operator. Coloured text alone is not sufficient.
 - When a unit goes offline, make the cause loud and the effects quiet. The status key is red. The values from that unit show a NO DATA badge. Its commands, scenes and level steps become unavailable.

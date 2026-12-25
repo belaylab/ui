@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Unlicense
 // Keep in step with the tables in SPEC.md.
 (() => {
+  const V = "is-value";
   // [caption, classes, name, badge, { bar: %, count, icon, detail (touch only) }]
   const GROUPS = [
     ["Normal", [
@@ -9,7 +10,7 @@
       ["Scene", "is-press is-guarded", "NIGHT", ""],
       ["Open a page", "is-press", "PATIO\nAUDIO", ""],
       ["Leave the page", "is-press", "PATIO\nAUDIO", "", { icon: "log-out" }],
-      ["Value", "", "PATIO", "", { bar: 60, detail: "-12 dB" }],
+      ["Value", V, "PATIO", "", { bar: 60, detail: "-12 dB" }],
       ["Status", "is-press", "STATUS\nOK", ""],
     ]],
     ["Scenes", [
@@ -26,7 +27,7 @@
       ["No reply", "is-error", "VOLUME", "NO REPLY", { bar: 75 }],
       ["No reply, override on", "is-error", "PATIO\nIS OFF", "NO REPLY"],
       ["No data", "is-nodata", "PATIO", "NO DATA", { detail: "Lost 14:02" }],
-      ["Unavailable", "is-off", "VOLUME\nUP", "", { detail: "DSP offline" }],
+      ["Unavailable", "is-off is-guarded", "NIGHT", "", { detail: "DSP offline" }],
       ["Unavailable, pressed", "is-off", "VOLUME\nUP", "OFFLINE"],
       ["At the limit, pressed", "is-off", "VOLUME\nUP", "MAX"],
     ]],
@@ -43,9 +44,9 @@
   const P = "is-press", N = "is-nodata", X = "is-off", G = "is-guarded";
   const PAGES = [
     ["Page: all normal", [
-      ["", P, "STATUS\nOK", ""], ["", `${P} ${G}`, "OFF", ""], ["", `${P} is-active ${G}`, "NIGHT", "ACTIVE"], ["", "", "PATIO", "", { bar: 60 }], ["", "", "VOLUME", "", { bar: 75 }],
-      ["", "", "PLAN", ""], ["", "", "MIC\nMIX", "", { bar: 45 }], ["", `${P} ${G}`, "PAUSE\nPLAN", ""], ["", `${P} ${G}`, "PATIO\nOFF", ""], ["", P, "VOLUME\nUP", ""],
-      ["", "", "", ""], ["", "", "MUSIC", "", { bar: 30 }], ["", `${P} ${G}`, "RESUME\nPLAN", ""], ["", `${P} ${G}`, "PATIO\nON", ""], ["", P, "VOLUME\nDOWN", ""],
+      ["", P, "STATUS\nOK", ""], ["", `${P} ${G}`, "OFF", ""], ["", `${P} is-active ${G}`, "NIGHT", "ACTIVE"], ["", V, "PATIO", "", { bar: 60 }], ["", V, "VOLUME", "", { bar: 75 }],
+      ["", V, "PLAN", ""], ["", V, "MIC\nMIX", "", { bar: 45 }], ["", `${P} ${G}`, "PAUSE\nPLAN", ""], ["", `${P} ${G}`, "PATIO\nOFF", ""], ["", P, "VOLUME\nUP", ""],
+      ["", "", "", ""], ["", V, "MUSIC", "", { bar: 30 }], ["", `${P} ${G}`, "RESUME\nPLAN", ""], ["", `${P} ${G}`, "PATIO\nON", ""], ["", P, "VOLUME\nDOWN", ""],
     ]],
     ["Page: one unit offline", [
       ["", "is-error is-loud is-key", "DSP", "OFFLINE"], ["", `${X} ${G}`, "OFF", ""], ["", `${X} ${G}`, "NIGHT", ""], ["", N, "PATIO", "NO DATA"], ["", N, "VOLUME", "NO DATA"],
@@ -57,7 +58,7 @@
   const MIXED = [
     ["", "is-error is-loud is-key", "DSP", "OFFLINE", { count: "+1" }], ["", "is-quiet-error is-key", "DSP", "FAULT"], ["", "is-warn is-key", "AMP", "STANDBY"], ["", "is-armed is-key is-guarded", "PATIO\nON?", "AGAIN"], ["", "is-error is-key is-guarded", "NIGHT", "NO REPLY"],
     ["", "is-override", "PATIO", "OFF"], ["", "is-stale is-key is-guarded", "NIGHT", "STALE"], ["", N, "VOLUME", "NO DATA"], ["", `${P} is-active ${G}`, "NIGHT", "ACTIVE"], ["", `${P} is-sending ${G}`, "OFF", "SENDING"],
-    ["", "is-override", "PLAN", "PAUSED"], ["", "", "MUSIC", "", { bar: 30 }], ["", P, "STATUS\nOK", ""], ["", P, "VOLUME\nUP", ""], ["", X, "VOLUME\nDOWN", ""],
+    ["", "is-override", "PLAN", "PAUSED"], ["", V, "MUSIC", "", { bar: 30 }], ["", P, "STATUS\nOK", ""], ["", P, "VOLUME\nUP", ""], ["", X, "VOLUME\nDOWN", ""],
   ];
   // Machado, Oliveira and Fernandes (2009), severity 1.0 and 0.6, for linear
   // RGB, which is also the default space of an SVG filter. The last one is
@@ -84,6 +85,7 @@
 
   function tile([, cls, name, badge, extra = {}], size) {
     const t = make("div", `tile tile--${size} ${cls}`);
+    t.append(make("span", "tile__face"));
     if (extra.bar) {
       const bar = make("span", "tile__bar");
       const level = make("span", "tile__level");
