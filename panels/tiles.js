@@ -4,12 +4,13 @@
   // [caption, classes, name, badge, { bar: %, count, icon, detail (touch only) }]
   const GROUPS = [
     ["Normal", [
-      ["Command", "is-press is-guarded", "PAUSE\nPLAN", ""],
+      ["Command", "is-press is-guarded", "PLAN\nOFF", ""],
       ["Level step", "is-press", "VOLUME\nUP", ""],
       ["Scene", "is-press is-guarded", "NIGHT", ""],
       ["Open a page", "is-press", "PATIO\nAUDIO", ""],
       ["Leave the page", "is-press", "PATIO\nAUDIO", "", { icon: "log-out" }],
-      ["Value", "", "PATIO", "", { bar: 60, detail: "-12 dB" }],
+      ["Value", "", "PLAN", "ON"],
+      ["Value with a level", "", "PATIO", "-12 dB", { bar: 60 }],
       ["Status", "is-press", "STATUS\nOK", ""],
     ]],
     ["Scenes", [
@@ -21,7 +22,7 @@
     ]],
     ["Values and commands", [
       ["Override", "is-override", "PATIO", "OFF"],
-      ["Override", "is-override", "PLAN", "PAUSED"],
+      ["Override", "is-override", "PLAN", "OFF"],
       ["Armed", "is-armed is-key is-guarded", "PATIO\nON?", "AGAIN"],
       ["No reply", "is-error", "VOLUME", "NO REPLY", { bar: 75 }],
       ["No reply, override on", "is-error", "PATIO\nIS OFF", "NO REPLY"],
@@ -43,21 +44,21 @@
   const P = "is-press", N = "is-nodata", X = "is-off", G = "is-guarded";
   const PAGES = [
     ["Page: all normal", [
-      ["", P, "STATUS\nOK", ""], ["", `${P} ${G}`, "OFF", ""], ["", `${P} is-active ${G}`, "NIGHT", "ACTIVE"], ["", "", "PATIO", "", { bar: 60 }], ["", "", "VOLUME", "", { bar: 75 }],
-      ["", "", "PLAN", ""], ["", "", "MIC\nMIX", "", { bar: 45 }], ["", `${P} ${G}`, "PAUSE\nPLAN", ""], ["", `${P} ${G}`, "PATIO\nOFF", ""], ["", P, "VOLUME\nUP", ""],
-      ["", "", "", ""], ["", "", "MUSIC", "", { bar: 30 }], ["", `${P} ${G}`, "RESUME\nPLAN", ""], ["", `${P} ${G}`, "PATIO\nON", ""], ["", P, "VOLUME\nDOWN", ""],
+      ["", P, "STATUS\nOK", ""], ["", `${P} ${G}`, "OFF", ""], ["", `${P} is-active ${G}`, "NIGHT", "ACTIVE"], ["", "", "PATIO", "-12 dB", { bar: 60 }], ["", "", "VOLUME", "-6 dB", { bar: 75 }],
+      ["", "", "PLAN", "ON"], ["", "", "MIC\nMIX", "-18 dB", { bar: 45 }], ["", `${P} ${G}`, "PLAN\nOFF", ""], ["", `${P} ${G}`, "PATIO\nOFF", ""], ["", P, "VOLUME\nUP", ""],
+      ["", "", "", ""], ["", "", "MUSIC", "-24 dB", { bar: 30 }], ["", `${P} ${G}`, "PLAN\nON", ""], ["", `${P} ${G}`, "PATIO\nON", ""], ["", P, "VOLUME\nDOWN", ""],
     ]],
     ["Page: one unit offline", [
       ["", "is-error is-loud is-key", "DSP", "OFFLINE"], ["", `${X} ${G}`, "OFF", ""], ["", `${X} ${G}`, "NIGHT", ""], ["", N, "PATIO", "NO DATA"], ["", N, "VOLUME", "NO DATA"],
-      ["", N, "PLAN", "NO DATA"], ["", N, "MIC\nMIX", "NO DATA"], ["", `${X} ${G}`, "PAUSE\nPLAN", ""], ["", `${X} ${G}`, "PATIO\nOFF", ""], ["", X, "VOLUME\nUP", ""],
-      ["", "", "", ""], ["", N, "MUSIC", "NO DATA"], ["", `${X} ${G}`, "RESUME\nPLAN", ""], ["", `${X} ${G}`, "PATIO\nON", ""], ["", X, "VOLUME\nDOWN", ""],
+      ["", N, "PLAN", "NO DATA"], ["", N, "MIC\nMIX", "NO DATA"], ["", `${X} ${G}`, "PLAN\nOFF", ""], ["", `${X} ${G}`, "PATIO\nOFF", ""], ["", X, "VOLUME\nUP", ""],
+      ["", "", "", ""], ["", N, "MUSIC", "NO DATA"], ["", `${X} ${G}`, "PLAN\nON", ""], ["", `${X} ${G}`, "PATIO\nON", ""], ["", X, "VOLUME\nDOWN", ""],
     ]],
   ];
 
   const MIXED = [
     ["", "is-error is-loud is-key", "DSP", "OFFLINE", { count: "+1" }], ["", "is-quiet-error is-key", "DSP", "FAULT"], ["", "is-warn is-key", "AMP", "STANDBY"], ["", "is-armed is-key is-guarded", "PATIO\nON?", "AGAIN"], ["", "is-error is-key is-guarded", "NIGHT", "NO REPLY"],
     ["", "is-override", "PATIO", "OFF"], ["", "is-stale is-key is-guarded", "NIGHT", "STALE"], ["", N, "VOLUME", "NO DATA"], ["", `${P} is-active ${G}`, "NIGHT", "ACTIVE"], ["", `${P} is-sending ${G}`, "OFF", "SENDING"],
-    ["", "is-override", "PLAN", "PAUSED"], ["", "", "MUSIC", "", { bar: 30 }], ["", P, "STATUS\nOK", ""], ["", P, "VOLUME\nUP", ""], ["", X, "VOLUME\nDOWN", ""],
+    ["", "is-override", "PLAN", "OFF"], ["", "", "MUSIC", "-24 dB", { bar: 30 }], ["", P, "STATUS\nOK", ""], ["", P, "VOLUME\nUP", ""], ["", X, "VOLUME\nDOWN", ""],
   ];
   // Machado, Oliveira and Fernandes (2009), severity 1.0 and 0.6, for linear
   // RGB, which is also the default space of an SVG filter. The last one is

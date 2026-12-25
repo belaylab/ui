@@ -183,6 +183,7 @@ This rule applies to Stream Decks and to touch panels that look like a set of ke
 - A key that accepts a press has a rim in each state. A value never has a rim.
 - A key that needs two presses has the shield mark in each state, the same as a guarded button.
 - A key that leaves a page shows the name of that page, with a dim exit icon behind it. Other keys have no icon, except the shield.
+- A value always shows its current value in the badge, also when it is normal: ON, OFF or -12 dB. The word tells the state, and blue tells that it is not normal.
 - Put the state word in a badge along the bottom. Keep the space for the badge, so that the name does not move.
 - White marks the active scene and nothing else. Show it only after the device confirms the scene.
 - Use a full colour fill for a state that needs the operator. Coloured text alone is not sufficient.
