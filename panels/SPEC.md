@@ -17,7 +17,7 @@ The type of a key tells what a press does. The state of a key changes its look, 
 | Type | Example | Press |
 | --- | --- | --- |
 | Command | PATIO with the badge TURN OFF | Two presses. Does the action in its badge. |
-| Scene | NIGHT with the badge PLAY | Two presses. Recalls the scene. |
+| Scene | NIGHT with the badge RECALL | Two presses. Recalls the scene. |
 | Level step | VOLUME with the badge UP | One press. Moves the level one step. |
 | Page | PATIO AUDIO | One press. Opens or leaves the page. |
 | Value | PLAN with the badge ON, VOLUME with a level bar and the badge -12 dB | Nothing, in each state |
@@ -38,8 +38,9 @@ Three conditions stop a press. They are the same for each type that they apply t
 - A key that needs two presses has a shield in the top right corner, in each state. It is the same mark as on a guarded button in the web kit. Keep its space along the top of each tile, so that it does not touch the name. A key with a rim and no shield acts on one press. **Proposed**
 - The badge is a strip along the bottom of each key. When there is no badge, for example on a page key or STATUS OK, the strip is black and empty. Thus the name does not move and does not look off centre. **Decided**
 - The badge shows the action or the main state of the key, and nothing else: one action, one state word or one value. Do not put a detail in it, for example a time, a count or the name of a unit. **Decided**
-- On a command, a scene or a level step, the name says what the key controls and the badge says what a press does: PATIO with TURN OFF, SPOTIFY with PLAY, ALL OFF with STOP, VOLUME with UP. Use active voice. The action is white on black. A state, for example ACTIVE or SENDING, replaces it. **Decided**
-- Do not name a scene only OFF. It does not say what goes off. Use for example ALL OFF or HALL OFF, and make sure that the name is true. **Decided**
+- On a command, a scene or a level step, the name says what the key controls and the badge says what a press does: PATIO with TURN OFF, SPOTIFY with TO HALL, HALL with TURN OFF, VOLUME with UP. The action is white on black. A state, for example ACTIVE or SENDING, replaces it. **Decided**
+- The action must be true. A scene that sends a source to an area does not start the source, so do not use PLAY or STOP for it. Say where the sound goes: TO HALL. **Decided**
+- Do not name a scene only OFF. It does not say what goes off. Use the area as the name, with TURN OFF in the badge. While a state replaces the action, the name is HALL OFF. **Decided**
 - The name area is a tile with four rounded corners, on top of the strip. The colour of the strip shows below its lower corners. On a key with a rim, the rim goes around the two parts. **Decided**
 - On a value in its normal state, the tile and the strip are both black. Show only the lower edge of the tile, as a thin curved line in `--bl-edge-light`. A full outline looks like a rim. **Decided**
 - Put a level bar at the top, where a hand does not cover it. Draw the full track behind the level, so that the operator sees how far it can go. **Decided**
@@ -56,7 +57,7 @@ A state has the same look and the same word on each type of key.
 
 | State | Look | Badge | |
 | --- | --- | --- | --- |
-| Normal command, scene or level step | Fill and rim. The badge has no fill. | The action: TURN OFF, PLAY, STOP, UP | Decided |
+| Normal command, scene or level step | Fill and rim. The badge has no fill. | The action: TURN OFF, TO HALL, UP | Decided |
 | Normal value | White text on black. The badge has no fill. | The value: ON, OFF, -12 dB | Decided |
 | Active scene | White frame. White means active and nothing else. | ACTIVE | Decided |
 | Sending | Grey badge | SENDING | Proposed |
@@ -132,14 +133,15 @@ Each scene and level step of that unit becomes unavailable too, and ACTIVE goes 
 | FAULT | A unit answers and reports a failure. |
 | CLEARED | This unit had a problem. It ended before the operator acknowledged it. |
 | ON, OFF | In a badge, the state of a value. A command shows TURN ON or TURN OFF. |
-| PLAY, STOP | The action of a scene. PLAY starts a source. STOP is for the scene that turns the sound off. |
+| TO HALL | The action of a scene that sends a source to an area. Use the name of your area. |
+| RECALL | The action of a scene that sets many things, for example NIGHT. |
 | SENDING | The panel sent a command and waits for the confirmation. |
 | AGAIN | The key is armed. A second press does the action. |
 | MAX, MIN | The level is at its limit. |
 | STANDBY, MUTED | A unit operates, but it gives no output. |
 | PLAN | The scheduled actions that change scenes. When PLAN is OFF, they do not run until a person turns it on. Do not use EVENT for it: an event is something that happened, for example a log entry. **Decided** |
 
-Do not use ON or OFF as the badge of a scene. "ALL OFF" above "ON" has no clear meaning. A scene shows ACTIVE.
+Do not use ON or OFF as the badge of a scene. "HALL OFF" above "ON" has no clear meaning. A scene shows ACTIVE.
 
 ## Profile: Stream Deck
 

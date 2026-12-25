@@ -177,7 +177,7 @@ This rule applies to Stream Decks and to touch panels that look like a set of ke
 - The type of a key tells what a press does, on each page and each panel. The state changes the look, not the press. Do not make an exception for one key.
 - Commands and scenes need two presses. Level steps and page keys need one. Values do nothing. STATUS acknowledges the problem that it shows.
 - A command key has one action and never sends a toggle. TURN ON and TURN OFF are two keys.
-- On a command, a scene or a level step, the name says what the key controls and the badge says what a press does: PATIO with TURN OFF, NIGHT with PLAY, VOLUME with UP. Do not name a scene only OFF.
+- On a command, a scene or a level step, the name says what the key controls and the badge says what a press does: PATIO with TURN OFF, SPOTIFY with TO HALL, VOLUME with UP. Do not name a scene only OFF, and do not use PLAY for a key that only sends a source to an area.
 - Put STATUS in the same position on each page. It is the only key that acknowledges an alarm. A page key never shows one.
 - Do not rotate problems that are not acknowledged.
 - One key shows the name and the state. There is no hover, focus or tooltip, so put all that the operator needs on the key.
