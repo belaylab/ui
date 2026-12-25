@@ -120,14 +120,14 @@ Attention is not a problem. It tells the operator that something important is in
 - Show it on the value key of the operation, for example RECORD with ROLLING, and on the page key on HOME that opens its page. On that page key, the word replaces VIEW. A press still opens the page. **Decided**
 - If more than one operation on a page needs attention, the page key shows the word of the newest one. **Proposed**
 - A problem always comes before attention. **Decided**
-- If the operation stops and this panel did not stop it, that is a red problem. STATUS shows the unit with STOPPED. Without this, the green goes away and the operator can miss it. **Decided** A press removes STOPPED, or the operation starts again. **Proposed**
+- A normal stop is not a problem, from this panel or from a different place. The green goes away and the key shows its normal value. Only a known failure is a problem, for example when the unit reports a fault or goes offline. STATUS then shows it as usual, with FAULT or OFFLINE. **Decided**
 - Use it only for an operation that the operator must not forget. The active scene stays white. If many keys are green, the operator stops looking at them. **Decided**
 
 ## The STATUS tile
 
 - With no problem, it shows STATUS OK. Do not show it before each unit answers.
 - With a problem, the name is the unit and the badge is the problem. **Decided**
-- OFFLINE, FAULT, STOPPED and NO REPLY are red. STANDBY and MUTED are yellow. **Decided** (NO REPLY on STATUS is **Proposed**)
+- OFFLINE, FAULT and NO REPLY are red. STANDBY and MUTED are yellow. **Decided** (NO REPLY on STATUS is **Proposed**)
 - Problems that are not acknowledged come first. Then red comes before yellow. Then the newest comes first. An old problem must not hide a new one. **Proposed**
 - Do not rotate problems that are not acknowledged. The text must not change while the operator reaches for the key. **Decided**
 - When all the problems are acknowledged, rotate the most severe ones, two seconds each. **Decided**
@@ -148,7 +148,6 @@ Attention is not a problem. It tells the operator that something important is in
 | NO REPLY | One command, scene or level step had no confirmation in the time limit. |
 | OFFLINE | A unit does not answer. |
 | FAULT | A unit answers and reports a failure. |
-| STOPPED | An operation that needs attention ended, and this panel did not stop it. |
 | CLEARED | This unit had a problem. It ended before the operator acknowledged it. |
 | ROLLING | The recorder confirms that it records. RECORDING is too long for a small key. |
 | LIVE | The device confirms that a stream or a microphone is live. |
@@ -225,5 +224,4 @@ These panels have printed labels and lamps, and no text that changes.
 12. The shield is 22% of the key height, about 16 px on a 72 px key. Test on a real deck that the operator can see it from a chair.
 13. The 5 seconds for OFFLINE is a first value. Test it on a real installation.
 14. If the controller stops, a deck can keep its last picture, STATUS OK included. Test it. The panel can need a sign that it is alive.
-15. An operator can stop a recorder at the recorder or at a second panel. This panel then shows STOPPED. Test if that alarm is useful.
-16. `js/guard.js` also shows its own message and a time bar on an armed key. Test them together with the yellow fill and the AGAIN badge.
+15. `js/guard.js` also shows its own message and a time bar on an armed key. Test them together with the yellow fill and the AGAIN badge.

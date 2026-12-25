@@ -25,7 +25,8 @@
       ["Recorder records", `${V} is-attention`, "RECORD", "ROLLING"],
       ["Stream is live", `${V} is-attention`, "STREAM", "LIVE"],
       ["Page key on HOME", "is-press is-attention", "RECORD", "ROLLING"],
-      ["Stopped, not by this panel", "is-error is-loud is-key", "REC", "STOPPED"],
+      ["Normal stop", V, "RECORD", "OFF"],
+      ["Known failure, on STATUS", "is-error is-loud is-key", "REC", "FAULT"],
     ]],
     ["Values and commands", [
       ["Override", "is-override", "PATIO", "OFF"],
