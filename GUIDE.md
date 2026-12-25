@@ -177,13 +177,13 @@ This rule applies to Stream Decks and to touch panels that look like a set of ke
 - The type of a key tells what a press does, on each page and each panel. The state changes the look, not the press. Do not make an exception for one key.
 - Commands and scenes need two presses. Level steps and page keys need one. Values do nothing. STATUS acknowledges the problem that it shows.
 - A command key has one action and never sends a toggle. TURN ON and TURN OFF are two keys.
-- On a command, a scene or a level step, the name says what the key controls and the badge says what a press does: PATIO with TURN OFF, SPOTIFY with TO HALL, VOLUME with UP. Do not name a scene only OFF, and do not use PLAY for a key that only sends a source to an area.
+- On a command, a scene or a level step, the name says what the key controls and the badge says what a press does: PATIO with TURN OFF, SPOTIFY with TO HALL, VOLUME with UP. Scenes that send to the same area have the same badge. Do not use PLAY for a key that only sends a source to an area.
 - Put STATUS in the same position on each page. It is the only key that acknowledges an alarm. A page key never shows one.
 - Do not rotate problems that are not acknowledged.
 - One key shows the name and the state. There is no hover, focus or tooltip, so put all that the operator needs on the key.
 - A key that accepts a press has a rim in each state. A value never has a rim.
 - A key that needs two presses has the shield mark in each state, the same as a guarded button.
-- A key that opens a page has the badge VIEW. A key that leaves a page shows the name of that page, with a dim exit icon behind it. Other keys have no icon, except the shield.
+- A key that opens a page has the badge VIEW. A key that leaves a page shows the name of that page and the badge EXIT, with a dim exit icon behind the name. Other keys have no icon, except the shield.
 - A value always shows its current value in the badge, also when it is normal: ON, OFF or -12 dB. The word tells the state, and blue tells that it is not normal.
 - Put the action or the state word in a badge along the bottom. When there is no badge, keep the space black and empty, so that the name does not move. The name area is a tile with four rounded corners on top of that space.
 - The badge shows the action or the main state of the key, and nothing else. Do not put a detail in it, for example a time or a count.
