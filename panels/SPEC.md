@@ -45,6 +45,7 @@ Three conditions stop a press. They are the same for each type that they apply t
 - On a value in its normal state, the tile and the strip are both black. Show only the lower edge of the tile, as a thin curved line in `--bl-edge-light`. A full outline looks like a rim. **Decided**
 - Put a level bar at the top, where a hand does not cover it. Draw the full track behind the level, so that the operator sees how far it can go. **Decided**
 - A page key shows the name of its page, for example PATIO AUDIO, with VIEW in the badge. The key that leaves the page is in the same position and has the same name, with the exit icon (`log-out`) behind it at 20% opacity and EXIT in the badge. Do not use the name of the other page, for example HOME: it looks like a label, not an action. **Decided**
+- When a page has an operation that needs attention, the key that opens it shows that word in place of VIEW. See "Attention". **Decided**
 - A page key never shows a problem. STATUS is the only key that acknowledges an alarm, so an operator who wants to stop an alarm always presses the same key. **Decided**
 - Put STATUS in the same position on each page. It shows the problems of all units. **Proposed**
 - Use one style at each size. Corners, text and badges are a fixed part of the tile height. Rims are 1 px. **Decided**
@@ -63,6 +64,7 @@ A state has the same look and the same word on each type of key.
 | Sending | Grey badge | SENDING | Proposed |
 | Armed | Yellow fill. The text is the action with a question mark, for example PATIO ON? or NIGHT? | AGAIN | Decided |
 | Override | Blue fill. The value is not the normal one. | The value: ON, OFF, -3 dB | Decided |
+| Attention | The normal key. Only the badge is green, and it pulses. | The word for what is in progress: ROLLING, LIVE | Decided |
 | No reply | Red fill. A value keeps its last reading: a level keeps its bar, and other values add the reading to the name, for example PATIO IS OFF. | NO REPLY | Fill decided, one word for each type proposed |
 | No data | Black, with a magenta badge and no level bar | NO DATA | Decided |
 | Stale scene | Magenta fill, white text | STALE | Decided |
@@ -74,7 +76,7 @@ Panels use magenta (`#b02f90`) for STALE and NO DATA, not the purple of the web 
 
 Tiles have no icons, except the exit icon on a page key **(Decided)** and the shield on a key that needs two presses **(Proposed)**. The words and the badge carry the state. **Decided**
 
-If more than one state applies, show the first one in this list: unavailable, armed, sending, no reply, no data, stale, override, active. **Proposed**
+If more than one state applies, show the first one in this list: unavailable, armed, sending, no reply, no data, stale, override, attention, active. **Proposed**
 
 ## Behaviour
 
@@ -106,11 +108,26 @@ Each scene and level step of that unit becomes unavailable too, and ACTIVE goes 
 
 **Stale scene. Decided.** After a lost link, the device sometimes cannot say which scene is active. The scene that was active then shows STALE. Other scenes stay normal. A confirmed recall changes the scene to ACTIVE and removes STALE. A confirmed recall of a different scene also removes STALE. **Proposed**
 
+## Attention
+
+Attention is not a problem. It tells the operator that something important is in progress, for example a recorder that records. **Decided**
+
+- Only the badge is green. The rest of the key keeps its normal look. The badge pulses: it exchanges green with dark text and black with green text. The word stays on. **Decided**
+- The pulse is slower than the pulse of a problem. Only a red problem makes the full key pulse. Many operators with weak green vision see this green and the red as the same colour, so the shape and the speed of the pulse must tell them apart. **Decided**
+- Always show the word. On other equipment, red often means "record" and green often means "preview". **Decided**
+- Show it only while a reading from the device confirms it, not after a press. **Decided**
+- It ends when the operation ends. The operator cannot acknowledge it. **Decided**
+- Show it on the value key of the operation, for example RECORD with ROLLING, and on the page key on HOME that opens its page. On that page key, the word replaces VIEW. A press still opens the page. **Decided**
+- If more than one operation on a page needs attention, the page key shows the word of the newest one. **Proposed**
+- A problem always comes before attention. **Decided**
+- If the operation stops and this panel did not stop it, that is a red problem. STATUS shows the unit with STOPPED. Without this, the green goes away and the operator can miss it. **Decided** A press removes STOPPED, or the operation starts again. **Proposed**
+- Use it only for an operation that the operator must not forget. The active scene stays white. If many keys are green, the operator stops looking at them. **Decided**
+
 ## The STATUS tile
 
 - With no problem, it shows STATUS OK. Do not show it before each unit answers.
 - With a problem, the name is the unit and the badge is the problem. **Decided**
-- OFFLINE, FAULT and NO REPLY are red. STANDBY and MUTED are yellow. **Decided** (NO REPLY on STATUS is **Proposed**)
+- OFFLINE, FAULT, STOPPED and NO REPLY are red. STANDBY and MUTED are yellow. **Decided** (NO REPLY on STATUS is **Proposed**)
 - Problems that are not acknowledged come first. Then red comes before yellow. Then the newest comes first. An old problem must not hide a new one. **Proposed**
 - Do not rotate problems that are not acknowledged. The text must not change while the operator reaches for the key. **Decided**
 - When all the problems are acknowledged, rotate the most severe ones, two seconds each. **Decided**
@@ -131,7 +148,10 @@ Each scene and level step of that unit becomes unavailable too, and ACTIVE goes 
 | NO REPLY | One command, scene or level step had no confirmation in the time limit. |
 | OFFLINE | A unit does not answer. |
 | FAULT | A unit answers and reports a failure. |
+| STOPPED | An operation that needs attention ended, and this panel did not stop it. |
 | CLEARED | This unit had a problem. It ended before the operator acknowledged it. |
+| ROLLING | The recorder confirms that it records. RECORDING is too long for a small key. |
+| LIVE | The device confirms that a stream or a microphone is live. |
 | ON, OFF | In a badge, the state of a value. A command shows TURN ON or TURN OFF. |
 | TO HALL | The action of a scene that sends a source to an area. Use the name of your area. |
 | RECALL | The action of a scene that sets many things, for example NIGHT. |
@@ -167,9 +187,10 @@ Do not use ON or OFF as the badge of a scene. "OFF" above "ON" has no clear mean
 | Warn | `--bl-status-warn` | `#facc15` |
 | Red | `--bl-status-error` | `#ff7b7f` |
 | Override | `--bl-status-override` | `#7ea2ff` |
+| Attention | `--bl-confirm` | `#5ccf8f` |
 | STALE and NO DATA | None yet | `#b02f90` |
 
-The pulse changes each 0.8 seconds. If the controller has a slower clock, use 1 second. **Proposed**
+The pulse of a problem changes each 0.8 seconds, and the pulse of attention each 1.6 seconds. If the controller has a slower clock, use 1 second and 2 seconds. **Proposed**
 
 ## Profile: web touch panel
 
@@ -204,4 +225,5 @@ These panels have printed labels and lamps, and no text that changes.
 12. The shield is 22% of the key height, about 16 px on a 72 px key. Test on a real deck that the operator can see it from a chair.
 13. The 5 seconds for OFFLINE is a first value. Test it on a real installation.
 14. If the controller stops, a deck can keep its last picture, STATUS OK included. Test it. The panel can need a sign that it is alive.
-15. `js/guard.js` also shows its own message and a time bar on an armed key. Test them together with the yellow fill and the AGAIN badge.
+15. An operator can stop a recorder at the recorder or at a second panel. This panel then shows STOPPED. Test if that alarm is useful.
+16. `js/guard.js` also shows its own message and a time bar on an armed key. Test them together with the yellow fill and the AGAIN badge.

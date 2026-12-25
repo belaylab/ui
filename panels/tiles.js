@@ -21,6 +21,12 @@
       ["Stale", "is-stale is-key is-guarded", "NIGHT", "STALE", { detail: "Lost 14:02" }],
       ["Armed", "is-armed is-key is-guarded", "NIGHT?", "AGAIN"],
     ]],
+    ["Attention", [
+      ["Recorder records", `${V} is-attention`, "RECORD", "ROLLING"],
+      ["Stream is live", `${V} is-attention`, "STREAM", "LIVE"],
+      ["Page key on HOME", "is-press is-attention", "RECORD", "ROLLING"],
+      ["Stopped, not by this panel", "is-error is-loud is-key", "REC", "STOPPED"],
+    ]],
     ["Values and commands", [
       ["Override", "is-override", "PATIO", "OFF"],
       ["Override", "is-override", "PLAN", "OFF"],
@@ -49,6 +55,10 @@
       ["", V, "PLAN", "ON"], ["", V, "MIC\nMIX", "-18 dB", { bar: 45 }], ["", `${P} ${G}`, "PLAN", "TURN OFF"], ["", `${P} ${G}`, "PATIO", "TURN OFF"], ["", P, "VOLUME", "UP"],
       ["", "", "", ""], ["", V, "MUSIC", "-24 dB", { bar: 30 }], ["", `${P} ${G}`, "PLAN", "TURN ON"], ["", `${P} ${G}`, "PATIO", "TURN ON"], ["", P, "VOLUME", "DOWN"],
     ]],
+    ["HOME: the recorder records", [
+      ["", P, "STATUS\nOK", ""], ["", P, "PATIO\nAUDIO", "VIEW"], ["", `${P} is-attention`, "RECORD", "ROLLING"], ["", P, "LIGHTS", "VIEW"], ["", "", "", ""],
+      ...Array(10).fill(["", "", "", ""]),
+    ]],
     ["Page: one unit offline", [
       ["", "is-error is-loud is-key", "DSP", "OFFLINE"], ["", `${X} ${G}`, "OFF", "TO HALL"], ["", `${X} ${G}`, "NIGHT", "RECALL"], ["", N, "PATIO", "NO DATA"], ["", N, "VOLUME", "NO DATA"],
       ["", N, "PLAN", "NO DATA"], ["", N, "MIC\nMIX", "NO DATA"], ["", `${X} ${G}`, "PLAN", "TURN OFF"], ["", `${X} ${G}`, "PATIO", "TURN OFF"], ["", X, "VOLUME", "UP"],
@@ -59,7 +69,7 @@
   const MIXED = [
     ["", "is-error is-loud is-key", "DSP", "OFFLINE", { count: "+1" }], ["", "is-quiet-error is-key", "DSP", "FAULT"], ["", "is-warn is-key", "AMP", "STANDBY"], ["", "is-armed is-key is-guarded", "PATIO\nON?", "AGAIN"], ["", "is-error is-key is-guarded", "NIGHT", "NO REPLY"],
     ["", "is-override", "PATIO", "OFF"], ["", "is-stale is-key is-guarded", "NIGHT", "STALE"], ["", N, "VOLUME", "NO DATA"], ["", `${P} is-active ${G}`, "NIGHT", "ACTIVE"], ["", `${P} is-sending ${G}`, "OFF", "SENDING"],
-    ["", "is-override", "PLAN", "OFF"], ["", V, "MUSIC", "-24 dB", { bar: 30 }], ["", P, "STATUS\nOK", ""], ["", P, "VOLUME", "UP"], ["", X, "VOLUME", "DOWN"],
+    ["", "is-override", "PLAN", "OFF"], ["", V, "MUSIC", "-24 dB", { bar: 30 }], ["", P, "STATUS\nOK", ""], ["", `${V} is-attention`, "RECORD", "ROLLING"], ["", X, "VOLUME", "DOWN"],
   ];
   // Machado, Oliveira and Fernandes (2009), severity 1.0 and 0.6, for linear
   // RGB, which is also the default space of an SVG filter. The last one is
