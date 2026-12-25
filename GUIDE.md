@@ -185,6 +185,7 @@ This rule applies to Stream Decks and to touch panels that look like a set of ke
 - A key that leaves a page shows the name of that page, with a dim exit icon behind it. Other keys have no icon, except the shield.
 - A value always shows its current value in the badge, also when it is normal: ON, OFF or -12 dB. The word tells the state, and blue tells that it is not normal.
 - Put the state word in a badge along the bottom. When there is no badge, keep the space black and empty, so that the name does not move. The name area is a tile with four rounded corners on top of that space.
+- The badge shows the action or the main state of the key, and nothing else. Do not put a detail in it, for example a time or a count.
 - White marks the active scene and nothing else. Show it only after the device confirms the scene.
 - Use a full colour fill for a state that needs the operator. Coloured text alone is not sufficient.
 - When a unit goes offline, make the cause loud and the effects quiet. The status key is red. The values from that unit show a NO DATA badge. Its commands, scenes and level steps become unavailable.

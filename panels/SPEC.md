@@ -37,6 +37,7 @@ Three conditions stop a press. They are the same for each type that they apply t
 - A value that has a level shows the level in the badge. When it is off, it shows OFF. **Proposed**
 - A key that needs two presses has a shield in the top right corner, in each state. It is the same mark as on a guarded button in the web kit. Keep its space along the top of each tile, so that it does not touch the name. A key with a rim and no shield acts on one press. **Proposed**
 - The badge is a strip along the bottom of each key. When there is no badge, the strip is black and empty. Thus the name does not move and does not look off centre. **Decided**
+- The badge shows the action or the main state of the key, and nothing else: one state word or one value. Do not put a detail in it, for example a time, a count or the name of a unit. **Decided**
 - The name area is a tile with four rounded corners, on top of the strip. The colour of the strip shows below its lower corners. On a key with a rim, the rim goes around the two parts. **Decided**
 - On a value in its normal state, the tile and the strip are both black. Show only the lower edge of the tile, as a thin curved line in `--bl-edge-light`. A full outline looks like a rim. **Decided**
 - Put a level bar at the top, where a hand does not cover it. Draw the full track behind the level, so that the operator sees how far it can go. **Decided**
