@@ -25,7 +25,7 @@ In an app: never add a bl- class or edit kit files. A gap → app CSS under the 
 - bl-btn--commit (yellow, same hue as warn) = unsaved edits exist and this applies them. bl-btn--ok (green) = a positive finish: Done, Unlock. Not both for one action.
 - bl-w-* widths go on the wrapper (select-wrap, number-wrap, input-group); on a bare input, textarea or range, on the control. Inside bl-field a control always fills its column and bl-w-* does nothing: set --bl-field-min-w on bl-fields to change the column width.
 - Tooltip text is decoration: a focusable trigger needs its own name. To give the tip to screen readers, repeat it in <span class=bl-sr-only id=x> and set aria-describedby=x. Toast stack aria-live=polite; error toast role=alert.
-- Stream Decks and key-style touch panels: read panels/SPEC.md (draft: states, words, press behaviour, flat hex values) and GUIDE.md rule 10. No bl- classes for keys yet; panels/tiles.css is an example. Panel keys show no data in magenta, not the idle purple.
+- Stream Decks and key-style touch panels: read panels/SPEC.md (draft: states, words, press behaviour, flat hex values) and GUIDE.md rule 10. No bl- classes for keys yet; panels/tiles.css is an example. Panel keys show no data in magenta, not the idle purple. A green badge that pulses slowly = attention (an operation in progress, for example ROLLING), never a problem.
 
 ## A11y markup
 - label for↔id on each bl-form__label; label for a group of controls → <span id> + role=group aria-labelledby.
